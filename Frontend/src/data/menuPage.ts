@@ -73,6 +73,7 @@ const tea: MenuPanel = {
   theme: 'espresso',
   wellClassName: 'bg-roast',
   photoLabel: 'Photo: tea',
+  image: images.blackTea,
   groups: [
     {
       items: [
@@ -157,6 +158,7 @@ const fizzy: MenuPanel = {
   theme: 'sky',
   wellClassName: 'bg-sky-well',
   photoLabel: 'Photo: mojito',
+  image: { ...images.fizzyMojito, position: '50% 25%' },
   groups: [
     {
       items: [

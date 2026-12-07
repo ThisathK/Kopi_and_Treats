@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
 
-type Size = 'hero' | 'menuHero' | 'section' | 'category' | 'banner' | 'offers' | 'branch' | 'card'
+type Size = 'hero' | 'menuHero' | 'section' | 'category' | 'banner' | 'offers' | 'branch' | 'branchLg' | 'card'
 
 const sizes: Record<Size, string> = {
   hero: 'text-hero',
@@ -11,6 +11,7 @@ const sizes: Record<Size, string> = {
   banner: 'text-banner',
   offers: 'text-offers',
   branch: 'text-branch',
+  branchLg: 'text-branch-lg',
   card: 'text-card',
 }
 

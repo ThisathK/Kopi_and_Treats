@@ -3,9 +3,10 @@
 Marketing website for **Kopi & Treats**, a coffee shop (kopi + baked treats) with two branches.
 Tagline: *Sip. Savour. Smile.*
 
-**Scope (decided):** two pages.
+**Scope (decided):** three pages.
 - **`/`**: a long scrolling home page. Branches and Events in the nav scroll smoothly to sections on it.
 - **`/menu`**: the full menu.
+- **`/about`**: the family story, values and both branches.
 
 Other routes go to a 404 page.
 
@@ -23,6 +24,8 @@ Kopi and Treats Website/
 ```
 
 **Menu page design:** `Menu page - K&T.png` and `Menu page - K&T - html/Menu.dc.html` at the repo root.
+
+**About page design:** `UI Design/About page-html/About.dc.html`. There is no PNG; render it by serving that folder locally and screenshotting it.
 
 **Design source of truth (home):** `G-Socials-Offers.dc.html` inside the zip. Its inline styles hold the
 precise values. Use the PNG for visual checks. The artboard is 1440px wide.
@@ -66,6 +69,7 @@ npm run lint
 | `sky` / `sky-soft` | `#10b9ff` / `#7fd5fb` | Sky card + well, story badge |
 | `sky-pale` / `sky-mist` / `sky-well` / `sky-ink` | `#d6f2ff` `#a9e2fd` `#8fd8fc` `#0b6e99` | Menu page: fizzy panel, cold-coffee well, fizzy tagline/leaders |
 | `cocoa-soft` | `#6b4a3a` | Menu page: small item notes on light panels |
+| `cocoa-dark` | `#4a2a1a` | About page: long-form story copy |
 | `latte` / `latte-deep` | `#f2d7b3` / `#e4c08f` | Light cards, banner, wells, borders |
 | `cream` / `cream-soft` | `#fff4e2` / `#fff8ee` | Text on dark / offers panel |
 | `paper` | `#f6ecdd` | Page background |
@@ -83,6 +87,8 @@ Type-scale utilities:
 - `text-banner`: clamp 48–80 / 0.9
 - `text-offers`: clamp 44–64 / 0.92
 - `text-branch`: 38 / 0.95
+- `text-branch-lg`: clamp 36–44 / 1.05 (about page branch names)
+- `text-quote`: clamp 44–80 / 1.08 (about page promise)
 - `text-card`: 34 / 1
 - `text-price`: 32
 - `text-tagline`: 21–26
@@ -91,6 +97,7 @@ Type-scale utilities:
 - `text-tagline-xs`: 19–22 (menu panel taglines)
 - `text-lead`: 18 / 1.6
 - `text-body`: 16 / 1.6
+- `text-story`: 17 / 1.7 (about page story copy)
 - `text-button`: 13
 - `text-label`: 11
 
@@ -114,9 +121,10 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 
 **Layout** (`components/layout/`)
 - `SiteLayout`: skip link, `<Outlet/>`, `Footer`. Calls `useScrollToHash`.
+- `PageHero`: inner-page hero (kicker, title, intro) inside `HeroBand`, used by Menu and About.
 - `HeroBand`: the dark espresso band at the top of every page, containing `Header` and `BeanScatter`, with the page's hero content passed as children. Takes the page's `links`.
-- `Header`: takes `links` (`homeNav` or `menuPageNav`). A link with `current: true` is shown in orange and gets `aria-current="page"`.
-  - At `lg` and up: 3-column grid (nav · logo · "Order ahead").
+- `Header`: takes `links` (`homeNav`, `menuPageNav` or `aboutPageNav`). A link with `current: true` is shown in orange and gets `aria-current="page"`.
+  - At `lg` and up: `1fr auto 1fr` grid (nav · logo · "Order ahead"). The logo column is sized to the logo so four nav links fit at 1024px.
   - Below `lg`: logo + `MobileMenu`.
 - `MobileMenu`: hamburger and full-screen espresso drawer. Closes on Esc, locks body scroll, returns focus to the toggle.
 - `Footer`: `WaveDivider`, logo + underlined nav, then a bottom bar.
@@ -131,6 +139,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `PhotoFrame`: image well (`cover` / `contain`) or a labelled placeholder.
 - `Logo`: cream long logo, taken from the design export; the `Assets/Logos` files are dark only.
 - `DottedRule`.
+- `CtaBanner`: closing latte banner with title, tagline and two buttons ("Hungry yet?" on Menu, "Pull up a chair" on About).
 
 **Icons / illustrations**
 - `components/icons/index.tsx`: every stroke icon.
@@ -149,12 +158,16 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - `MenuGroup`: section heading plus rows.
   - `MenuPanelCard`: `layout="wide"` puts the photo beside a two-column list; `"stacked"` puts the photo on top, for half-width pairs. The `theme` sets background, tagline, leader and note colours.
   - `PriceList`: name, dotted leader, price.
-  - `MenuCta`: the "Hungry yet?" banner.
+- `about/`:
+  - `MuralFigure`: full-bleed family mural (transparent V cut-out) and caption.
+  - `StorySection`, `ValuesSection` (three value cards), `PromiseBand` (full-bleed espresso quote).
+  - `AboutBranchCard`: badge on the photo, number, name, tagline, address and hours.
 
-**Pages:** `HomePage` (`/`), `MenuPage` (`/menu`), `NotFoundPage` (`*`). Each page sets its own `<title>` (React 19 hoists it).
+**Pages:** `HomePage` (`/`), `MenuPage` (`/menu`), `AboutPage` (`/about`), `NotFoundPage` (`*`). Each page sets its own `<title>` (React 19 hoists it).
 
 ### Section anchors
 - Home: `#top` (hero) · `#menu` · `#events` · `#offers` · `#branches`
+- About page: `#top` · `#branches`
 - Menu page: `#hot-coffee` `#cold-coffee` `#tea` `#iced-tea` `#milkshakes` `#frappe` `#fizzy` `#waffles` `#cakes`
 - Both pages: `#main` (skip-link target)
 
@@ -173,11 +186,12 @@ Frontend/
     ├── assets/
     │   ├── fonts/   brother-bold.woff · optima-regular.woff · inter-var.woff2
     │   ├── logos/   logo-long-light.png
-    │   └── images/  iced-coffee · hot-latte · strawberry-waffles · iced-tea · treats-box · milkshake (.webp)
+    │   └── images/  iced-coffee · hot-latte · strawberry-waffles · iced-tea · treats-box · milkshake ·
+    │                mocha-frappe · family-mural · black-tea · fizzy-mojito (.webp)
     ├── components/
-    │   ├── layout/        SiteLayout · HeroBand · Header · MobileMenu · Footer · Container
+    │   ├── layout/        SiteLayout · HeroBand · PageHero · Header · MobileMenu · Footer · Container
     │   ├── ui/            Button · IconButton · SmartLink · Chip · Eyebrow · DisplayHeading ·
-    │   │                  Tagline · SectionHeading · PhotoFrame · Logo · DottedRule
+    │   │                  Tagline · SectionHeading · PhotoFrame · Logo · DottedRule · CtaBanner
     │   ├── icons/         index.tsx
     │   └── illustrations/ CoffeeBean · BeanScatter · OrderAheadBadge · MiniCup · WaveDivider
     ├── features/
@@ -185,9 +199,10 @@ Frontend/
     │   ├── menu/      MenuCategoryCard
     │   ├── offers/    SocialPhones · PhoneFrame · OfferPostScreen · StoryScreen
     │   ├── branches/  BranchesSection · BranchCard
-    │   └── menu-page/ MenuHero · MenuCategoryNav · MenuGroup · MenuPanelCard · PriceList · MenuCta
-    ├── pages/     HomePage · MenuPage · NotFoundPage
-    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · branches · offers · images
+    │   ├── menu-page/ MenuCategoryNav · MenuGroup · MenuPanelCard · PriceList
+    │   └── about/     MuralFigure · StorySection · ValuesSection · PromiseBand · AboutBranchCard
+    ├── pages/     HomePage · MenuPage · AboutPage · NotFoundPage
+    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · images
     ├── hooks/     useScrollToHash · useLockBodyScroll
     └── types/     content.ts
 ```
@@ -223,11 +238,15 @@ The card sub-labels were written to fit the new names. Change them freely.
 | Waffles | strawberry waffles |
 | Cakes | treats box |
 
-Tea, Frappe and Fizzy drinks still show labelled placeholder frames until photos are supplied.
+Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo was supplied) and Fizzy drinks uses the strawberry-syrup popping drink (no mojito photo). Swap them when real photos exist. Originals: `Assets/Menu images/` (HEIC: convert with `sips -s format png` first).
+
+**Branches** (`data/branches.ts`): **Galle** (first branch, home of the family mural) and **Dalawella**. Names, badges and taglines come from the About design and are shared by the home and About pages.
+
+**About page** (`data/about.ts`): all story, values, promise and banner copy. The mural is `Assets/Kopi and Treats family art work for about.png`.
 
 **Still placeholders, deliberately** ("leave the other specifics for now"):
 - `[PRICE]`, `[HANDLE]`, `[WEBSITE]` and the social URLs (`data/site.ts`)
-- Branch names, addresses, hours, phones and photos (`data/branches.ts`)
+- Branch street addresses, hours, phones, photos and directions/call links (`data/branches.ts`)
 - Offer and story mockup copy, plus the story photo (`data/offers.ts`)
 - `site.orderHref` (currently `/#branches`) and `site.gatheringsHref` (currently `/#events`), until real destinations exist
 
@@ -260,4 +279,4 @@ content need `min-w-0`.
 - **Images:** webp, explicit `width`/`height`, `loading="lazy"` below the fold. Process originals from `Assets/` with `cwebp`.
 - **Fonts:** browsers can't load `Optima.ttc`, so Regular was extracted to WOFF; Brother was converted OTF → WOFF.
   - Before launch, confirm the **web-embedding licences** for Brother and Optima.
-- Visual QA: screenshot with headless Chromium at widths 1440, 820 and 390, and compare against the design PNG.
+- Visual QA: serve with `vite preview` on a free port, check the port first, and stop only that process by its PID (other projects may run servers on 4173). Screenshot with headless Chromium at widths 1440, 820 and 390, and compare against the design PNG.

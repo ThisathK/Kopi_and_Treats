@@ -17,6 +17,7 @@
   --color-bean-700: #5a2f19;
   --color-cocoa: #5a3a2a;
   --color-cocoa-soft: #6b4a3a; /* small notes on latte, e.g. "(chocolate / caramel)" */
+  --color-cocoa-dark: #4a2a1a; /* about page: long-form story copy */
   --color-caramel: #a4500a;
   --color-brick: #a63a1c;
   --color-orange: #f79420;
@@ -53,6 +54,10 @@
   --text-offers--line-height: 0.92;
   --text-branch: 38px;
   --text-branch--line-height: 0.95;
+  --text-branch-lg: clamp(36px, 3.4vw, 44px); /* about page branch names */
+  --text-branch-lg--line-height: 1.05;
+  --text-quote: clamp(44px, 5.6vw, 80px); /* about page promise */
+  --text-quote--line-height: 1.08;
   --text-card: 34px;
   --text-card--line-height: 1;
   --text-price: 32px;
@@ -69,6 +74,8 @@
   --text-lead--line-height: 1.6;
   --text-body: 16px;
   --text-body--line-height: 1.6;
+  --text-story: 17px; /* about page long-form copy */
+  --text-story--line-height: 1.7;
   --text-button: 13px;
   --text-button--line-height: 1;
   --text-label: 11px;

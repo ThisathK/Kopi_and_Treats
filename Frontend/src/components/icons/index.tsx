@@ -71,3 +71,26 @@ export const CloseIcon = (p: IconProps) => (
     <path d="M6 6l12 12M18 6L6 18" />
   </Icon>
 )
+
+export const HomeIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3 11l9-7 9 7" />
+    <path d="M5 10v10h14V10" />
+    <path d="M12 20v-5" />
+  </Icon>
+)
+
+export const CupIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" />
+    <path d="M17 11h1a3 3 0 0 1 0 6h-1" />
+    <path d="M8 3c-1 1 1 2 0 3M12 3c-1 1 1 2 0 3" />
+  </Icon>
+)
+
+export const MapPinIcon = (p: IconProps) => (
+  <Icon strokeWidth="2.4" {...p}>
+    <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
+    <circle cx="12" cy="10" r="2.6" />
+  </Icon>
+)

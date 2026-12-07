@@ -1,29 +1,36 @@
 import type { Branch } from '@/types/content'
 
-/** Placeholder branch details from the design — replace with real content. */
+/**
+ * Two branches: Galle (the first) and Dalawella. Badges and taglines come from the About page design.
+ * Street addresses, hours, phones, photos and links are still placeholders.
+ */
 export const branches: Branch[] = [
   {
-    id: 'branch-1',
-    name: '[Branch 1 name]',
+    id: 'galle',
+    name: 'Galle',
     address: '[STREET ADDRESS]',
-    city: '[CITY]',
+    city: 'Galle',
     hours: '[DAYS] · [HOURS]',
     phone: '[PHONE NUMBER]',
     theme: 'latte',
-    photoLabel: 'Photo: Branch 1 storefront',
+    photoLabel: 'Photo: Galle branch',
     directionsHref: '/#branches',
     phoneHref: '/#branches',
+    badge: 'Where it all began',
+    tagline: 'home of the family mural',
   },
   {
-    id: 'branch-2',
-    name: '[Branch 2 name]',
+    id: 'dalawella',
+    name: 'Dalawella',
     address: '[STREET ADDRESS]',
-    city: '[CITY]',
+    city: 'Dalawella, Galle',
     hours: '[DAYS] · [HOURS]',
     phone: '[PHONE NUMBER]',
     theme: 'espresso',
-    photoLabel: 'Photo: Branch 2 interior',
+    photoLabel: 'Photo: Dalawella branch',
     directionsHref: '/#branches',
     phoneHref: '/#branches',
+    badge: 'Our second home',
+    tagline: 'the same warm welcome, by the coast',
   },
 ]

@@ -14,7 +14,7 @@ type Props = { links?: NavLink[] }
 export function Header({ links = homeNav }: Props) {
   return (
     <header className="relative z-10">
-      <Container size="wide" className="flex items-center justify-between gap-4 py-4 lg:grid lg:grid-cols-3 lg:py-[22px]">
+      <Container size="wide" className="flex items-center justify-between gap-4 py-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:py-[22px]">
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="m-0 flex list-none flex-wrap gap-x-7 gap-y-2 p-0 text-sm font-semibold uppercase tracking-nav">
             {links.map((link) => (

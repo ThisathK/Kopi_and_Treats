@@ -53,6 +53,9 @@ export type Branch = {
   image?: ContentImage
   directionsHref: string
   phoneHref: string
+  /** About page extras */
+  badge: string
+  tagline: string
 }
 
 /* ---------- Menu page ---------- */
@@ -103,4 +106,14 @@ export type MenuSectionGroup = {
   /** Full-width latte background band behind the group */
   band?: boolean
   rows: MenuRow[]
+}
+
+/* ---------- About page ---------- */
+
+export type AboutValue = {
+  title: string
+  tagline: string
+  body: string
+  icon: 'home' | 'heart' | 'cup'
+  theme: 'espresso' | 'latte' | 'sky'
 }

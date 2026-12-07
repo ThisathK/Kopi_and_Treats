@@ -1,4 +1,7 @@
 import hotLatte from '@/assets/images/hot-latte.webp'
+import blackTea from '@/assets/images/black-tea.webp'
+import familyMural from '@/assets/images/family-mural.webp'
+import fizzyMojito from '@/assets/images/fizzy-mojito.webp'
 import icedCoffee from '@/assets/images/iced-coffee.webp'
 import icedTea from '@/assets/images/iced-tea.webp'
 import milkshake from '@/assets/images/milkshake.webp'
@@ -8,6 +11,24 @@ import treatsBox from '@/assets/images/treats-box.webp'
 import type { ContentImage } from '@/types/content'
 
 export const images = {
+  blackTea: {
+    src: blackTea,
+    alt: 'A cup of black tea on a saucer with two small biscuits, served on a wooden tray',
+    width: 1400,
+    height: 672,
+  },
+  fizzyMojito: {
+    src: fizzyMojito,
+    alt: 'A sparkling mocktail topped with fresh mint in a Kopi & Treats cup',
+    width: 895,
+    height: 1400,
+  },
+  familyMural: {
+    src: familyMural,
+    alt: 'Hand-painted mural of a smiling family holding milkshakes, bubble tea, coffee and cake in front of green and yellow sun rays',
+    width: 2000,
+    height: 796,
+  },
   icedCoffee: {
     src: icedCoffee,
     alt: 'Kopi & Treats iced coffee in a branded cup',
