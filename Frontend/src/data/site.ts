@@ -7,7 +7,7 @@ export const site = {
   tagline: 'Sip. Savour. Smile',
   website: 'www.kopiandtreats.com',
   /** Where every "Order ahead" / "Order now" CTA points. Placeholder until an ordering destination exists. */
-  orderHref: '/#branches',
+  orderHref: '/#order',
   /** "Plan a gathering" CTA. Placeholder until an enquiry form / contact exists. */
   gatheringsHref: '/#events',
   gatheringsPrice: '[PRICE]',

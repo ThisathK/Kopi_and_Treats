@@ -6,6 +6,10 @@ import blueCuracaoSquare from '@/assets/images/blue-curacao-square.webp'
 import familyMuralPortrait from '@/assets/images/family-mural-portrait.webp'
 import icedCoffee from '@/assets/images/iced-coffee.webp'
 import latteArt from '@/assets/images/latte-art.webp'
+import milkAlmond from '@/assets/images/milk-almond.webp'
+import milkCoconut from '@/assets/images/milk-coconut.webp'
+import milkOat from '@/assets/images/milk-oat.webp'
+import milkSoya from '@/assets/images/milk-soya.webp'
 import icedTea from '@/assets/images/iced-tea.webp'
 import milkshake from '@/assets/images/milkshake.webp'
 import mochaFrappe from '@/assets/images/mocha-frappe.webp'
@@ -14,6 +18,11 @@ import treatsBox from '@/assets/images/treats-box.webp'
 import type { ContentImage } from '@/types/content'
 
 export const images = {
+  /* Plant-milk illustrations (square crops, shown as circles on the menu page) */
+  milkAlmond: { src: milkAlmond, alt: 'Almonds splashing into milk', width: 320, height: 320 },
+  milkCoconut: { src: milkCoconut, alt: 'Coconut in a swirl of milk', width: 320, height: 320 },
+  milkOat: { src: milkOat, alt: 'Oats in a swirl of milk', width: 320, height: 320 },
+  milkSoya: { src: milkSoya, alt: 'Soya beans in a swirl of milk', width: 320, height: 320 },
   /** Opaque portrait slice from the centre of the mural (no V cut-out), for the tall gallery tile */
   familyMuralPortrait: {
     src: familyMuralPortrait,

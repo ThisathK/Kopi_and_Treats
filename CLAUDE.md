@@ -143,7 +143,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `Container`: `size="wide" | "main"`.
 
 **UI primitives** (`components/ui/`)
-- `Button`: `variant` primary / brick / outline-dark / outline-light; `size` header / md / lg / xl (52px, menu CTA); optional `offsetShadow`.
+- `Button`: `variant` primary / dark / brick / outline-dark / outline-light; `size` header / md / lg / xl (52px, menu CTA); optional `offsetShadow`.
 - `IconButton`: 50px circular social link. `tone="facebook"` fills Facebook blue on hover.
 - `SmartLink`: router `Link` for paths starting with `/`; `<a>` otherwise; external links open in a new tab.
 - `Chip`, `Eyebrow`, `DisplayHeading` (`size` maps to the type scale), `Tagline`.
@@ -160,7 +160,13 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 **Sections** (`features/`)
 - `home/HeroSection`: header, beans, H1, the iced-coffee photo (replaces the design's cup illustration), and the badge.
 - `home/FeatureChips`
-- `home/MenuPreview` with `menu/MenuCategoryCard`. The grid uses **subgrid** rows (`row-span-3 grid-rows-subgrid`), so titles, photos and CTAs line up even when a title wraps.
+- `home/MenuPreview` with `menu/MenuCategoryCard`, then a dark "See the full menu →" button (`Button variant="dark"`). The grid uses **subgrid** rows (`row-span-3 grid-rows-subgrid`), so titles, photos and CTAs line up even when a title wraps.
+  - Each card is an `<article>`. The title and photo are one link to the menu section (`row-span-2` subgrid). "Order online →" is a separate `<button>` that opens the branch picker; a button can't sit inside a link.
+- `ordering/` (online ordering):
+  - `OrderBanner` (`#order`, right after the menu preview): "Order online" latte banner with "Order on PickMe Food" and "Order on Uber Eats".
+  - `OrderDialog`: native `<dialog>` + `showModal()`, which gives focus trap, Esc, backdrop click to close, an inert page and body scroll lock. Opened from a platform button, it lists each branch as one link to that branch's store on that app. Opened from a menu card, each branch shows both apps.
+  - `OrderDialogProvider` wraps the home page's `<main>` and renders the single dialog. Any child opens it with `useOrderDialog()(platformId?)`, from `orderDialogContext.ts`.
+  - Copy and the platform list are in `data/ordering.ts`; per-branch store URLs are `orderLinks` in `data/branches.ts`.
 - `home/GatheringsBanner` (`#events`)
 - `home/OffersSection` (`#offers`) with `offers/SocialPhones`, `PhoneFrame`, `OfferPostScreen`, `StoryScreen`
 - `branches/BranchesSection` (`#branches`) with `branches/BranchCard`
@@ -173,6 +179,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - `MenuGroup`: section heading plus rows.
   - `MenuPanelCard`: `layout="wide"` puts the photo beside a two-column list; `"stacked"` puts the photo on top, for half-width pairs. The `theme` sets background, tagline, leader and note colours.
   - `PriceList`: name, dotted leader, price.
+  - `MilkOptions` (`#milk-options`): "Make it your way" sky band after the Tea / Iced tea pair, showing the almond, coconut, oat and soya milk illustrations as circles. It's a `{ kind: 'milk' }` row in `data/menuPage.ts`; the four circles sit 2×2 below `sm` and in one row above.
 - `about/`:
   - `MuralFigure`: full-bleed family mural (transparent V cut-out) and caption.
   - `StorySection`, `ValuesSection` (three value cards), `PromiseBand` (full-bleed espresso quote).
@@ -181,7 +188,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 **Pages:** `HomePage` (`/`), `MenuPage` (`/menu`), `AboutPage` (`/about`), `NotFoundPage` (`*`). Each page sets its own `<title>` (React 19 hoists it).
 
 ### Section anchors
-- Home: `#top` (hero) · `#menu` · `#events` · `#offers` · `#branches` · `#gallery` · `#reviews`
+- Home: `#top` (hero) · `#menu` · `#order` · `#events` · `#offers` · `#branches` · `#gallery` · `#reviews`
 - About page: `#top` · `#branches`
 - Menu page: `#hot-coffee` `#cold-coffee` `#tea` `#iced-tea` `#milkshakes` `#frappe` `#fizzy` `#waffles` `#cakes`
 - Both pages: `#main` (skip-link target)
@@ -202,7 +209,7 @@ Frontend/
     │   ├── fonts/   brother-bold.woff · optima-regular.woff · inter-var.woff2
     │   ├── logos/   logo-long-light.png · logo-compact-dark.webp
     │   └── images/  iced-coffee · hot-latte · strawberry-waffles · iced-tea · treats-box · milkshake ·
-    │                mocha-frappe · family-mural · family-mural-portrait · black-tea · blue-curacao · blue-curacao-square · latte-art (.webp)
+    │                mocha-frappe · family-mural · family-mural-portrait · black-tea · blue-curacao · blue-curacao-square · milk-almond/coconut/oat/soya · latte-art (.webp)
     ├── components/
     │   ├── layout/        SiteLayout · HeroBand · PageHero · Header · MobileMenu · Footer · Container
     │   ├── ui/            Button · IconButton · SmartLink · Chip · Eyebrow · DisplayHeading ·
@@ -215,10 +222,11 @@ Frontend/
     │   ├── offers/    SocialPhones · PhoneFrame · OfferPostScreen · StoryScreen
     │   ├── branches/  BranchesSection · BranchCard · BranchMap
     │   ├── gallery/   GallerySection · ReviewBanner
-    │   ├── menu-page/ MenuCategoryNav · MenuGroup · MenuPanelCard · PriceList
+    │   ├── ordering/  OrderBanner · OrderDialog · OrderDialogProvider · orderDialogContext
+    │   ├── menu-page/ MenuCategoryNav · MenuGroup · MenuPanelCard · PriceList · MilkOptions
     │   └── about/     MuralFigure · StorySection · ValuesSection · PromiseBand · AboutBranchCard
     ├── pages/     HomePage · MenuPage · AboutPage · NotFoundPage
-    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · images
+    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · ordering · images
     ├── hooks/     useScrollToHash · useLockBodyScroll
     ├── lib/       maps (embed / directions / search URLs)
     └── types/     content.ts
@@ -266,7 +274,8 @@ Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo w
 - Branch street addresses, hours, phones and call links (`data/branches.ts`). Maps and directions use, in priority order, `placeId` → `coordinates` ({ lat, lng }) → `mapQuery` ("Kopi & Treats, <area>, Sri Lanka").
 - Offer and story mockup copy (`data/offers.ts`). The story photo is the Blue Curacao square crop, and the post avatar is the compact dark logo on white (`assets/logos/logo-compact-dark.webp`)
 - Gallery photos for the cozy seating corner, Dalawella storefront and barista at work (`data/gallery.ts`). The latte-art, treats and mural tiles use existing photos; the mural tile uses an opaque portrait slice so the V cut-out doesn't show.
-- `site.orderHref` (currently `/#branches`) and `site.gatheringsHref` (currently `/#events`), until real destinations exist
+- Branch `orderLinks` (PickMe Food / Uber Eats) point at the apps' home pages until each branch's store URLs are known (`data/branches.ts`)
+- `site.orderHref` (currently `/#order`, the Order online banner; used by "Order ahead") and `site.gatheringsHref` (currently `/#events`), until real destinations exist
 
 ## Responsive rules
 

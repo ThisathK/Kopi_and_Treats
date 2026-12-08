@@ -52,6 +52,17 @@ export type GalleryTile = {
   wellClassName: string
 }
 
+/** Delivery apps the café is on */
+export type DeliveryPlatformId = 'pickme' | 'uberEats'
+
+export type DeliveryPlatform = {
+  id: DeliveryPlatformId
+  /** Short name ("PickMe Food") */
+  name: string
+  /** Button label on the home page banner */
+  cta: string
+}
+
 export type Branch = {
   id: string
   name: string
@@ -67,6 +78,8 @@ export type Branch = {
   /** Optional Google Place ID: pins the exact listing (with its name). Takes priority over coordinates. */
   placeId?: string
   phoneHref: string
+  /** This branch's store page on each delivery app */
+  orderLinks: Record<DeliveryPlatformId, string>
   /** About page extras */
   badge: string
   tagline: string
@@ -109,9 +122,20 @@ export type MenuPanel = {
 }
 
 /** A row on the menu page: one wide panel (photo beside the list) or a pair of stacked panels */
+/** "Make it your way": plant-based milk swaps shown as round illustrations */
+export type MilkOptionsBand = {
+  id: string
+  kicker: string
+  title: string
+  tagline: string
+  body: string
+  options: { name: string; image: ContentImage }[]
+}
+
 export type MenuRow =
   | { kind: 'wide'; panel: MenuPanel; photoSide: 'left' | 'right' }
   | { kind: 'pair'; panels: [MenuPanel, MenuPanel] }
+  | { kind: 'milk'; band: MilkOptionsBand }
 
 export type MenuSectionGroup = {
   id: string

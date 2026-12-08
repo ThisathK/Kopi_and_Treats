@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import clsx from 'clsx'
 import { SmartLink } from '@/components/ui/SmartLink'
 
-type Variant = 'primary' | 'brick' | 'outline-dark' | 'outline-light'
+type Variant = 'primary' | 'dark' | 'brick' | 'outline-dark' | 'outline-light'
 type Size = 'header' | 'md' | 'lg' | 'xl'
 
 type Props = {
@@ -17,6 +17,7 @@ type Props = {
 
 const variants: Record<Variant, string> = {
   primary: 'bg-orange text-espresso hover:bg-orange-soft',
+  dark: 'bg-espresso text-cream hover:bg-roast',
   brick: 'bg-brick text-cream hover:bg-caramel',
   'outline-dark': 'border-2 border-espresso text-espresso hover:bg-espresso hover:text-cream',
   'outline-light': 'border-2 border-cream text-cream hover:bg-cream hover:text-espresso',

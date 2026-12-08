@@ -1,5 +1,7 @@
+import { Button } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { menuCategories } from '@/data/menu'
+import { fullMenuCta } from '@/data/ordering'
 import { MenuCategoryCard } from '@/features/menu/MenuCategoryCard'
 
 export function MenuPreview() {
@@ -17,6 +19,10 @@ export function MenuPreview() {
           <MenuCategoryCard key={category.id} category={category} />
         ))}
       </div>
+      <Button href={fullMenuCta.href} variant="dark" size="xl" className="self-center">
+        {fullMenuCta.label}
+        <span aria-hidden="true">→</span>
+      </Button>
     </section>
   )
 }

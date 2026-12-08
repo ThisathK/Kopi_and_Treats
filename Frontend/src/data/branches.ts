@@ -2,6 +2,7 @@ import type { Branch } from '@/types/content'
 
 /**
  * Two branches: Galle (the first) and Dalawella. Badges and taglines come from the About page design.
+ * orderLinks are placeholders (app home pages) until each branch's store URLs are known.
  * Street addresses, hours, phones and the call links are still placeholders.
  * Map + "Get directions" use, in priority order: placeId (Google Place ID) → coordinates → mapQuery.
  */
@@ -14,24 +15,28 @@ export const branches: Branch[] = [
     mapQuery: 'Kopi & Treats, Galle, Sri Lanka',
     coordinates: { lat: 6.051155467936555, lng:80.20907503788229 }, 
     hours: 'ALL DAYS EXCEPT WEDNESDAY · 10.30AM–8.30PM',
-    phone: '+94767654165',
+    phone: '+94 76 7654165',
     theme: 'latte',
     phoneHref: '/#branches',
+    // Placeholders: replace with this branch's store pages on each app
+    orderLinks: { pickme: 'https://food.pickme.lk/', uberEats: 'https://www.ubereats.com/lk' },
     badge: 'Where it all began',
     tagline: 'home of the family mural',
   },
   {
     id: 'dalawella',
     name: 'Dalawella',
-    address: 'Matara Road, Dalawella',
+    address: 'Matara Road',
     city: 'Dalawella, Galle',
     mapQuery: 'Kopi & Treats, Dalawella, Sri Lanka',
     //6.002339704222014, 80.259850909047
     coordinates: { lat: 6.002339704222014, lng: 80.259850909047 }, // ← uncomment and add the Dalawella branch's coordinates
     hours: 'ALL DAYS · 7.30AM–7PM',
-    phone: '+94767654165',
+    phone: '+94 76 7654165',
     theme: 'espresso',
     phoneHref: '/#branches',
+    // Placeholders: replace with this branch's store pages on each app
+    orderLinks: { pickme: 'https://food.pickme.lk/', uberEats: 'https://www.ubereats.com/lk' },
     badge: 'Our second home',
     tagline: 'the same warm welcome, by the coast',
   },

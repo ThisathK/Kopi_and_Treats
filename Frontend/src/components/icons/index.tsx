@@ -95,6 +95,20 @@ export const StarIcon = (p: IconProps) => (
   </Icon>
 )
 
+export const BagIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M6 8h12l-1 13H7L6 8z" />
+    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+  </Icon>
+)
+
+export const ArrowUpRightIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M7 17L17 7" />
+    <path d="M8 7h9v9" />
+  </Icon>
+)
+
 export const MapPinIcon = (p: IconProps) => (
   <Icon strokeWidth="2.4" {...p}>
     <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />

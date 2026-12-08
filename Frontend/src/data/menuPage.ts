@@ -1,5 +1,5 @@
 import { images } from '@/data/images'
-import type { MenuPanel, MenuSectionGroup } from '@/types/content'
+import type { MenuPanel, MenuSectionGroup, MilkOptionsBand } from '@/types/content'
 
 /* Full menu, transcribed from the menu page design. Prices in LKR. */
 
@@ -220,6 +220,20 @@ const cakes: MenuPanel = {
   ],
 }
 
+const milkOptions: MilkOptionsBand = {
+  id: 'milk-options',
+  kicker: 'Milk options',
+  title: 'Make it your way',
+  tagline: 'swap in a plant-based milk',
+  body: 'Ask our team about adding almond, coconut, oat or soya milk to your drink.',
+  options: [
+    { name: 'Almond', image: images.milkAlmond },
+    { name: 'Coconut', image: images.milkCoconut },
+    { name: 'Oat', image: images.milkOat },
+    { name: 'Soya', image: images.milkSoya },
+  ],
+}
+
 export const menuSectionGroups: MenuSectionGroup[] = [
   {
     id: 'kopi-bar',
@@ -229,6 +243,7 @@ export const menuSectionGroups: MenuSectionGroup[] = [
       { kind: 'wide', panel: hotCoffee, photoSide: 'left' },
       { kind: 'wide', panel: coldCoffee, photoSide: 'right' },
       { kind: 'pair', panels: [tea, icedTea] },
+      { kind: 'milk', band: milkOptions },
     ],
   },
   {
