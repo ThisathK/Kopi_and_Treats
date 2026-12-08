@@ -2,7 +2,9 @@ import hotLatte from '@/assets/images/hot-latte.webp'
 import blackTea from '@/assets/images/black-tea.webp'
 import familyMural from '@/assets/images/family-mural.webp'
 import fizzyMojito from '@/assets/images/fizzy-mojito.webp'
+import familyMuralPortrait from '@/assets/images/family-mural-portrait.webp'
 import icedCoffee from '@/assets/images/iced-coffee.webp'
+import latteArt from '@/assets/images/latte-art.webp'
 import icedTea from '@/assets/images/iced-tea.webp'
 import milkshake from '@/assets/images/milkshake.webp'
 import mochaFrappe from '@/assets/images/mocha-frappe.webp'
@@ -11,6 +13,19 @@ import treatsBox from '@/assets/images/treats-box.webp'
 import type { ContentImage } from '@/types/content'
 
 export const images = {
+  /** Opaque portrait slice from the centre of the mural (no V cut-out), for the tall gallery tile */
+  familyMuralPortrait: {
+    src: familyMuralPortrait,
+    alt: 'Detail of the hand-painted family mural: smiling family members in front of green and yellow sun rays',
+    width: 438,
+    height: 737,
+  },
+  latteArt: {
+    src: latteArt,
+    alt: 'Hazelnut latte with a leaf of latte art, on a dark wooden table',
+    width: 1000,
+    height: 750,
+  },
   blackTea: {
     src: blackTea,
     alt: 'A cup of black tea on a saucer with two small biscuits, served on a wooden tray',

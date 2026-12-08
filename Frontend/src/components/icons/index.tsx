@@ -88,6 +88,20 @@ export const CupIcon = (p: IconProps) => (
   </Icon>
 )
 
+export const PencilIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+    <path d="M13.5 6.5l4 4" />
+  </Icon>
+)
+
+/** Filled star (rating) */
+export const StarIcon = (p: IconProps) => (
+  <Icon fill="currentColor" strokeWidth="1.2" {...p}>
+    <path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8L12 3z" />
+  </Icon>
+)
+
 export const MapPinIcon = (p: IconProps) => (
   <Icon strokeWidth="2.4" {...p}>
     <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />

@@ -39,7 +39,7 @@ export function PhotoFrame({ image, placeholder = 'Photo', placeholderStyle = 'p
         <span
           className={clsx(
             'text-label font-bold uppercase tracking-tag',
-            placeholderStyle === 'tag' && 'rounded-pill bg-cream px-3 py-1.5 text-espresso',
+            placeholderStyle === 'tag' && 'mx-3 rounded-pill bg-cream px-3 py-1.5 text-center text-espresso',
           )}
         >
           {placeholder}

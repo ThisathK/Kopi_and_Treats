@@ -41,6 +41,17 @@ export type MenuCategory = {
   href: string
 }
 
+/** Home page "Life at the corner" tile. `shape` sets its grid span. */
+export type GalleryTile = {
+  id: string
+  /** Placeholder label, shown until a photo is supplied */
+  label: string
+  image?: ContentImage
+  shape: 'large' | 'tall' | 'regular'
+  /** Well colour behind the photo / placeholder */
+  wellClassName: string
+}
+
 export type Branch = {
   id: string
   name: string
