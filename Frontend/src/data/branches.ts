@@ -9,12 +9,12 @@ export const branches: Branch[] = [
   {
     id: 'galle',
     name: 'Galle',
-    address: '[STREET ADDRESS]',
+    address: 'Wakwella Road, Galle',
     city: 'Galle',
     mapQuery: 'Kopi & Treats, Galle, Sri Lanka',
     coordinates: { lat: 6.051155467936555, lng:80.20907503788229 }, 
-    hours: '[DAYS] · [HOURS]',
-    phone: '[PHONE NUMBER]',
+    hours: 'ALL DAYS EXCEPT WEDNESDAY · 10.30AM–8.30PM',
+    phone: '+94767654165',
     theme: 'latte',
     phoneHref: '/#branches',
     badge: 'Where it all began',
@@ -23,13 +23,13 @@ export const branches: Branch[] = [
   {
     id: 'dalawella',
     name: 'Dalawella',
-    address: '[STREET ADDRESS]',
+    address: 'Matara Road, Dalawella',
     city: 'Dalawella, Galle',
     mapQuery: 'Kopi & Treats, Dalawella, Sri Lanka',
     //6.002339704222014, 80.259850909047
     coordinates: { lat: 6.002339704222014, lng: 80.259850909047 }, // ← uncomment and add the Dalawella branch's coordinates
-    hours: '[DAYS] · [HOURS]',
-    phone: '[PHONE NUMBER]',
+    hours: 'ALL DAYS · 7.30AM–7PM',
+    phone: '+94767654165',
     theme: 'espresso',
     phoneHref: '/#branches',
     badge: 'Our second home',
