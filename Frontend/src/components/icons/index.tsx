@@ -35,13 +35,6 @@ export const FacebookIcon = (p: IconProps) => (
   </Icon>
 )
 
-export const TikTokIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M14 3v11a4 4 0 1 1-4-4" />
-    <path d="M14 3c0 3 2.5 5 5 5" />
-  </Icon>
-)
-
 export const HeartIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />

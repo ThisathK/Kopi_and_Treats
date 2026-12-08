@@ -1,5 +1,6 @@
 import { CommentIcon, HeartIcon, SendIcon } from '@/components/icons'
 import { MiniCup } from '@/components/illustrations/MiniCup'
+import logoCompact from '@/assets/logos/logo-compact-dark.webp'
 import { offerPost } from '@/data/offers'
 
 /** Instagram-style feed post: weekend deal on an orange square. */
@@ -10,8 +11,11 @@ export function OfferPostScreen() {
         <span className="h-1.5 w-[70px] rounded-pill bg-espresso-deep" />
       </div>
       <div className="flex items-center gap-2 px-3 py-1.5">
-        <span className="size-[26px] rounded-pill border-2 border-orange bg-espresso" />
-        <span className="text-label font-bold">{offerPost.handle}</span>
+        {/* Profile picture: compact logo on white */}
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-pill border-2 border-orange bg-white p-[3px]">
+          <img src={logoCompact} alt="" width={160} height={123} className="block h-auto w-full" />
+        </span>
+        <span className="text-label font-bold">@{offerPost.handle}</span>
       </div>
       <div className="flex aspect-square flex-col justify-between bg-orange p-4">
         <span className="text-[9px] font-extrabold uppercase tracking-label">{offerPost.kicker}</span>

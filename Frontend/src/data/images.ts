@@ -1,7 +1,8 @@
 import hotLatte from '@/assets/images/hot-latte.webp'
 import blackTea from '@/assets/images/black-tea.webp'
 import familyMural from '@/assets/images/family-mural.webp'
-import fizzyMojito from '@/assets/images/fizzy-mojito.webp'
+import blueCuracao from '@/assets/images/blue-curacao.webp'
+import blueCuracaoSquare from '@/assets/images/blue-curacao-square.webp'
 import familyMuralPortrait from '@/assets/images/family-mural-portrait.webp'
 import icedCoffee from '@/assets/images/iced-coffee.webp'
 import latteArt from '@/assets/images/latte-art.webp'
@@ -32,11 +33,18 @@ export const images = {
     width: 1400,
     height: 672,
   },
-  fizzyMojito: {
-    src: fizzyMojito,
-    alt: 'A sparkling mocktail topped with fresh mint in a Kopi & Treats cup',
-    width: 895,
-    height: 1400,
+  blueCuracao: {
+    src: blueCuracao,
+    alt: 'Blue curaçao mocktail with fresh mint, a lime slice and a glass straw, held in an open hand',
+    width: 900,
+    height: 1350,
+  },
+  /** Square crop for the round photo in the story mockup */
+  blueCuracaoSquare: {
+    src: blueCuracaoSquare,
+    alt: 'Blue curaçao mocktail with fresh mint and a lime slice',
+    width: 480,
+    height: 480,
   },
   familyMural: {
     src: familyMural,

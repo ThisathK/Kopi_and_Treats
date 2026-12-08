@@ -1,4 +1,4 @@
-import { FacebookIcon, InstagramIcon, TikTokIcon } from '@/components/icons'
+import { FacebookIcon, InstagramIcon } from '@/components/icons'
 import { Button } from '@/components/ui/Button'
 import { DisplayHeading } from '@/components/ui/DisplayHeading'
 import { DottedRule } from '@/components/ui/DottedRule'
@@ -9,7 +9,7 @@ import { site } from '@/data/site'
 import { SocialPhones } from '@/features/offers/SocialPhones'
 
 export function OffersSection() {
-  const { instagram, facebook, tiktok } = site.socials
+  const { instagram, facebook } = site.socials
   return (
     <section
       id="offers"
@@ -34,11 +34,8 @@ export function OffersSection() {
           <Button href={instagram.href} variant="brick" className="w-full sm:w-auto">
             <InstagramIcon /> Follow @{instagram.handle}
           </Button>
-          <IconButton href={facebook.href} label="Kopi & Treats on Facebook">
+          <IconButton href={facebook.href} label="Kopi & Treats on Facebook" tone="facebook">
             <FacebookIcon />
-          </IconButton>
-          <IconButton href={tiktok.href} label="Kopi & Treats on TikTok">
-            <TikTokIcon />
           </IconButton>
         </div>
       </div>

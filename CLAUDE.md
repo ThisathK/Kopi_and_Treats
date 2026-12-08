@@ -84,6 +84,7 @@ npm run lint
 | `latte` / `latte-deep` | `#f2d7b3` / `#e4c08f` | Light cards, banner, wells, borders |
 | `cream` / `cream-soft` | `#fff4e2` / `#fff8ee` | Text on dark / offers panel |
 | `paper` | `#f6ecdd` | Page background |
+| `facebook` | `#1877f2` | Facebook brand blue (Facebook icon button hover) |
 
 ### Typography
 - `font-display`: **Brother** Bold (always uppercase)
@@ -143,7 +144,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 
 **UI primitives** (`components/ui/`)
 - `Button`: `variant` primary / brick / outline-dark / outline-light; `size` header / md / lg / xl (52px, menu CTA); optional `offsetShadow`.
-- `IconButton`: 50px circular social link.
+- `IconButton`: 50px circular social link. `tone="facebook"` fills Facebook blue on hover.
 - `SmartLink`: router `Link` for paths starting with `/`; `<a>` otherwise; external links open in a new tab.
 - `Chip`, `Eyebrow`, `DisplayHeading` (`size` maps to the type scale), `Tagline`.
 - `SectionHeading`: the tagline is optional. `spacing="loose"` (16px gaps, 1.05 leading) is for the menu page.
@@ -199,9 +200,9 @@ Frontend/
     ├── styles/      index.css · theme.css · fonts.css
     ├── assets/
     │   ├── fonts/   brother-bold.woff · optima-regular.woff · inter-var.woff2
-    │   ├── logos/   logo-long-light.png
+    │   ├── logos/   logo-long-light.png · logo-compact-dark.webp
     │   └── images/  iced-coffee · hot-latte · strawberry-waffles · iced-tea · treats-box · milkshake ·
-    │                mocha-frappe · family-mural · family-mural-portrait · black-tea · fizzy-mojito · latte-art (.webp)
+    │                mocha-frappe · family-mural · family-mural-portrait · black-tea · blue-curacao · blue-curacao-square · latte-art (.webp)
     ├── components/
     │   ├── layout/        SiteLayout · HeroBand · PageHero · Header · MobileMenu · Footer · Container
     │   ├── ui/            Button · IconButton · SmartLink · Chip · Eyebrow · DisplayHeading ·
@@ -254,7 +255,7 @@ The card sub-labels were written to fit the new names. Change them freely.
 | Waffles | strawberry waffles |
 | Cakes | treats box |
 
-Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo was supplied) and Fizzy drinks uses the strawberry-syrup popping drink (no mojito photo). Swap them when real photos exist. Originals: `Assets/Menu images/` (HEIC: convert with `sips -s format png` first).
+Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo was supplied) and Fizzy drinks uses the Blue Curacao photo (`UI Design/Menu images/Blue Curacao.JPG`; apply EXIF rotation when converting). Swap them when real photos exist. Originals: `Assets/Menu images/` (HEIC: convert with `sips -s format png` first).
 
 **Branches** (`data/branches.ts`): **Galle** (first branch, home of the family mural) and **Dalawella**. Names, badges and taglines come from the About design and are shared by the home and About pages.
 
@@ -263,7 +264,7 @@ Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo w
 **Still placeholders, deliberately** ("leave the other specifics for now"):
 - `[PRICE]`, `[HANDLE]`, `[WEBSITE]` and the social URLs (`data/site.ts`)
 - Branch street addresses, hours, phones and call links (`data/branches.ts`). Maps and directions use, in priority order, `placeId` → `coordinates` ({ lat, lng }) → `mapQuery` ("Kopi & Treats, <area>, Sri Lanka").
-- Offer and story mockup copy, plus the story photo (`data/offers.ts`)
+- Offer and story mockup copy (`data/offers.ts`). The story photo is the Blue Curacao square crop, and the post avatar is the compact dark logo on white (`assets/logos/logo-compact-dark.webp`)
 - Gallery photos for the cozy seating corner, Dalawella storefront and barista at work (`data/gallery.ts`). The latte-art, treats and mural tiles use existing photos; the mural tile uses an opaque portrait slice so the V cut-out doesn't show.
 - `site.orderHref` (currently `/#branches`) and `site.gatheringsHref` (currently `/#events`), until real destinations exist
 

@@ -158,7 +158,7 @@ const fizzy: MenuPanel = {
   theme: 'sky',
   wellClassName: 'bg-sky-well',
   photoLabel: 'Photo: mojito',
-  image: { ...images.fizzyMojito, position: '50% 25%' },
+  image: { ...images.blueCuracao, position: '50% 45%' },
   groups: [
     {
       items: [
