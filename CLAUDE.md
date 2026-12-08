@@ -51,6 +51,17 @@ npm run preview
 npm run lint
 ```
 
+### Environment variables
+
+- `Frontend/.env.example` is committed and documents every variable.
+- `Frontend/.env.local` holds the real values. It is git-ignored, along with `.env` and `.env.*` other than the example.
+- Variables:
+  - `VITE_GOOGLE_MAPS_API_KEY`: Google Maps Platform key. Enable the **Maps Embed API** for it.
+  - `VITE_GOOGLE_MAPS_MAP_ID`: optional, needed for Advanced Markers and cloud map styling.
+- Typed in `src/env.d.ts`. Read them with `import.meta.env.VITE_…`.
+- `VITE_` values are bundled into the public JS, so the key **must** be restricted by HTTP referrer and API in Google Cloud.
+- Restart the dev server after changing them.
+
 ---
 
 ## Design tokens (`src/styles/theme.css`)
@@ -152,6 +163,9 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `home/GatheringsBanner` (`#events`)
 - `home/OffersSection` (`#offers`) with `offers/SocialPhones`, `PhoneFrame`, `OfferPostScreen`, `StoryScreen`
 - `branches/BranchesSection` (`#branches`) with `branches/BranchCard`
+- `gallery/GallerySection` (`#gallery`, after Branches): "Life at the corner" photo mosaic, then "See more on Instagram". Tiles come from `data/gallery.ts`; each `shape` (`large` 2×2, `tall` 1×2, `regular`) sets its grid span. 2 columns below `lg`, 5 at `lg` and up; source order is the placement order. There's no design export for this section; it was built from a screenshot.
+- `gallery/ReviewBanner` (`#reviews`): "Enjoyed your visit?" espresso banner with one Google-review button per branch (`reviewUrl` in `lib/maps.ts`). This uses Google's write-review form when the branch has a `placeId`, and the branch's Maps listing otherwise.
+- `branches/BranchMap`: Google Maps embed (Maps Embed API, `place` mode) at the top of both branch cards, in place of a photo (branches have no photos). With no API key it renders a "View on Google Maps" link panel instead. URLs come from `lib/maps.ts`; "Get directions" uses the keyless `maps/dir/?api=1` URL.
 - `menu-page/`:
   - `MenuHero`
   - `MenuCategoryNav`: floating pill bar overlapping the hero. It wraps at `lg` and up and scrolls sideways below that.
@@ -161,12 +175,12 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `about/`:
   - `MuralFigure`: full-bleed family mural (transparent V cut-out) and caption.
   - `StorySection`, `ValuesSection` (three value cards), `PromiseBand` (full-bleed espresso quote).
-  - `AboutBranchCard`: badge on the photo, number, name, tagline, address and hours.
+  - `AboutBranchCard`: map, badge (moved off the image so it doesn't cover Google's place card), name, tagline, address and hours.
 
 **Pages:** `HomePage` (`/`), `MenuPage` (`/menu`), `AboutPage` (`/about`), `NotFoundPage` (`*`). Each page sets its own `<title>` (React 19 hoists it).
 
 ### Section anchors
-- Home: `#top` (hero) · `#menu` · `#events` · `#offers` · `#branches`
+- Home: `#top` (hero) · `#menu` · `#events` · `#offers` · `#branches` · `#gallery` · `#reviews`
 - About page: `#top` · `#branches`
 - Menu page: `#hot-coffee` `#cold-coffee` `#tea` `#iced-tea` `#milkshakes` `#frappe` `#fizzy` `#waffles` `#cakes`
 - Both pages: `#main` (skip-link target)
@@ -187,7 +201,7 @@ Frontend/
     │   ├── fonts/   brother-bold.woff · optima-regular.woff · inter-var.woff2
     │   ├── logos/   logo-long-light.png
     │   └── images/  iced-coffee · hot-latte · strawberry-waffles · iced-tea · treats-box · milkshake ·
-    │                mocha-frappe · family-mural · black-tea · fizzy-mojito (.webp)
+    │                mocha-frappe · family-mural · family-mural-portrait · black-tea · fizzy-mojito · latte-art (.webp)
     ├── components/
     │   ├── layout/        SiteLayout · HeroBand · PageHero · Header · MobileMenu · Footer · Container
     │   ├── ui/            Button · IconButton · SmartLink · Chip · Eyebrow · DisplayHeading ·
@@ -198,12 +212,14 @@ Frontend/
     │   ├── home/      HeroSection · FeatureChips · MenuPreview · GatheringsBanner · OffersSection
     │   ├── menu/      MenuCategoryCard
     │   ├── offers/    SocialPhones · PhoneFrame · OfferPostScreen · StoryScreen
-    │   ├── branches/  BranchesSection · BranchCard
+    │   ├── branches/  BranchesSection · BranchCard · BranchMap
+    │   ├── gallery/   GallerySection · ReviewBanner
     │   ├── menu-page/ MenuCategoryNav · MenuGroup · MenuPanelCard · PriceList
     │   └── about/     MuralFigure · StorySection · ValuesSection · PromiseBand · AboutBranchCard
     ├── pages/     HomePage · MenuPage · AboutPage · NotFoundPage
-    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · images
+    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · images
     ├── hooks/     useScrollToHash · useLockBodyScroll
+    ├── lib/       maps (embed / directions / search URLs)
     └── types/     content.ts
 ```
 
@@ -246,8 +262,9 @@ Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo w
 
 **Still placeholders, deliberately** ("leave the other specifics for now"):
 - `[PRICE]`, `[HANDLE]`, `[WEBSITE]` and the social URLs (`data/site.ts`)
-- Branch street addresses, hours, phones, photos and directions/call links (`data/branches.ts`)
+- Branch street addresses, hours, phones and call links (`data/branches.ts`). Maps and directions use, in priority order, `placeId` → `coordinates` ({ lat, lng }) → `mapQuery` ("Kopi & Treats, <area>, Sri Lanka").
 - Offer and story mockup copy, plus the story photo (`data/offers.ts`)
+- Gallery photos for the cozy seating corner, Dalawella storefront and barista at work (`data/gallery.ts`). The latte-art, treats and mural tiles use existing photos; the mural tile uses an opaque portrait slice so the V cut-out doesn't show.
 - `site.orderHref` (currently `/#branches`) and `site.gatheringsHref` (currently `/#events`), until real destinations exist
 
 ## Responsive rules
