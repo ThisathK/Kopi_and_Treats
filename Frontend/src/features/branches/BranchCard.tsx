@@ -1,7 +1,8 @@
 import clsx from 'clsx'
 import { Button } from '@/components/ui/Button'
 import { DisplayHeading } from '@/components/ui/DisplayHeading'
-import { PhotoFrame } from '@/components/ui/PhotoFrame'
+import { BranchMap } from '@/features/branches/BranchMap'
+import { directionsUrl } from '@/lib/maps'
 import type { Branch } from '@/types/content'
 
 const themes = {
@@ -13,12 +14,7 @@ export function BranchCard({ branch }: { branch: Branch }) {
   const theme = themes[branch.theme]
   return (
     <article className={clsx('flex flex-col gap-[18px] rounded-section p-4', theme.card)}>
-      <PhotoFrame
-        image={branch.image}
-        placeholder={branch.photoLabel}
-        placeholderStyle="tag"
-        className={clsx('h-[220px] rounded-photo-lg sm:h-[260px]', theme.well)}
-      />
+      <BranchMap branch={branch} wellClassName={theme.well} className="h-[220px] rounded-photo-lg sm:h-[260px]" />
       <div className="flex flex-col gap-3 px-3 pb-3">
         <DisplayHeading as="h3" size="branch">
           {branch.name}
@@ -31,7 +27,7 @@ export function BranchCard({ branch }: { branch: Branch }) {
           {branch.phone}
         </p>
         <div className="mt-1 flex flex-wrap gap-3">
-          <Button href={branch.directionsHref} variant="primary" size="md">
+          <Button href={directionsUrl(branch)} variant="primary" size="md">
             Get directions
           </Button>
           <Button href={branch.phoneHref} variant={theme.outline} size="md">

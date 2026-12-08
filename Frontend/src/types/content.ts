@@ -49,9 +49,12 @@ export type Branch = {
   hours: string
   phone: string
   theme: Extract<CardTheme, 'latte' | 'espresso'>
-  photoLabel: string
-  image?: ContentImage
-  directionsHref: string
+  /** What Google Maps searches for (map + directions). Use the street address once known. */
+  mapQuery: string
+  /** Optional exact pin location (decimal degrees). Overrides mapQuery for the map and directions. */
+  coordinates?: { lat: number; lng: number }
+  /** Optional Google Place ID: pins the exact listing (with its name). Takes priority over coordinates. */
+  placeId?: string
   phoneHref: string
   /** About page extras */
   badge: string

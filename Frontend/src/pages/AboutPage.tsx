@@ -43,8 +43,8 @@ export function AboutPage() {
               spacing="loose"
             />
             <div className="flex flex-wrap gap-6">
-              {branches.map((branch, i) => (
-                <AboutBranchCard key={branch.id} branch={branch} index={i} />
+              {branches.map((branch) => (
+                <AboutBranchCard key={branch.id} branch={branch} />
               ))}
             </div>
           </section>
