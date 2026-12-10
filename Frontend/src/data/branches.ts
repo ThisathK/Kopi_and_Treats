@@ -36,7 +36,7 @@ export const branches: Branch[] = [
     theme: 'espresso',
     phoneHref: '/#branches',
     // Placeholders: replace with this branch's store pages on each app
-    orderLinks: { pickme: 'https://food.pickme.lk/', uberEats: 'https://www.ubereats.com/lk' },
+    orderLinks: { pickme: 'https://food.pickme.lk/', uberEats: 'https://www.ubereats.com/lk/store/kopi-%26-treats/eeUPjR8DW2eapwqbvJfUvA?diningMode=DELIVERY&sc=SEARCH_SUGGESTION' },
     badge: 'Our second home',
     tagline: 'the same warm welcome, by the coast',
   },
