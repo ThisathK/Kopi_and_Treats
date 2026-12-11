@@ -10,7 +10,7 @@ export const site = {
   orderHref: '/#order',
   /** "Plan a gathering" CTA. Placeholder until an enquiry form / contact exists. */
   gatheringsHref: '/#events',
-  gatheringsPrice: '[PRICE]',
+  gatheringsPrice: '5000 LKR Onwards',
   socials: {
     /** handle without the @ (components add it) */
     instagram: { handle: 'kopiandtreats', href: 'https://www.instagram.com/kopiandtreats/' },

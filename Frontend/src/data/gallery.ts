@@ -27,7 +27,7 @@ export const galleryTiles: GalleryTile[] = [
     wellClassName: 'bg-roast',
   },
   { id: 'treats', label: 'Photo: treats on the counter', image: images.treatsBox, shape: 'regular', wellClassName: 'bg-orange-soft' },
-  { id: 'storefront', label: 'Photo: Dalawella storefront', shape: 'regular', wellClassName: 'bg-latte-deep' },
+  { id: 'storefront', label: 'Photo: Dalawella storefront', image: images.dalawellaStorefront, shape: 'regular', wellClassName: 'bg-latte-deep' },
   { id: 'barista', label: 'Photo: barista at work', shape: 'regular', wellClassName: 'bg-latte' },
 ]
 

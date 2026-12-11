@@ -1,5 +1,6 @@
 import hotLatte from '@/assets/images/hot-latte.webp'
 import blackTea from '@/assets/images/black-tea.webp'
+import dalawellaStorefront from '@/assets/images/dalawella-storefront.webp'
 import familyMural from '@/assets/images/family-mural.webp'
 import blueCuracao from '@/assets/images/blue-curacao.webp'
 import blueCuracaoSquare from '@/assets/images/blue-curacao-square.webp'
@@ -29,6 +30,13 @@ export const images = {
     alt: 'Detail of the hand-painted family mural: smiling family members in front of green and yellow sun rays',
     width: 438,
     height: 737,
+  },
+  dalawellaStorefront: {
+    src: dalawellaStorefront,
+    alt: 'The Dalawella branch at dusk: a white container café with glass doors, string lights and palm trees behind',
+    width: 1200,
+    height: 800,
+    position: '90% 50%',
   },
   latteArt: {
     src: latteArt,
