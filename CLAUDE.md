@@ -48,8 +48,8 @@ gutters (1288 / 1384).
 ```
 npm install
 npm run dev       # react-router dev
-npm run build     # tsc -b && react-router build && scripts/postbuild.mjs  → build/client
-npm run preview   # serves build/client with Cloudflare Pages' rules (scripts/preview.mjs), default port 4173; pass -- --port N
+npm run build     # tsc -b && react-router build && scripts/postbuild.mjs  → dist
+npm run preview   # serves dist/ with Cloudflare Pages' rules (scripts/preview.mjs), default port 4173; pass -- --port N
 npm run lint
 ```
 
@@ -219,6 +219,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - **Prerendering:** `react-router.config.ts` lists `/`, `/menu`, `/about`, `/gallery` and `/404`. A new page goes in that list, in `scripts/postbuild.mjs` and in `public/sitemap.xml`.
 - **`scripts/postbuild.mjs`:**
   - Flattens `build/client/<page>/index.html` to `<page>.html`. Cloudflare serves those at `/menu` without redirecting to `/menu/`.
+  - Moves the finished site from `build/client` to `./dist` and deletes `build/` (the server bundle is only used while prerendering).
   - Turns the `/404` prerender into `404.html`. Cloudflare serves it, with a real 404 status, for unknown paths.
 - **`public/` files:**
   - `favicon.png` (512px): the wordmark without the tagline, on a latte rounded square, so it shows on dark browser tabs. `apple-touch-icon.png` (180px) is a full square, because iOS adds its own corners.
@@ -229,7 +230,10 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 
 ## Deployment (Cloudflare Pages)
 
-- **Build settings:** root directory `Frontend`, build command `npm run build`, output directory `build/client`. Set `NODE_VERSION` to 24 and `VITE_GOOGLE_MAPS_API_KEY` in the project's environment variables. Vite reads it at build time.
+- **Build settings:**
+  - Root directory `Frontend`, build command `npm run build`.
+  - The output directory is `./dist`, set by `Frontend/wrangler.jsonc` (`pages_build_output_dir`). With that file present, Cloudflare treats it as the source of truth for the settings it contains, so those can't be edited in the dashboard. The project `name` in it must match the Pages project name.
+  - Set `NODE_VERSION` to 24 and `VITE_GOOGLE_MAPS_API_KEY` in the project's environment variables. Vite reads it at build time.
 - **Domain:**
   - Add `kopiandtreats.com` as the custom domain.
   - Add `www.kopiandtreats.com` too, plus a Cloudflare **Redirect Rule**: hostname equals `www.kopiandtreats.com` → `https://kopiandtreats.com${path}`, 301, preserve query string.
@@ -249,7 +253,7 @@ reduced motion) and also works when the same link is clicked twice or when comin
 
 ```
 Frontend/
-├── react-router.config.ts (static prerender) · vite.config.ts (@ alias → src) · tsconfig*.json · eslint.config.js
+├── react-router.config.ts (static prerender) · wrangler.jsonc (Pages: output ./dist) · vite.config.ts (@ alias → src) · tsconfig*.json · eslint.config.js
 ├── scripts/     postbuild.mjs (flat page files + 404.html) · preview.mjs (Cloudflare-like local server)
 ├── public/      favicon.png · apple-touch-icon.png · og-image.jpg · logo.png · robots.txt · sitemap.xml · _headers
 └── src/

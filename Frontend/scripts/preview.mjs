@@ -1,11 +1,11 @@
-// Serves build/client the way Cloudflare Pages does, for checking the production build locally:
+// Serves dist/ the way Cloudflare Pages does, for checking the production build locally:
 // /menu → menu.html, / → index.html, files as-is, anything else → 404.html with a 404 status.
 // Usage: npm run preview [-- --port 4173]
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 
-const root = 'build/client'
+const root = 'dist'
 const portFlag = process.argv.indexOf('--port')
 const port = Number(portFlag > -1 ? process.argv[portFlag + 1] : 4173)
 const types = {
