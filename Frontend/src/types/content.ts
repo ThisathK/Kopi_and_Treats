@@ -25,6 +25,11 @@ export type ContentImage = {
    * Overrides fit/position.
    */
   topAnchoredWidth?: number
+  /**
+   * Like topAnchoredWidth, but sized by the frame's height (e.g. 1.12 = 112% of it), so the result
+   * doesn't change with the frame's width. Anything below the frame crops off. Overrides fit/position.
+   */
+  topAnchoredHeight?: number
 }
 
 export type Feature = {

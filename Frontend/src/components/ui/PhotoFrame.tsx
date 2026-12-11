@@ -11,6 +11,12 @@ type Props = {
   loading?: 'lazy' | 'eager'
 }
 
+function imageLayout(image: ContentImage): string {
+  if (image.topAnchoredWidth) return 'top-5 left-1/2 h-auto max-w-none -translate-x-1/2'
+  if (image.topAnchoredHeight) return 'top-3 left-1/2 w-auto max-w-none -translate-x-1/2'
+  return clsx('inset-0 size-full', image.fit === 'contain' ? 'object-contain p-4' : 'object-cover')
+}
+
 /** Rounded image well. Background colour, size and radius come from className. */
 export function PhotoFrame({ image, placeholder = 'Photo', placeholderStyle = 'plain', className, loading = 'lazy' }: Props) {
   return (
@@ -23,16 +29,13 @@ export function PhotoFrame({ image, placeholder = 'Photo', placeholderStyle = 'p
           height={image.height}
           loading={loading}
           decoding="async"
-          className={clsx(
-            'absolute',
-            image.topAnchoredWidth
-              ? 'top-5 left-1/2 h-auto max-w-none -translate-x-1/2'
-              : ['inset-0 size-full', image.fit === 'contain' ? 'object-contain p-4' : 'object-cover'],
-          )}
+          className={clsx('absolute', imageLayout(image))}
           style={
             image.topAnchoredWidth
               ? { width: `${image.topAnchoredWidth * 100}%` }
-              : { objectPosition: image.position }
+              : image.topAnchoredHeight
+                ? { height: `${image.topAnchoredHeight * 100}%` }
+                : { objectPosition: image.position }
           }
         />
       ) : (

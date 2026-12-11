@@ -11,13 +11,14 @@ const absolute = (path: string) => `${site.url}${path}`
  * Returned from each route module's `meta` export, so they are in the prerendered HTML.
  */
 export function pageMeta(page: PageKey, extra: MetaDescriptor[] = []): MetaDescriptor[] {
-  const { path, title, description } = pageSeo[page]
+  const entry = pageSeo[page]
+  const { path, title, description } = entry
   const url = absolute(path)
   const image = absolute(shareImage.path)
   return [
     { title },
     { name: 'description', content: description },
-    ...(page === 'notFound' ? [{ name: 'robots', content: 'noindex' }] : [{ tagName: 'link', rel: 'canonical', href: url }]),
+    ...('noindex' in entry ? [{ name: 'robots', content: 'noindex' }] : [{ tagName: 'link', rel: 'canonical', href: url }]),
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: site.name },
     { property: 'og:locale', content: 'en_GB' },

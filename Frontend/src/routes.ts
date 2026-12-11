@@ -12,6 +12,7 @@ export default [
     route('menu', 'routes/menu.tsx'),
     route('about', 'routes/about.tsx'),
     route('gallery', 'routes/gallery.tsx'),
+    route('review', 'routes/review.tsx'),
     route('*', 'routes/not-found.tsx'),
   ]),
 ] satisfies RouteConfig

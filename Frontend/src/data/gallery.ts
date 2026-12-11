@@ -52,6 +52,13 @@ export const reviewBanner = {
   note: 'Opens Google in a new tab',
 }
 
+/** The /review page: the QR code in the cafés links here */
+export const reviewPage = {
+  kicker: 'thank you for stopping by',
+  title: 'Leave a review',
+  intro: 'Pick the branch you visited and tell Google how we did. It only takes a minute.',
+}
+
 /** The /gallery page */
 export const galleryPage = {
   hero: {

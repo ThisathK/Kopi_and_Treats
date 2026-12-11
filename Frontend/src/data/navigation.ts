@@ -34,6 +34,14 @@ export const galleryPageNav: NavLink[] = [
   { label: 'Gallery', href: '/gallery', current: true },
 ]
 
+/** Header nav on the /review page (QR code landing page): no current page */
+export const reviewPageNav: NavLink[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'About', href: '/about' },
+  { label: 'Gallery', href: '/gallery' },
+]
+
 export const footerNav: NavLink[] = [
   { label: 'Menu', href: '/menu' },
   { label: 'About', href: '/about' },

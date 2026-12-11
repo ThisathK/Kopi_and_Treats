@@ -24,7 +24,8 @@ export const menuCategories: MenuCategory[] = [
     title: 'Iced Kopi',
     subtitle: 'Cold & creamy',
     theme: 'sky',
-    image: images.icedCoffee,
+    // Sized by the well's height and cropped at the base, so the cup reads as big as the iced tea photo
+    image: { ...images.icedCoffee, topAnchoredHeight: 1.14 },
     href: '/menu#cold-coffee',
   },
   {

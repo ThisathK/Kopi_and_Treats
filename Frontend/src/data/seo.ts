@@ -26,10 +26,18 @@ export const pageSeo = {
     title: 'Gallery | Kopi & Treats',
     description: 'Friends, families and travellers enjoying coffee and treats at Kopi & Treats in Galle and Dalawella.',
   },
+  review: {
+    path: '/review',
+    title: 'Leave a review | Kopi & Treats',
+    description: 'Enjoyed your visit? Leave Kopi & Treats a quick review on Google for our Galle or Dalawella branch.',
+    // Reached from the QR code in the cafés; the same buttons are on the home page, so keep it out of search
+    noindex: true,
+  },
   notFound: {
     path: '/404',
     title: 'Page not found | Kopi & Treats',
     description: 'We couldn’t find that page.',
+    noindex: true,
   },
 } as const
 

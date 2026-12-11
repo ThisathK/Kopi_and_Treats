@@ -9,7 +9,7 @@
 import { existsSync, renameSync, rmSync } from 'node:fs'
 
 const out = 'build/client'
-for (const page of ['menu', 'about', 'gallery', '404']) {
+for (const page of ['menu', 'about', 'gallery', 'review', '404']) {
   const from = `${out}/${page}/index.html`
   if (!existsSync(from)) throw new Error(`${from} is missing: is '/${page}' in the prerender list (react-router.config.ts)?`)
   renameSync(from, `${out}/${page}.html`)
@@ -19,4 +19,4 @@ for (const page of ['menu', 'about', 'gallery', '404']) {
 rmSync('dist', { recursive: true, force: true })
 renameSync(out, 'dist')
 rmSync('build', { recursive: true, force: true })
-console.log('postbuild: wrote dist/ (menu.html, about.html, gallery.html, 404.html, …)')
+console.log('postbuild: wrote dist/ (menu.html, about.html, gallery.html, review.html, 404.html, …)')

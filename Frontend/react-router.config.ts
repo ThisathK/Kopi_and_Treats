@@ -9,5 +9,5 @@ export default {
   appDirectory: 'src',
   ssr: false,
   // '/404' renders the catch-all route; scripts/postbuild.mjs copies it to 404.html
-  prerender: ['/', '/menu', '/about', '/gallery', '/404'],
+  prerender: ['/', '/menu', '/about', '/gallery', '/review', '/404'],
 } satisfies Config

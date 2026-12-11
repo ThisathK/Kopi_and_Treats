@@ -8,6 +8,7 @@ Tagline: *Sip. Savour. Smile.*
 - **`/menu`**: the full menu.
 - **`/about`**: the family story, values and both branches.
 - **`/gallery`**: guest photos in a masonry grid with a lightbox.
+- **`/review`**: QR-code landing page for the cafés. A short hero, the review banner (one Google-review button per branch) and links to the menu and home. It has `noindex` and isn't in the sitemap.
 
 Other routes go to a 404 page.
 
@@ -138,7 +139,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `SiteLayout`: skip link, `<Outlet/>`, `Footer`, all inside `OrderDialogProvider` so any page (and the header) can open the order dialog. Calls `useScrollToHash`.
 - `PageHero`: inner-page hero (kicker, title, intro) inside `HeroBand`, used by Menu, About and Gallery.
 - `HeroBand`: the dark espresso band at the top of every page, containing `Header` and `BeanScatter`, with the page's hero content passed as children. Takes the page's `links`.
-- `Header`: takes `links` (`homeNav`, `menuPageNav`, `aboutPageNav` or `galleryPageNav`). A link with `current: true` is shown in orange and gets `aria-current="page"`.
+- `Header`: takes `links` (`homeNav`, `menuPageNav`, `aboutPageNav`, `galleryPageNav` or `reviewPageNav`). A link with `current: true` is shown in orange and gets `aria-current="page"`.
   - At `lg` and up: `1fr auto 1fr` grid (nav · logo · "Order ahead"). The home nav has five links; they only fit the 1024px column at 13px / .08em / 14px gaps, so that applies from `lg` and the design's 14px / .12em / 28px returns at `xl`.
   - Below `lg`: logo + `MobileMenu`.
 - `MobileMenu`: hamburger and full-screen espresso drawer. Closes on Esc, locks body scroll, returns focus to the toggle.
@@ -202,7 +203,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - `StorySection`, `ValuesSection` (three value cards), `PromiseBand` (full-bleed espresso quote).
   - `AboutBranchCard`: map, badge (moved off the image so it doesn't cover Google's place card), name, tagline, address and hours.
 
-**Pages:** `HomePage` (`/`), `MenuPage` (`/menu`), `AboutPage` (`/about`), `GalleryPage` (`/gallery`), `NotFoundPage` (`*`).
+**Pages:** `HomePage` (`/`), `MenuPage` (`/menu`), `AboutPage` (`/about`), `GalleryPage` (`/gallery`), `ReviewPage` (`/review`), `NotFoundPage` (`*`).
 - Routes are declared in `src/routes.ts`. Each `src/routes/*.tsx` module default-exports its page (from `pages/`) and exports `meta`.
 - `src/root.tsx` is the HTML document: font preloads, favicon, `<Meta/>`, `<Links/>`, `<Scripts/>`. Global CSS is imported there.
 - Pages contain no `<title>`; `meta` supplies it.
@@ -212,11 +213,11 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - **Per-page tags:** `pageMeta(page)` in `lib/seo.ts` returns the title, description, canonical URL, Open Graph and Twitter card for each page.
   - Copy is in `data/seo.ts`.
   - The canonical origin is `site.url` (`https://kopiandtreats.com`, no www).
-  - The 404 page gets `noindex` instead of a canonical.
+  - Pages with `noindex: true` in `data/seo.ts` (404 and `/review`) get `noindex` instead of a canonical.
 - **Structured data:** `businessJsonLd()` (home page only) outputs schema.org JSON-LD: an Organization plus one `CafeOrCoffeeShop` per branch.
   - It uses each branch's `postal` address, `coordinates`, phone and machine-readable `openingHours` (`data/branches.ts`). Keep `postal` and `openingHours` in step with the display `address` and `hours`.
   - No ratings: self-published reviews are against Google's guidelines.
-- **Prerendering:** `react-router.config.ts` lists `/`, `/menu`, `/about`, `/gallery` and `/404`. A new page goes in that list, in `scripts/postbuild.mjs` and in `public/sitemap.xml`.
+- **Prerendering:** `react-router.config.ts` lists `/`, `/menu`, `/about`, `/gallery`, `/review` and `/404`. A new page goes in that list, in `scripts/postbuild.mjs` and in `public/sitemap.xml`.
 - **`scripts/postbuild.mjs`:**
   - Flattens `build/client/<page>/index.html` to `<page>.html`, which Cloudflare serves at `/menu` (a folder `index.html` would redirect to `/menu/`, off the canonical URLs).
   - Moves the finished site from `build/client` to `./dist` and deletes `build/` (the server bundle is only used while prerendering).
@@ -262,7 +263,7 @@ Frontend/
 ├── scripts/     postbuild.mjs (flat page files + 404.html) · preview.mjs (Cloudflare-like local server)
 ├── public/      favicon.png · apple-touch-icon.png · og-image.jpg · logo.png · robots.txt · sitemap.xml · _headers
 └── src/
-    ├── root.tsx (HTML document) · routes.ts (route config) · routes/ (site-layout · home · menu · about · gallery · not-found)
+    ├── root.tsx (HTML document) · routes.ts (route config) · routes/ (site-layout · home · menu · about · gallery · review · not-found)
     ├── styles/      index.css · theme.css · fonts.css
     ├── assets/
     │   ├── fonts/   brother-bold.woff · optima-regular.woff · inter-var.woff2
@@ -286,7 +287,7 @@ Frontend/
     │   ├── ordering/  OrderBanner · OrderDialog · GatheringForm · OrderDialogProvider · orderDialogContext
     │   ├── menu-page/ MenuCategoryNav · MenuGroup · MenuPanelCard · PriceList · MilkOptions
     │   └── about/     MuralFigure · StorySection · ValuesSection · PromiseBand · AboutBranchCard
-    ├── pages/     HomePage · MenuPage · AboutPage · GalleryPage · NotFoundPage
+    ├── pages/     HomePage · MenuPage · AboutPage · GalleryPage · ReviewPage · NotFoundPage
     ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · guests · ordering · contact · faq · seo · images
     ├── hooks/     useScrollToHash · useScrollReveal · useLockBodyScroll
     ├── lib/       maps (embed / directions / search URLs) · whatsapp (wa.me links) · seo (meta tags, JSON-LD)
@@ -367,6 +368,7 @@ content need `min-w-0`.
   - Elements that reveal together are staggered 90ms apart, top to bottom.
   - It only runs when a head script in `root.tsx` adds `.reveal` to `<html>` (JS on, reduced motion off), so the prerendered HTML stays visible to crawlers. That's also why `<html>` has `suppressHydrationWarning`.
   - It uses a one-shot animation with `fill: backwards`, so it never fights an element's own hover transitions. Put it on headings, banners, cards and tiles; never on the hero (above the fold).
+- **Page-load entrance:** hero content uses `data-enter="0"…"3"` (`enter` prop on `DisplayHeading`) for the same fade-and-lift on load, staggered by step: every page hero, the home cup and badge, the menu category bar and the 404 page. It's pure CSS (`motion-safe` media query), so it plays before JS loads and again on each client-side page change. Don't combine it with `data-reveal`.
 - **Images:** webp for everything under `src/assets` (only `public/` keeps PNG/JPEG: favicon, `logo.png` and `og-image.jpg`, for crawler and browser support), explicit `width`/`height`, `loading="lazy"` below the fold. Process originals from `Assets/` with `cwebp`.
 - **Fonts:** browsers can't load `Optima.ttc`, so Regular was extracted to WOFF; Brother was converted OTF → WOFF.
   - Before launch, confirm the **web-embedding licences** for Brother and Optima.
