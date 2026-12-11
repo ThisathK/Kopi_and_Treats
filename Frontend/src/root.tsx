@@ -6,7 +6,9 @@ import '@/styles/index.css'
 
 /** Preload the two fonts visible on first paint (hero title and body copy). */
 export const links: LinksFunction = () => [
-  { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+  // Wordmark on a latte rounded square, so it stays visible on dark browser tabs
+  { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/favicon.png' },
+  { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
   { rel: 'preload', href: brotherFont, as: 'font', type: 'font/woff', crossOrigin: 'anonymous' },
   { rel: 'preload', href: interFont, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
 ]

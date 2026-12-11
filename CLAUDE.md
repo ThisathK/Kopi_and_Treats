@@ -183,7 +183,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `branches/BranchesSection` (`#branches`) with `branches/BranchCard`
 - `gallery/GallerySection` (`#gallery`, after Branches): "Life at the corner" photo mosaic, then "See the full gallery →" (dark) and "See more on Instagram". Every tile is a real photo: the large tile is the guests' group shot, the tall one a guest portrait, plus latte art, treats, the Dalawella storefront and the barista (`Assets/Barista serving.avif`, 740px, so keep it in a small tile). Tiles come from `data/gallery.ts`; each `shape` (`large` 2×2, `tall` 1×2, `regular`) sets its grid span. 2 columns below `lg`, 5 at `lg` and up; source order is the placement order. There's no design export for this section; it was built from a screenshot.
 - `contact/ContactSection` (`#contact`, last on the home page): "Say hello" panel with a green "Chat on WhatsApp" button and a call link. Copy is in `data/contact.ts`; the number is `site.whatsapp` and links are built by `lib/whatsapp.ts` (`whatsappUrl(message?)` → `wa.me`). The footer nav links to it.
-- `home/FaqSection` (`#faq`, between the gallery and reviews): "Good to know" accordion built on native `<details>`/`<summary>` (no JS; several can be open). Items are in `data/faq.ts`. Each has an optional `link`; `showBranchHours` lists each branch's address and hours from `data/branches.ts`. Answers only repeat facts stated elsewhere on the site.
+- `home/FaqSection` (`#faq`, between the gallery and reviews): a latte `rounded-section` panel with cream question cards, and `mb-12` before the reviews banner. "Good to know" accordion built on native `<details>`/`<summary>` (no JS; several can be open). Items are in `data/faq.ts`. Each has an optional `link`; `showBranchHours` lists each branch's address and hours from `data/branches.ts`. Answers only repeat facts stated elsewhere on the site.
 - `gallery/ReviewBanner` (`#reviews`): "Enjoyed your visit?" espresso banner with one Google-review button per branch (`reviewUrl` in `lib/maps.ts`). This uses Google's write-review form when the branch has a `placeId`, and the branch's Maps listing otherwise.
 - `branches/BranchMap`: Google Maps embed (Maps Embed API, `place` mode) at the top of both branch cards, in place of a photo (branches have no photos). With no API key it renders a "View on Google Maps" link panel instead. URLs come from `lib/maps.ts`; "Get directions" uses the keyless `maps/dir/?api=1` URL.
 - `menu-page/`:
@@ -221,6 +221,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - Flattens `build/client/<page>/index.html` to `<page>.html`. Cloudflare serves those at `/menu` without redirecting to `/menu/`.
   - Turns the `/404` prerender into `404.html`. Cloudflare serves it, with a real 404 status, for unknown paths.
 - **`public/` files:**
+  - `favicon.png` (512px): the wordmark without the tagline, on a latte rounded square, so it shows on dark browser tabs. `apple-touch-icon.png` (180px) is a full square, because iOS adds its own corners.
   - `og-image.jpg`: 1200×630 share image, kept as JPEG for link-preview crawlers.
   - `logo.png`: square dark logo on white, used as the Organization logo.
   - `robots.txt` and `sitemap.xml`.
@@ -250,7 +251,7 @@ reduced motion) and also works when the same link is clicked twice or when comin
 Frontend/
 ├── react-router.config.ts (static prerender) · vite.config.ts (@ alias → src) · tsconfig*.json · eslint.config.js
 ├── scripts/     postbuild.mjs (flat page files + 404.html) · preview.mjs (Cloudflare-like local server)
-├── public/      favicon.png · og-image.jpg · logo.png · robots.txt · sitemap.xml · _headers
+├── public/      favicon.png · apple-touch-icon.png · og-image.jpg · logo.png · robots.txt · sitemap.xml · _headers
 └── src/
     ├── root.tsx (HTML document) · routes.ts (route config) · routes/ (site-layout · home · menu · about · gallery · not-found)
     ├── styles/      index.css · theme.css · fonts.css
