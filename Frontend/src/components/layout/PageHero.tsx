@@ -21,11 +21,11 @@ export function PageHero({ links, kicker, title, intro, introClassName = 'max-w-
     <HeroBand links={links}>
       <section id="top" aria-labelledby="page-hero-title">
         <Container size="wide" className={clsx('flex flex-col items-center pt-6 text-center lg:pt-10', bottomClassName)}>
-          <p className="m-0 font-script text-tagline-lg text-orange">{kicker}</p>
-          <DisplayHeading as="h1" id="page-hero-title" size="menuHero" className="mt-9 text-cream">
+          <p data-enter="0" className="m-0 font-script text-tagline-lg text-orange">{kicker}</p>
+          <DisplayHeading enter={1} as="h1" id="page-hero-title" size="menuHero" className="mt-9 text-cream">
             {title}
           </DisplayHeading>
-          <p className={clsx('m-0 mt-8 text-lead text-latte', introClassName)}>{intro}</p>
+          <p data-enter="2" className={clsx('m-0 mt-8 text-lead text-latte', introClassName)}>{intro}</p>
         </Container>
       </section>
     </HeroBand>

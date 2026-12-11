@@ -10,6 +10,7 @@ export function MenuCategoryNav() {
   return (
     <nav
       aria-label="Menu sections"
+      data-enter="3"
       className="relative z-[2] -mt-[30px] rounded-pill bg-cream-soft p-2.5 shadow-float"
     >
       <ul className="m-0 flex list-none gap-2 overflow-x-auto p-0 [scrollbar-width:none] lg:flex-wrap lg:justify-center lg:overflow-visible">

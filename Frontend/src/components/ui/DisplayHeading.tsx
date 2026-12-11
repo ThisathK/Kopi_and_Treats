@@ -23,13 +23,15 @@ type Props = {
   ref?: Ref<HTMLHeadingElement>
   tabIndex?: number
   className?: string
+  /** Page-load entrance step (data-enter, see styles/index.css): hero titles only */
+  enter?: 0 | 1 | 2 | 3
   children: ReactNode
 }
 
 /** Brother display type — always uppercase. */
-export function DisplayHeading({ as: Tag = 'h2', size, id, ref, tabIndex, className, children }: Props) {
+export function DisplayHeading({ as: Tag = 'h2', size, id, ref, tabIndex, className, enter, children }: Props) {
   return (
-    <Tag id={id} ref={ref} tabIndex={tabIndex} className={clsx('m-0 font-display font-bold uppercase', sizes[size], className)}>
+    <Tag id={id} ref={ref} tabIndex={tabIndex} data-enter={enter} className={clsx('m-0 font-display font-bold uppercase', sizes[size], className)}>
       {children}
     </Tag>
   )

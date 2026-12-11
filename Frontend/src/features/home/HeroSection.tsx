@@ -11,12 +11,12 @@ export function HeroSection() {
     <HeroBand links={homeNav}>
       <section id="top" aria-labelledby="hero-title">
         <Container size="wide" className="flex flex-col items-center pt-8 text-center md:pt-12">
-          <DisplayHeading as="h1" id="hero-title" size="hero" className="mt-6 text-cream">
+          <DisplayHeading enter={0} as="h1" id="hero-title" size="hero" className="mt-6 text-cream">
             Brewed
             <br />
             like home
           </DisplayHeading>
-          <p className="m-0 mt-6 max-w-[520px] text-lead text-latte">
+          <p data-enter="1" className="m-0 mt-6 max-w-[520px] text-lead text-latte">
             Rich, slow kopi and treats made with love. The kind of place you came for one cup and stayed for three.
           </p>
 
@@ -24,7 +24,7 @@ export function HeroSection() {
             The cup is cropped to its top ~75% (down to the sleeve logo) so the next section looks like it covers the bottom.
             --cup-h is the full (uncropped) image height; the wrapper shows only part of it.
           */}
-          <div className="relative mt-8 [--cup-h:clamp(420px,46vw,660px)]">
+          <div data-enter="2" className="relative mt-8 [--cup-h:clamp(420px,46vw,660px)]">
             <div className="h-[calc(var(--cup-h)*0.75)] overflow-hidden">
               <img
                 src={cup.src}

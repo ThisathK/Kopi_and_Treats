@@ -52,3 +52,33 @@
     animation: reveal-up 750ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
   }
 }
+
+/*
+ * Page-load entrance for hero content: add data-enter="0"…"3" (the step sets the stagger).
+ * Pure CSS, so it plays as soon as the prerendered page paints, without waiting for JS,
+ * and again on each client-side page change because the new hero mounts fresh.
+ */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] {
+    animation: enter-up 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  [data-enter="1"] {
+    animation-delay: 120ms;
+  }
+
+  [data-enter="2"] {
+    animation-delay: 240ms;
+  }
+
+  [data-enter="3"] {
+    animation-delay: 380ms;
+  }
+}
