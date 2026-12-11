@@ -12,33 +12,37 @@ export const galleryHeading = {
 export const galleryCta = { label: 'See more on Instagram', href: site.socials.instagram.href }
 export const galleryPageCta = { label: 'See the full gallery →', href: '/gallery' }
 
-const groupPhoto = guestPhotos.find((photo) => photo.id === 'group') ?? guestPhotos[0]
+/** A guest photo as a tile image (the large 1400px file, since tiles are up to ~490px wide) */
+function guestTileImage(id: string) {
+  const photo = guestPhotos.find((p) => p.id === id) ?? guestPhotos[0]
+  return { ...photo.full, alt: photo.alt }
+}
 
 /**
  * Source order = grid placement order. On desktop (5 columns) it lays out as:
- *   [ guests guests ][ latte  ][ mural ][ treats  ]
- *   [ guests guests ][ store  ][ mural ][ barista ]
+ *   [ guests guests ][ latte  ][ guest ][ treats  ]
+ *   [ guests guests ][ store  ][ guest ][ barista ]
  * Tiles without an image show their label in a placeholder until photos are supplied.
  */
 export const galleryTiles: GalleryTile[] = [
   {
     id: 'guests',
     label: 'Photo: our guests',
-    image: { ...groupPhoto.full, alt: groupPhoto.alt },
+    image: guestTileImage('group'),
     shape: 'large',
     wellClassName: 'bg-latte-deep',
   },
   { id: 'latte-art', label: 'Photo: latte art close-up', image: images.latteArt, shape: 'regular', wellClassName: 'bg-latte' },
   {
-    id: 'mural',
-    label: 'Photo: the family mural',
-    image: images.familyMuralPortrait,
+    id: 'guest-portrait',
+    label: 'Photo: a guest',
+    image: { ...guestTileImage('iced-coffee-smile'), position: '50% 30%' },
     shape: 'tall',
-    wellClassName: 'bg-roast',
+    wellClassName: 'bg-latte-deep',
   },
   { id: 'treats', label: 'Photo: treats on the counter', image: images.treatsBox, shape: 'regular', wellClassName: 'bg-orange-soft' },
   { id: 'storefront', label: 'Photo: Dalawella storefront', image: images.dalawellaStorefront, shape: 'regular', wellClassName: 'bg-latte-deep' },
-  { id: 'barista', label: 'Photo: barista at work', shape: 'regular', wellClassName: 'bg-latte' },
+  { id: 'barista', label: 'Photo: barista at work', image: images.baristaServing, shape: 'regular', wellClassName: 'bg-espresso' },
 ]
 
 export const reviewBanner = {

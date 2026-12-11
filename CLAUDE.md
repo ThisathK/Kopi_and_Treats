@@ -180,7 +180,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `home/GatheringsBanner` (`#events`)
 - `home/OffersSection` (`#offers`) with `offers/SocialPhones`, `PhoneFrame`, `OfferPostScreen`, `StoryScreen`
 - `branches/BranchesSection` (`#branches`) with `branches/BranchCard`
-- `gallery/GallerySection` (`#gallery`, after Branches): "Life at the corner" photo mosaic, then "See the full gallery →" (dark) and "See more on Instagram". The large tile is the guests' group photo. Tiles come from `data/gallery.ts`; each `shape` (`large` 2×2, `tall` 1×2, `regular`) sets its grid span. 2 columns below `lg`, 5 at `lg` and up; source order is the placement order. There's no design export for this section; it was built from a screenshot.
+- `gallery/GallerySection` (`#gallery`, after Branches): "Life at the corner" photo mosaic, then "See the full gallery →" (dark) and "See more on Instagram". Every tile is a real photo: the large tile is the guests' group shot, the tall one a guest portrait, plus latte art, treats, the Dalawella storefront and the barista (`Assets/Barista serving.avif`, 740px, so keep it in a small tile). Tiles come from `data/gallery.ts`; each `shape` (`large` 2×2, `tall` 1×2, `regular`) sets its grid span. 2 columns below `lg`, 5 at `lg` and up; source order is the placement order. There's no design export for this section; it was built from a screenshot.
 - `contact/ContactSection` (`#contact`, last on the home page): "Say hello" panel with a green "Chat on WhatsApp" button and a call link. Copy is in `data/contact.ts`; the number is `site.whatsapp` and links are built by `lib/whatsapp.ts` (`whatsappUrl(message?)` → `wa.me`). The footer nav links to it.
 - `gallery/ReviewBanner` (`#reviews`): "Enjoyed your visit?" espresso banner with one Google-review button per branch (`reviewUrl` in `lib/maps.ts`). This uses Google's write-review form when the branch has a `placeId`, and the branch's Maps listing otherwise.
 - `branches/BranchMap`: Google Maps embed (Maps Embed API, `place` mode) at the top of both branch cards, in place of a photo (branches have no photos). With no API key it renders a "View on Google Maps" link panel instead. URLs come from `lib/maps.ts`; "Get directions" uses the keyless `maps/dir/?api=1` URL.
@@ -193,7 +193,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - `MilkOptions` (`#milk-options`): "Make it your way" sky band after the Tea / Iced tea pair, showing the almond, coconut, oat and soya milk illustrations as circles. It's a `{ kind: 'milk' }` row in `data/menuPage.ts`; the four circles sit 2×2 below `sm` and in one row above.
 - `gallery/` (gallery page):
   - `GuestPhotoGrid`: masonry with CSS columns (2 → 3 at `sm` → 4 at `lg`). Each photo keeps its own shape and is a button that opens the lightbox. The first 4 load eagerly.
-  - `PhotoLightbox`: full-screen native `<dialog>`. Prev/next buttons and ←/→ keys wrap around; Esc, ✕ or a click on the background closes it. Shows the alt text as a caption and "n / 18".
+  - `PhotoLightbox`: full-screen native `<dialog>`. Prev/next buttons and ←/→ keys wrap around; Esc, ✕ or a click on the background closes it. Shows the alt text as a caption and "n / total".
   - Photos are in `data/guests.ts` (`GalleryPhoto`: `thumb` 700px for the grid, `full` 1400px for the lightbox). Page copy is `galleryPage` in `data/gallery.ts`.
 - `about/`:
   - `MuralFigure`: full-bleed family mural (transparent V cut-out) and caption.
@@ -224,8 +224,8 @@ Frontend/
     │   ├── fonts/   brother-bold.woff · optima-regular.woff · inter-var.woff2
     │   ├── logos/   logo-long-light.png · logo-compact-dark.webp
     │   └── images/  iced-coffee · hot-latte · strawberry-waffles · iced-tea · treats-box · milkshake ·
-    │                mocha-frappe · family-mural · family-mural-portrait · black-tea · blue-curacao · blue-curacao-square · milk-almond/coconut/oat/soya · latte-art · dalawella-storefront (.webp)
-    │                guests/  18 guest photos, each `<name>.webp` (1400px) + `<name>-sm.webp` (700px)
+    │                mocha-frappe · family-mural · black-tea · blue-curacao · blue-curacao-square · milk-almond/coconut/oat/soya · latte-art · dalawella-storefront · barista-serving (.webp)
+    │                guests/  22 guest photos, each `<name>.webp` (1400px) + `<name>-sm.webp` (700px)
     ├── components/
     │   ├── layout/        SiteLayout · HeroBand · PageHero · Header · MobileMenu · Footer · Container
     │   ├── ui/            Button · IconButton · SmartLink · Chip · Eyebrow · DisplayHeading ·
@@ -290,7 +290,6 @@ Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo w
 - `[PRICE]`, `[HANDLE]`, `[WEBSITE]` and the social URLs (`data/site.ts`)
 - Branch street addresses (`data/branches.ts`). Both branches' phone and call link use the WhatsApp Business number, +94 76 765 4165. Maps and directions use, in priority order, `placeId` → `coordinates` ({ lat, lng }) → `mapQuery` ("Kopi & Treats, <area>, Sri Lanka").
 - Offer and story mockup copy (`data/offers.ts`). The story photo is the Blue Curacao square crop, and the post avatar is the compact dark logo on white (`assets/logos/logo-compact-dark.webp`)
-- The barista-at-work gallery photo (`data/gallery.ts`). The latte-art, treats, mural and Dalawella storefront tiles use real photos (storefront: `Assets/Dalawella branch photo.JPG`, EXIF-rotated); the mural tile uses an opaque portrait slice so the V cut-out doesn't show.
 - Branch `orderLinks` (PickMe Food / Uber Eats) point at the apps' home pages until each branch's store URLs are known (`data/branches.ts`)
 
 ## Responsive rules

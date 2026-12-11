@@ -1,10 +1,10 @@
 import hotLatte from '@/assets/images/hot-latte.webp'
+import baristaServing from '@/assets/images/barista-serving.webp'
 import blackTea from '@/assets/images/black-tea.webp'
 import dalawellaStorefront from '@/assets/images/dalawella-storefront.webp'
 import familyMural from '@/assets/images/family-mural.webp'
 import blueCuracao from '@/assets/images/blue-curacao.webp'
 import blueCuracaoSquare from '@/assets/images/blue-curacao-square.webp'
-import familyMuralPortrait from '@/assets/images/family-mural-portrait.webp'
 import icedCoffee from '@/assets/images/iced-coffee.webp'
 import latteArt from '@/assets/images/latte-art.webp'
 import milkAlmond from '@/assets/images/milk-almond.webp'
@@ -25,18 +25,19 @@ export const images = {
   milkOat: { src: milkOat, alt: 'Oats in a swirl of milk', width: 320, height: 320 },
   milkSoya: { src: milkSoya, alt: 'Soya beans in a swirl of milk', width: 320, height: 320 },
   /** Opaque portrait slice from the centre of the mural (no V cut-out), for the tall gallery tile */
-  familyMuralPortrait: {
-    src: familyMuralPortrait,
-    alt: 'Detail of the hand-painted family mural: smiling family members in front of green and yellow sun rays',
-    width: 438,
-    height: 737,
-  },
   dalawellaStorefront: {
     src: dalawellaStorefront,
     alt: 'The Dalawella branch at dusk: a white container café with glass doors, string lights and palm trees behind',
     width: 1200,
     height: 800,
     position: '90% 50%',
+  },
+  baristaServing: {
+    src: baristaServing,
+    alt: 'A barista pouring a leaf of latte art into a cup of coffee',
+    width: 740,
+    height: 493,
+    position: '55% 50%',
   },
   latteArt: {
     src: latteArt,

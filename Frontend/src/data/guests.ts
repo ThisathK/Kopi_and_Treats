@@ -35,6 +35,14 @@ import cupsUp from '@/assets/images/guests/cups-up.webp'
 import cupsUpSm from '@/assets/images/guests/cups-up-sm.webp'
 import icedTeaGarden from '@/assets/images/guests/iced-tea-garden.webp'
 import icedTeaGardenSm from '@/assets/images/guests/iced-tea-garden-sm.webp'
+import treatsForTwoIndoors from '@/assets/images/guests/treats-for-two-indoors.webp'
+import treatsForTwoIndoorsSm from '@/assets/images/guests/treats-for-two-indoors-sm.webp'
+import icedCoffeeSmile from '@/assets/images/guests/iced-coffee-smile.webp'
+import icedCoffeeSmileSm from '@/assets/images/guests/iced-coffee-smile-sm.webp'
+import coffeeByTheWall from '@/assets/images/guests/coffee-by-the-wall.webp'
+import coffeeByTheWallSm from '@/assets/images/guests/coffee-by-the-wall-sm.webp'
+import gardenTreats from '@/assets/images/guests/garden-treats.webp'
+import gardenTreatsSm from '@/assets/images/guests/garden-treats-sm.webp'
 
 /**
  * Guest photos for the gallery page (and the large tile on the home gallery).
@@ -72,6 +80,12 @@ export const guestPhotos: GalleryPhoto[] = [
     full: { src: pinkIcedCoffee, width: 1280, height: 960 },
   },
   {
+    id: 'treats-for-two-indoors',
+    alt: 'Two guests smiling over a plate of treats at a table inside the café',
+    thumb: { src: treatsForTwoIndoorsSm, width: 700, height: 525 },
+    full: { src: treatsForTwoIndoors, width: 1280, height: 960 },
+  },
+  {
     id: 'garden-dog',
     alt: 'A guest with a cup of coffee in the garden, a friendly dog beside her',
     thumb: { src: gardenDogSm, width: 700, height: 525 },
@@ -82,6 +96,12 @@ export const guestPhotos: GalleryPhoto[] = [
     alt: 'Two friends raising their iced coffees with a thumbs up',
     thumb: { src: thumbsUpSm, width: 700, height: 525 },
     full: { src: thumbsUp, width: 1280, height: 960 },
+  },
+  {
+    id: 'iced-coffee-smile',
+    alt: 'A guest holding up an iced coffee inside the café',
+    thumb: { src: icedCoffeeSmileSm, width: 525, height: 700 },
+    full: { src: icedCoffeeSmile, width: 960, height: 1280 },
   },
   {
     id: 'garden-waffles',
@@ -114,6 +134,12 @@ export const guestPhotos: GalleryPhoto[] = [
     full: { src: coffeeDate, width: 1400, height: 1050 },
   },
   {
+    id: 'coffee-by-the-wall',
+    alt: 'Two guests sipping coffee at a table by the wall',
+    thumb: { src: coffeeByTheWallSm, width: 700, height: 525 },
+    full: { src: coffeeByTheWall, width: 1280, height: 960 },
+  },
+  {
     id: 'waffle-plate',
     alt: 'A couple holding up a plate of waffles',
     thumb: { src: wafflePlateSm, width: 700, height: 525 },
@@ -130,6 +156,12 @@ export const guestPhotos: GalleryPhoto[] = [
     alt: 'A couple at a garden table under the yellow umbrella',
     thumb: { src: yellowUmbrellaSm, width: 700, height: 525 },
     full: { src: yellowUmbrella, width: 1280, height: 960 },
+  },
+  {
+    id: 'garden-treats',
+    alt: 'Two friends with treats and drinks at a garden table under the yellow umbrella',
+    thumb: { src: gardenTreatsSm, width: 700, height: 525 },
+    full: { src: gardenTreats, width: 1280, height: 960 },
   },
   {
     id: 'window-chat',
