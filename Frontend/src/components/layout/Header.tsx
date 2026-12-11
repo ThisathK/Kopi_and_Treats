@@ -16,8 +16,9 @@ export function Header({ links = homeNav }: Props) {
   return (
     <header className="relative z-10">
       <Container size="wide" className="flex items-center justify-between gap-4 py-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:py-[22px]">
+        {/* Five links only fit the 1024px column at 13px with tighter tracking; the design's 14px / .12em returns at xl */}
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="m-0 flex list-none flex-wrap gap-x-7 gap-y-2 p-0 text-sm font-semibold uppercase tracking-nav">
+          <ul className="m-0 flex list-none flex-wrap gap-x-3.5 gap-y-2 p-0 text-[13px] font-semibold uppercase tracking-header-cta xl:gap-x-7 xl:text-sm xl:tracking-nav">
             {links.map((link) => (
               <li key={link.href}>
                 <Link

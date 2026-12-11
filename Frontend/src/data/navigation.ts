@@ -4,6 +4,7 @@ import type { NavLink } from '@/types/content'
 export const homeNav: NavLink[] = [
   { label: 'Menu', href: '/menu' },
   { label: 'About', href: '/about' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Branches', href: '/#branches' },
   { label: 'Events', href: '/#events' },
 ]
@@ -13,6 +14,7 @@ export const menuPageNav: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Menu', href: '/menu', current: true },
   { label: 'About', href: '/about' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Branches', href: '/#branches' },
 ]
 
@@ -21,11 +23,21 @@ export const aboutPageNav: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Menu', href: '/menu' },
   { label: 'About', href: '/about', current: true },
+  { label: 'Gallery', href: '/gallery' },
+]
+
+/** Header nav on the gallery page */
+export const galleryPageNav: NavLink[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'About', href: '/about' },
+  { label: 'Gallery', href: '/gallery', current: true },
 ]
 
 export const footerNav: NavLink[] = [
   { label: 'Menu', href: '/menu' },
   { label: 'About', href: '/about' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Offers', href: '/#offers' },
   { label: 'Gatherings', href: '/#events' },
   { label: 'Branches', href: '/#branches' },

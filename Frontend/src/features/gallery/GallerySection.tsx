@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { Button } from '@/components/ui/Button'
 import { PhotoFrame } from '@/components/ui/PhotoFrame'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { galleryCta, galleryHeading, galleryTiles } from '@/data/gallery'
+import { galleryCta, galleryHeading, galleryPageCta, galleryTiles } from '@/data/gallery'
 import type { GalleryTile } from '@/types/content'
 
 const shapes: Record<GalleryTile['shape'], string> = {
@@ -11,7 +11,7 @@ const shapes: Record<GalleryTile['shape'], string> = {
   regular: '',
 }
 
-/** "Life at the corner": photo mosaic (2 columns on mobile, 5 on desktop) + Instagram link. */
+/** "Life at the corner": photo mosaic (2 columns on mobile, 5 on desktop) + links to the gallery page and Instagram. */
 export function GallerySection() {
   return (
     <section id="gallery" aria-labelledby="gallery-title" className="mt-6 flex flex-col items-center gap-6">
@@ -28,9 +28,14 @@ export function GallerySection() {
           </li>
         ))}
       </ul>
-      <Button href={galleryCta.href} variant="outline-dark" size="md">
-        {galleryCta.label}
-      </Button>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Button href={galleryPageCta.href} variant="dark" size="md">
+          {galleryPageCta.label}
+        </Button>
+        <Button href={galleryCta.href} variant="outline-dark" size="md">
+          {galleryCta.label}
+        </Button>
+      </div>
     </section>
   )
 }

@@ -3,10 +3,11 @@
 Marketing website for **Kopi & Treats**, a coffee shop (kopi + baked treats) with two branches.
 Tagline: *Sip. Savour. Smile.*
 
-**Scope (decided):** three pages.
+**Scope (decided):** four pages.
 - **`/`**: a long scrolling home page. Branches and Events in the nav scroll smoothly to sections on it.
 - **`/menu`**: the full menu.
 - **`/about`**: the family story, values and both branches.
+- **`/gallery`**: guest photos in a masonry grid with a lightbox.
 
 Other routes go to a 404 page.
 
@@ -18,7 +19,7 @@ Kopi and Treats Website/
 ├── UI Design/           ← design source of truth (read-only)
 │   ├── Kopi and treats UI.png   2880×8000 @2x render of the 1440px-wide artboard
 │   └── Kopi and treats UI.zip   HTML export (G-Socials-Offers.dc.html): exact values
-├── Assets/              ← raw brand assets (originals; optimized copies live in Frontend/src/assets)
+├── Assets/              ← raw brand assets (originals; optimized copies live in Frontend/src/assets). Guests/ = guest photos
 ├── Frontend/            ← the React app
 └── Backend/             ← empty, out of scope
 ```
@@ -85,6 +86,7 @@ npm run lint
 | `cream` / `cream-soft` | `#fff4e2` / `#fff8ee` | Text on dark / offers panel |
 | `paper` | `#f6ecdd` | Page background |
 | `facebook` | `#1877f2` | Facebook brand blue (Facebook icon button hover) |
+| `whatsapp` | `#25d366` | WhatsApp brand green (contact section button) |
 
 ### Typography
 - `font-display`: **Brother** Bold (always uppercase)
@@ -132,26 +134,26 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 ## Component breakdown
 
 **Layout** (`components/layout/`)
-- `SiteLayout`: skip link, `<Outlet/>`, `Footer`. Calls `useScrollToHash`.
-- `PageHero`: inner-page hero (kicker, title, intro) inside `HeroBand`, used by Menu and About.
+- `SiteLayout`: skip link, `<Outlet/>`, `Footer`, all inside `OrderDialogProvider` so any page (and the header) can open the order dialog. Calls `useScrollToHash`.
+- `PageHero`: inner-page hero (kicker, title, intro) inside `HeroBand`, used by Menu, About and Gallery.
 - `HeroBand`: the dark espresso band at the top of every page, containing `Header` and `BeanScatter`, with the page's hero content passed as children. Takes the page's `links`.
-- `Header`: takes `links` (`homeNav`, `menuPageNav` or `aboutPageNav`). A link with `current: true` is shown in orange and gets `aria-current="page"`.
-  - At `lg` and up: `1fr auto 1fr` grid (nav · logo · "Order ahead"). The logo column is sized to the logo so four nav links fit at 1024px.
+- `Header`: takes `links` (`homeNav`, `menuPageNav`, `aboutPageNav` or `galleryPageNav`). A link with `current: true` is shown in orange and gets `aria-current="page"`.
+  - At `lg` and up: `1fr auto 1fr` grid (nav · logo · "Order ahead"). The home nav has five links; they only fit the 1024px column at 13px / .08em / 14px gaps, so that applies from `lg` and the design's 14px / .12em / 28px returns at `xl`.
   - Below `lg`: logo + `MobileMenu`.
 - `MobileMenu`: hamburger and full-screen espresso drawer. Closes on Esc, locks body scroll, returns focus to the toggle.
 - `Footer`: `WaveDivider`, logo + underlined nav, then a bottom bar.
 - `Container`: `size="wide" | "main"`.
 
 **UI primitives** (`components/ui/`)
-- `Button`: `variant` primary / dark / brick / outline-dark / outline-light; `size` header / md / lg / xl (52px, menu CTA); optional `offsetShadow`.
+- `Button`: a link (`href`) or, with `onClick`, a `<button>` (`opensDialog` adds `aria-haspopup`). `variant` primary / dark / brick / outline-dark / outline-light; `size` header / md / lg / xl (52px, menu CTA); optional `offsetShadow`.
 - `IconButton`: 50px circular social link. `tone="facebook"` fills Facebook blue on hover.
 - `SmartLink`: router `Link` for paths starting with `/`; `<a>` otherwise; external links open in a new tab.
-- `Chip`, `Eyebrow`, `DisplayHeading` (`size` maps to the type scale), `Tagline`.
+- `Chip`, `Eyebrow` (outlined pill above titles; its `mb-3` adds space on top of the parent's gap), `DisplayHeading` (`size` maps to the type scale), `Tagline`.
 - `SectionHeading`: the tagline is optional. `spacing="loose"` (16px gaps, 1.05 leading) is for the menu page.
 - `PhotoFrame`: image well (`cover` / `contain`) or a labelled placeholder.
 - `Logo`: cream long logo, taken from the design export; the `Assets/Logos` files are dark only.
 - `DottedRule`.
-- `CtaBanner`: closing latte banner with title, tagline and two buttons ("Hungry yet?" on Menu, "Pull up a chair" on About).
+- `CtaBanner`: closing latte banner with title, tagline and two actions, each `{ label, href }` or `{ label, onClick }` ("Hungry yet?" on Menu, "Pull up a chair" on About).
 
 **Icons / illustrations**
 - `components/icons/index.tsx`: every stroke icon.
@@ -165,12 +167,21 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `ordering/` (online ordering):
   - `OrderBanner` (`#order`, right after the menu preview): "Order online" latte banner with "Order on PickMe Food" and "Order on Uber Eats".
   - `OrderDialog`: native `<dialog>` + `showModal()`, which gives focus trap, Esc, backdrop click to close, an inert page and body scroll lock. Opened from a platform button, it lists each branch as one link to that branch's store on that app. Opened from a menu card, each branch shows both apps.
-  - `OrderDialogProvider` wraps the home page's `<main>` and renders the single dialog. Any child opens it with `useOrderDialog()(platformId?)`, from `orderDialogContext.ts`.
+  - `OrderDialogProvider` (in `SiteLayout`) renders the single dialog. Open it with `useOrderDialog()(view?)` from `orderDialogContext.ts`; `view` is `'ahead'`, `'gathering'`, `'any'` (default) or a platform id.
+  - **Order ahead** (header, mobile drawer, menu page "Order ahead →") opens the `'ahead'` view, with three choices:
+    - Food & drinks: switches to the branch picker (with a Back button). Food can't be ordered on the site, so it always goes to PickMe Food / Uber Eats.
+    - An event or gathering: switches to the gathering form (with a Back button).
+    - Something else: opens WhatsApp with a pre-typed message (`whatsappMessages` in `data/contact.ts`).
+  - `GatheringForm` (`'gathering'` view, also opened by "Plan a gathering →" on the events banner):
+    - Asks for occasion (a list, plus "Something else" with a free-text field), date (today or later), time, number of people (2–200), branch and optional notes. All but notes are required, using native validation.
+    - Submitting opens WhatsApp in a new tab with the details written out by `gatheringMessage()`, then closes the dialog. If a popup blocker refuses, it opens in the same tab.
+    - Copy and occasions are in `gatheringForm` (`data/contact.ts`).
   - Copy and the platform list are in `data/ordering.ts`; per-branch store URLs are `orderLinks` in `data/branches.ts`.
 - `home/GatheringsBanner` (`#events`)
 - `home/OffersSection` (`#offers`) with `offers/SocialPhones`, `PhoneFrame`, `OfferPostScreen`, `StoryScreen`
 - `branches/BranchesSection` (`#branches`) with `branches/BranchCard`
-- `gallery/GallerySection` (`#gallery`, after Branches): "Life at the corner" photo mosaic, then "See more on Instagram". Tiles come from `data/gallery.ts`; each `shape` (`large` 2×2, `tall` 1×2, `regular`) sets its grid span. 2 columns below `lg`, 5 at `lg` and up; source order is the placement order. There's no design export for this section; it was built from a screenshot.
+- `gallery/GallerySection` (`#gallery`, after Branches): "Life at the corner" photo mosaic, then "See the full gallery →" (dark) and "See more on Instagram". The large tile is the guests' group photo. Tiles come from `data/gallery.ts`; each `shape` (`large` 2×2, `tall` 1×2, `regular`) sets its grid span. 2 columns below `lg`, 5 at `lg` and up; source order is the placement order. There's no design export for this section; it was built from a screenshot.
+- `contact/ContactSection` (`#contact`, last on the home page): "Say hello" panel with a green "Chat on WhatsApp" button and a call link. Copy is in `data/contact.ts`; the number is `site.whatsapp` and links are built by `lib/whatsapp.ts` (`whatsappUrl(message?)` → `wa.me`). The footer nav links to it.
 - `gallery/ReviewBanner` (`#reviews`): "Enjoyed your visit?" espresso banner with one Google-review button per branch (`reviewUrl` in `lib/maps.ts`). This uses Google's write-review form when the branch has a `placeId`, and the branch's Maps listing otherwise.
 - `branches/BranchMap`: Google Maps embed (Maps Embed API, `place` mode) at the top of both branch cards, in place of a photo (branches have no photos). With no API key it renders a "View on Google Maps" link panel instead. URLs come from `lib/maps.ts`; "Get directions" uses the keyless `maps/dir/?api=1` URL.
 - `menu-page/`:
@@ -180,15 +191,19 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - `MenuPanelCard`: `layout="wide"` puts the photo beside a two-column list; `"stacked"` puts the photo on top, for half-width pairs. The `theme` sets background, tagline, leader and note colours.
   - `PriceList`: name, dotted leader, price.
   - `MilkOptions` (`#milk-options`): "Make it your way" sky band after the Tea / Iced tea pair, showing the almond, coconut, oat and soya milk illustrations as circles. It's a `{ kind: 'milk' }` row in `data/menuPage.ts`; the four circles sit 2×2 below `sm` and in one row above.
+- `gallery/` (gallery page):
+  - `GuestPhotoGrid`: masonry with CSS columns (2 → 3 at `sm` → 4 at `lg`). Each photo keeps its own shape and is a button that opens the lightbox. The first 4 load eagerly.
+  - `PhotoLightbox`: full-screen native `<dialog>`. Prev/next buttons and ←/→ keys wrap around; Esc, ✕ or a click on the background closes it. Shows the alt text as a caption and "n / 18".
+  - Photos are in `data/guests.ts` (`GalleryPhoto`: `thumb` 700px for the grid, `full` 1400px for the lightbox). Page copy is `galleryPage` in `data/gallery.ts`.
 - `about/`:
   - `MuralFigure`: full-bleed family mural (transparent V cut-out) and caption.
   - `StorySection`, `ValuesSection` (three value cards), `PromiseBand` (full-bleed espresso quote).
   - `AboutBranchCard`: map, badge (moved off the image so it doesn't cover Google's place card), name, tagline, address and hours.
 
-**Pages:** `HomePage` (`/`), `MenuPage` (`/menu`), `AboutPage` (`/about`), `NotFoundPage` (`*`). Each page sets its own `<title>` (React 19 hoists it).
+**Pages:** `HomePage` (`/`), `MenuPage` (`/menu`), `AboutPage` (`/about`), `GalleryPage` (`/gallery`), `NotFoundPage` (`*`). Each page sets its own `<title>` (React 19 hoists it).
 
 ### Section anchors
-- Home: `#top` (hero) · `#menu` · `#order` · `#events` · `#offers` · `#branches` · `#gallery` · `#reviews`
+- Home: `#top` (hero) · `#menu` · `#order` · `#events` · `#offers` · `#branches` · `#gallery` · `#reviews` · `#contact`
 - About page: `#top` · `#branches`
 - Menu page: `#hot-coffee` `#cold-coffee` `#tea` `#iced-tea` `#milkshakes` `#frappe` `#fizzy` `#waffles` `#cakes`
 - Both pages: `#main` (skip-link target)
@@ -209,7 +224,8 @@ Frontend/
     │   ├── fonts/   brother-bold.woff · optima-regular.woff · inter-var.woff2
     │   ├── logos/   logo-long-light.png · logo-compact-dark.webp
     │   └── images/  iced-coffee · hot-latte · strawberry-waffles · iced-tea · treats-box · milkshake ·
-    │                mocha-frappe · family-mural · family-mural-portrait · black-tea · blue-curacao · blue-curacao-square · milk-almond/coconut/oat/soya · latte-art (.webp)
+    │                mocha-frappe · family-mural · family-mural-portrait · black-tea · blue-curacao · blue-curacao-square · milk-almond/coconut/oat/soya · latte-art · dalawella-storefront (.webp)
+    │                guests/  18 guest photos, each `<name>.webp` (1400px) + `<name>-sm.webp` (700px)
     ├── components/
     │   ├── layout/        SiteLayout · HeroBand · PageHero · Header · MobileMenu · Footer · Container
     │   ├── ui/            Button · IconButton · SmartLink · Chip · Eyebrow · DisplayHeading ·
@@ -221,14 +237,15 @@ Frontend/
     │   ├── menu/      MenuCategoryCard
     │   ├── offers/    SocialPhones · PhoneFrame · OfferPostScreen · StoryScreen
     │   ├── branches/  BranchesSection · BranchCard · BranchMap
-    │   ├── gallery/   GallerySection · ReviewBanner
-    │   ├── ordering/  OrderBanner · OrderDialog · OrderDialogProvider · orderDialogContext
+    │   ├── gallery/   GallerySection · ReviewBanner · GuestPhotoGrid · PhotoLightbox
+    │   ├── contact/   ContactSection
+    │   ├── ordering/  OrderBanner · OrderDialog · GatheringForm · OrderDialogProvider · orderDialogContext
     │   ├── menu-page/ MenuCategoryNav · MenuGroup · MenuPanelCard · PriceList · MilkOptions
     │   └── about/     MuralFigure · StorySection · ValuesSection · PromiseBand · AboutBranchCard
-    ├── pages/     HomePage · MenuPage · AboutPage · NotFoundPage
-    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · ordering · images
+    ├── pages/     HomePage · MenuPage · AboutPage · GalleryPage · NotFoundPage
+    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · guests · ordering · contact · images
     ├── hooks/     useScrollToHash · useLockBodyScroll
-    ├── lib/       maps (embed / directions / search URLs)
+    ├── lib/       maps (embed / directions / search URLs) · whatsapp (wa.me links)
     └── types/     content.ts
 ```
 
@@ -271,11 +288,10 @@ Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo w
 
 **Still placeholders, deliberately** ("leave the other specifics for now"):
 - `[PRICE]`, `[HANDLE]`, `[WEBSITE]` and the social URLs (`data/site.ts`)
-- Branch street addresses, hours, phones and call links (`data/branches.ts`). Maps and directions use, in priority order, `placeId` → `coordinates` ({ lat, lng }) → `mapQuery` ("Kopi & Treats, <area>, Sri Lanka").
+- Branch street addresses (`data/branches.ts`). Both branches' phone and call link use the WhatsApp Business number, +94 76 765 4165. Maps and directions use, in priority order, `placeId` → `coordinates` ({ lat, lng }) → `mapQuery` ("Kopi & Treats, <area>, Sri Lanka").
 - Offer and story mockup copy (`data/offers.ts`). The story photo is the Blue Curacao square crop, and the post avatar is the compact dark logo on white (`assets/logos/logo-compact-dark.webp`)
-- Gallery photos for the cozy seating corner, Dalawella storefront and barista at work (`data/gallery.ts`). The latte-art, treats and mural tiles use existing photos; the mural tile uses an opaque portrait slice so the V cut-out doesn't show.
+- The barista-at-work gallery photo (`data/gallery.ts`). The latte-art, treats, mural and Dalawella storefront tiles use real photos (storefront: `Assets/Dalawella branch photo.JPG`, EXIF-rotated); the mural tile uses an opaque portrait slice so the V cut-out doesn't show.
 - Branch `orderLinks` (PickMe Food / Uber Eats) point at the apps' home pages until each branch's store URLs are known (`data/branches.ts`)
-- `site.orderHref` (currently `/#order`, the Order online banner; used by "Order ahead") and `site.gatheringsHref` (currently `/#events`), until real destinations exist
 
 ## Responsive rules
 

@@ -1,3 +1,4 @@
+import { guestPhotos } from '@/data/guests'
 import { images } from '@/data/images'
 import { site } from '@/data/site'
 import type { GalleryTile } from '@/types/content'
@@ -9,15 +10,24 @@ export const galleryHeading = {
 }
 
 export const galleryCta = { label: 'See more on Instagram', href: site.socials.instagram.href }
+export const galleryPageCta = { label: 'See the full gallery →', href: '/gallery' }
+
+const groupPhoto = guestPhotos.find((photo) => photo.id === 'group') ?? guestPhotos[0]
 
 /**
  * Source order = grid placement order. On desktop (5 columns) it lays out as:
- *   [ large  large ][ latte  ][ mural ][ treats  ]
- *   [ large  large ][ store  ][ mural ][ barista ]
+ *   [ guests guests ][ latte  ][ mural ][ treats  ]
+ *   [ guests guests ][ store  ][ mural ][ barista ]
  * Tiles without an image show their label in a placeholder until photos are supplied.
  */
 export const galleryTiles: GalleryTile[] = [
-  { id: 'seating', label: 'Photo: cozy seating corner', shape: 'large', wellClassName: 'bg-latte-deep' },
+  {
+    id: 'guests',
+    label: 'Photo: our guests',
+    image: { ...groupPhoto.full, alt: groupPhoto.alt },
+    shape: 'large',
+    wellClassName: 'bg-latte-deep',
+  },
   { id: 'latte-art', label: 'Photo: latte art close-up', image: images.latteArt, shape: 'regular', wellClassName: 'bg-latte' },
   {
     id: 'mural',
@@ -36,4 +46,23 @@ export const reviewBanner = {
   tagline: 'tell us how we did',
   body: 'A quick review on Google means the world to a small family café like ours, and helps new friends find their way to us.',
   note: 'Opens Google in a new tab',
+}
+
+/** The /gallery page */
+export const galleryPage = {
+  hero: {
+    kicker: 'faces at our tables',
+    title: 'Gallery',
+    intro: 'Friends, families, travellers and regulars: a few of the lovely people who have pulled up a chair at Kopi & Treats.',
+  },
+  gridLabel: 'Photos of our guests',
+  /** Accessible name of each photo button; the lightbox opens a larger copy */
+  viewLabel: (alt: string) => `View larger: ${alt}`,
+  lightbox: { close: 'Close', previous: 'Previous photo', next: 'Next photo' },
+  cta: {
+    title: 'You could be next',
+    tagline: 'tag us when you visit and we might share it',
+    primary: { label: 'Follow on Instagram', href: site.socials.instagram.href },
+    secondary: { label: 'Find a branch', href: '/#branches' },
+  },
 }

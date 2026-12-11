@@ -42,6 +42,16 @@ export type MenuCategory = {
 }
 
 /** Home page "Life at the corner" tile. `shape` sets its grid span. */
+type ImageFile = { src: string; width: number; height: number }
+
+/** Gallery page photo: a small file for the grid and a large one for the lightbox */
+export type GalleryPhoto = {
+  id: string
+  alt: string
+  thumb: ImageFile
+  full: ImageFile
+}
+
 export type GalleryTile = {
   id: string
   /** Placeholder label, shown until a photo is supplied */

@@ -120,6 +120,18 @@ export const WhatsAppIcon = (p: IconProps) => (
   </Icon>
 )
 
+export const ChevronLeftIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M15 5l-7 7 7 7" />
+  </Icon>
+)
+
+export const ChevronRightIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M9 5l7 7-7 7" />
+  </Icon>
+)
+
 export const ArrowUpRightIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M7 17L17 7" />
