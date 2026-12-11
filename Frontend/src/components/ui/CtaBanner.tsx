@@ -2,7 +2,8 @@ import clsx from 'clsx'
 import { Button } from '@/components/ui/Button'
 import { DisplayHeading } from '@/components/ui/DisplayHeading'
 
-type Action = { label: string; href: string }
+/** A link, or a button that runs onClick (e.g. opens the order-ahead dialog) */
+type Action = { label: string } & ({ href: string; onClick?: never } | { href?: never; onClick: () => void })
 
 type Props = {
   id: string
@@ -29,13 +30,22 @@ export function CtaBanner({ id, title, tagline, primary, secondary, textGapClass
         <p className="m-0 font-script text-tagline-xs text-bean-600">{tagline}</p>
       </div>
       <div className="flex flex-wrap gap-3">
-        <Button href={primary.href} variant="primary" size="xl" offsetShadow>
-          {primary.label}
-        </Button>
-        <Button href={secondary.href} variant="outline-dark" size="xl">
-          {secondary.label}
-        </Button>
+        <ActionButton action={primary} variant="primary" offsetShadow />
+        <ActionButton action={secondary} variant="outline-dark" />
       </div>
     </section>
+  )
+}
+
+function ActionButton({ action, variant, offsetShadow }: { action: Action; variant: 'primary' | 'outline-dark'; offsetShadow?: boolean }) {
+  const common = { variant, size: 'xl', offsetShadow } as const
+  return action.href !== undefined ? (
+    <Button href={action.href} {...common}>
+      {action.label}
+    </Button>
+  ) : (
+    <Button onClick={action.onClick} opensDialog {...common}>
+      {action.label}
+    </Button>
   )
 }

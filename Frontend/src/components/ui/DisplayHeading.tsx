@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 import clsx from 'clsx'
 
 type Size = 'hero' | 'menuHero' | 'section' | 'category' | 'banner' | 'offers' | 'branch' | 'branchLg' | 'card'
@@ -19,14 +19,17 @@ type Props = {
   as?: 'h1' | 'h2' | 'h3' | 'span'
   size: Size
   id?: string
+  /** For moving focus to the heading (with tabIndex={-1}) */
+  ref?: Ref<HTMLHeadingElement>
+  tabIndex?: number
   className?: string
   children: ReactNode
 }
 
 /** Brother display type — always uppercase. */
-export function DisplayHeading({ as: Tag = 'h2', size, id, className, children }: Props) {
+export function DisplayHeading({ as: Tag = 'h2', size, id, ref, tabIndex, className, children }: Props) {
   return (
-    <Tag id={id} className={clsx('m-0 font-display font-bold uppercase', sizes[size], className)}>
+    <Tag id={id} ref={ref} tabIndex={tabIndex} className={clsx('m-0 font-display font-bold uppercase', sizes[size], className)}>
       {children}
     </Tag>
   )

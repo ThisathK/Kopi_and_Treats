@@ -102,6 +102,24 @@ export const BagIcon = (p: IconProps) => (
   </Icon>
 )
 
+export const CalendarIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+    <path d="M3.5 10h17M8 3v4M16 3v4" />
+  </Icon>
+)
+
+/** Speech bubble with a handset, in the stroke style of the other icons. */
+export const WhatsAppIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3.5 20.5l1.3-4.3A8.6 8.6 0 1 1 7.9 19.3z" />
+    <path
+      d="M9.2 8.3c-.2 3.4 3 6.6 6.4 6.4l.8-1.5-1.9-1-1 .9a4.8 4.8 0 0 1-2.3-2.3l.9-1-1-1.9z"
+      strokeWidth="1.5"
+    />
+  </Icon>
+)
+
 export const ArrowUpRightIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M7 17L17 7" />

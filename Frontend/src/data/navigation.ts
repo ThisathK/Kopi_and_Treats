@@ -29,4 +29,5 @@ export const footerNav: NavLink[] = [
   { label: 'Offers', href: '/#offers' },
   { label: 'Gatherings', href: '/#events' },
   { label: 'Branches', href: '/#branches' },
+  { label: 'Contact', href: '/#contact' },
 ]

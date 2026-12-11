@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router'
 import { Footer } from '@/components/layout/Footer'
+import { OrderDialogProvider } from '@/features/ordering/OrderDialogProvider'
 import { useScrollToHash } from '@/hooks/useScrollToHash'
 
 export function SiteLayout() {
@@ -12,8 +13,10 @@ export function SiteLayout() {
       >
         Skip to content
       </a>
-      <Outlet />
-      <Footer />
+      <OrderDialogProvider>
+        <Outlet />
+        <Footer />
+      </OrderDialogProvider>
     </div>
   )
 }

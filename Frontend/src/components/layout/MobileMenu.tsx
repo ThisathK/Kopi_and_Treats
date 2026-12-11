@@ -4,13 +4,14 @@ import clsx from 'clsx'
 import { CloseIcon, MenuIcon } from '@/components/icons'
 import { Button } from '@/components/ui/Button'
 import { Logo } from '@/components/ui/Logo'
-import { site } from '@/data/site'
+import { useOrderDialog } from '@/features/ordering/orderDialogContext'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
 import type { NavLink } from '@/types/content'
 
 /** Hamburger + full-screen espresso drawer, shown below the lg breakpoint. */
 export function MobileMenu({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false)
+  const openOrderDialog = useOrderDialog()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const firstLinkRef = useRef<HTMLAnchorElement>(null)
   useLockBodyScroll(open)
@@ -87,11 +88,18 @@ export function MobileMenu({ links }: { links: NavLink[] }) {
             </ul>
           </nav>
 
-          <div onClick={() => setOpen(false)}>
-            <Button href={site.orderHref} variant="primary" size="lg" className="w-full">
-              Order ahead
-            </Button>
-          </div>
+          <Button
+            onClick={() => {
+              setOpen(false)
+              openOrderDialog('ahead')
+            }}
+            opensDialog
+            variant="primary"
+            size="lg"
+            className="w-full"
+          >
+            Order ahead
+          </Button>
         </div>
       )}
     </div>

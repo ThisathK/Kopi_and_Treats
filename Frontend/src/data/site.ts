@@ -6,10 +6,8 @@ export const site = {
   name: 'Kopi & Treats',
   tagline: 'Sip. Savour. Smile',
   website: 'www.kopiandtreats.com',
-  /** Where every "Order ahead" / "Order now" CTA points. Placeholder until an ordering destination exists. */
-  orderHref: '/#order',
-  /** "Plan a gathering" CTA. Placeholder until an enquiry form / contact exists. */
-  gatheringsHref: '/#events',
+  /** WhatsApp Business. `number` is digits only (country code, no +), as wa.me links need it. */
+  whatsapp: { number: '94767654165', display: '+94 76 765 4165' },
   gatheringsPrice: '5000 LKR Onwards',
   socials: {
     /** handle without the @ (components add it) */

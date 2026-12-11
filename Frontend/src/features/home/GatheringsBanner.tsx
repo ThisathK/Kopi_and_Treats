@@ -4,8 +4,10 @@ import { PhotoFrame } from '@/components/ui/PhotoFrame'
 import { Tagline } from '@/components/ui/Tagline'
 import { images } from '@/data/images'
 import { site } from '@/data/site'
+import { useOrderDialog } from '@/features/ordering/orderDialogContext'
 
 export function GatheringsBanner() {
+  const openOrderDialog = useOrderDialog()
   return (
     <section
       id="events"
@@ -25,7 +27,7 @@ export function GatheringsBanner() {
           Birthdays, office mornings, study sessions — tell us how many and we will box it all up, ready to share.
         </p>
         <div className="mt-1.5 flex flex-wrap items-center gap-3.5">
-          <Button href={site.gatheringsHref} variant="primary" offsetShadow>
+          <Button onClick={() => openOrderDialog('gathering')} opensDialog variant="primary" offsetShadow>
             Plan a gathering →
           </Button>
           <span className="font-display text-price">from {site.gatheringsPrice}</span>

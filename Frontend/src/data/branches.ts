@@ -3,7 +3,7 @@ import type { Branch } from '@/types/content'
 /**
  * Two branches: Galle (the first) and Dalawella. Badges and taglines come from the About page design.
  * orderLinks are placeholders (app home pages) until each branch's store URLs are known.
- * Street addresses, hours, phones and the call links are still placeholders.
+ * Street addresses are still placeholders. Both branches share the WhatsApp Business number (site.whatsapp).
  * Map + "Get directions" use, in priority order: placeId (Google Place ID) → coordinates → mapQuery.
  */
 export const branches: Branch[] = [
@@ -17,7 +17,7 @@ export const branches: Branch[] = [
     hours: 'ALL DAYS EXCEPT WEDNESDAY · 10.30AM–8.30PM',
     phone: '+94 76 7654165',
     theme: 'latte',
-    phoneHref: '/#branches',
+    phoneHref: 'tel:+94767654165',
     // Placeholders: replace with this branch's store pages on each app
     orderLinks: { pickme: 'https://food.pickme.lk/', uberEats: 'https://www.ubereats.com/lk' },
     badge: 'Where it all began',
@@ -34,7 +34,7 @@ export const branches: Branch[] = [
     hours: 'ALL DAYS · 7.30AM–7PM',
     phone: '+94 76 7654165',
     theme: 'espresso',
-    phoneHref: '/#branches',
+    phoneHref: 'tel:+94767654165',
     // Placeholders: replace with this branch's store pages on each app
     orderLinks: { pickme: 'https://food.pickme.lk/', uberEats: 'https://www.ubereats.com/lk/store/kopi-%26-treats/eeUPjR8DW2eapwqbvJfUvA?diningMode=DELIVERY&sc=SEARCH_SUGGESTION' },
     badge: 'Our second home',

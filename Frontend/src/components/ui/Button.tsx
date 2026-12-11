@@ -5,8 +5,12 @@ import { SmartLink } from '@/components/ui/SmartLink'
 type Variant = 'primary' | 'dark' | 'brick' | 'outline-dark' | 'outline-light'
 type Size = 'header' | 'md' | 'lg' | 'xl'
 
-type Props = {
-  href: string
+/** A link (href) or, with onClick, a <button> (e.g. to open a dialog). */
+type Target =
+  | { href: string; onClick?: never; opensDialog?: never }
+  | { href?: never; onClick: () => void; opensDialog?: boolean }
+
+type Props = Target & {
   variant?: Variant
   size?: Size
   /** Solid espresso drop shadow ("pressed" look) used on the gatherings CTA */
@@ -30,20 +34,35 @@ const sizes: Record<Size, string> = {
   xl: 'min-h-[52px] px-[26px] text-button font-extrabold tracking-button',
 }
 
-export function Button({ href, variant = 'primary', size = 'lg', offsetShadow, className, children }: Props) {
+export function Button({
+  href,
+  onClick,
+  opensDialog,
+  variant = 'primary',
+  size = 'lg',
+  offsetShadow,
+  className,
+  children,
+}: Props) {
+  const classes = clsx(
+    'inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-pill uppercase no-underline',
+    'transition-[background-color,color,transform,box-shadow] duration-200',
+    variants[variant],
+    sizes[size],
+    offsetShadow &&
+      'shadow-offset hover:-translate-y-px hover:shadow-[0_5px_0_var(--color-espresso)] active:translate-y-1 active:shadow-none',
+    className,
+  )
+
+  if (href === undefined) {
+    return (
+      <button type="button" onClick={onClick} aria-haspopup={opensDialog ? 'dialog' : undefined} className={classes}>
+        {children}
+      </button>
+    )
+  }
   return (
-    <SmartLink
-      href={href}
-      className={clsx(
-        'inline-flex items-center justify-center gap-2.5 rounded-pill uppercase no-underline',
-        'transition-[background-color,color,transform,box-shadow] duration-200',
-        variants[variant],
-        sizes[size],
-        offsetShadow &&
-          'shadow-offset hover:-translate-y-px hover:shadow-[0_5px_0_var(--color-espresso)] active:translate-y-1 active:shadow-none',
-        className,
-      )}
-    >
+    <SmartLink href={href} className={classes}>
       {children}
     </SmartLink>
   )

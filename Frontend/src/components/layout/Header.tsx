@@ -5,13 +5,14 @@ import { MobileMenu } from '@/components/layout/MobileMenu'
 import { Button } from '@/components/ui/Button'
 import { Logo } from '@/components/ui/Logo'
 import { homeNav } from '@/data/navigation'
-import { site } from '@/data/site'
+import { useOrderDialog } from '@/features/ordering/orderDialogContext'
 import type { NavLink } from '@/types/content'
 
 type Props = { links?: NavLink[] }
 
 /** Sits inside HeroBand so the band's background and beans run behind it. */
 export function Header({ links = homeNav }: Props) {
+  const openOrderDialog = useOrderDialog()
   return (
     <header className="relative z-10">
       <Container size="wide" className="flex items-center justify-between gap-4 py-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:py-[22px]">
@@ -39,7 +40,7 @@ export function Header({ links = homeNav }: Props) {
         </Link>
 
         <div className="hidden justify-self-end lg:block">
-          <Button href={site.orderHref} variant="outline-light" size="header">
+          <Button onClick={() => openOrderDialog('ahead')} opensDialog variant="outline-light" size="header">
             Order ahead
           </Button>
         </div>

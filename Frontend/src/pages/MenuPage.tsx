@@ -4,11 +4,12 @@ import { PageHero } from '@/components/layout/PageHero'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { menuSectionGroups } from '@/data/menuPage'
 import { menuPageNav } from '@/data/navigation'
-import { site } from '@/data/site'
 import { MenuCategoryNav } from '@/features/menu-page/MenuCategoryNav'
 import { MenuGroup } from '@/features/menu-page/MenuGroup'
+import { useOrderDialog } from '@/features/ordering/orderDialogContext'
 
 export function MenuPage() {
+  const openOrderDialog = useOrderDialog()
   const lastIndex = menuSectionGroups.length - 1
   return (
     <>
@@ -31,7 +32,7 @@ export function MenuPage() {
                     id="menu-cta"
                     title="Hungry yet?"
                     tagline="come say hi at either of our branches"
-                    primary={{ label: 'Order ahead →', href: site.orderHref }}
+                    primary={{ label: 'Order ahead →', onClick: () => openOrderDialog('ahead') }}
                     secondary={{ label: 'Find a branch', href: '/#branches' }}
                   />
                 </div>

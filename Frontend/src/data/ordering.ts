@@ -20,4 +20,17 @@ export const orderDialog = {
   note: 'Opens in a new tab',
 }
 
+/** "Order ahead" chooser: food goes to the delivery apps, everything else to WhatsApp. */
+export const orderAhead = {
+  title: 'Order ahead',
+  tagline: 'what can we get ready for you?',
+  options: {
+    food: { title: 'Food & drinks', body: 'Order through PickMe Food or Uber Eats.' },
+    gathering: { title: 'An event or gathering', body: 'Birthdays, office mornings, platters for the crew.' },
+    other: { title: 'Something else', body: 'Special requests or questions.' },
+  },
+  note: '“Something else” opens WhatsApp with a message ready for you to fill in and send.',
+  back: 'Back',
+}
+
 export const fullMenuCta = { label: 'See the full menu', href: '/menu' }
