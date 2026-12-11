@@ -10,7 +10,6 @@ export function GalleryPage() {
   const { hero, cta } = galleryPage
   return (
     <>
-      <title>Gallery — Kopi &amp; Treats</title>
       <PageHero links={galleryPageNav} kicker={hero.kicker} title={hero.title} intro={hero.intro} introClassName="max-w-[560px]" />
       <main id="main">
         <Container className="flex flex-col gap-7 pt-16">

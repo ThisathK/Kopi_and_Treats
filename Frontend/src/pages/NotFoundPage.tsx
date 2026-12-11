@@ -6,7 +6,6 @@ import { DisplayHeading } from '@/components/ui/DisplayHeading'
 export function NotFoundPage() {
   return (
     <HeroBand>
-      <title>Page not found — Kopi &amp; Treats</title>
       <main id="main">
         <Container size="wide" className="flex flex-col items-center gap-6 py-24 text-center">
           <DisplayHeading as="h1" size="section">

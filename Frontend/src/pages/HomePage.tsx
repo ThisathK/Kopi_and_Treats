@@ -3,6 +3,7 @@ import { BranchesSection } from '@/features/branches/BranchesSection'
 import { ContactSection } from '@/features/contact/ContactSection'
 import { GallerySection } from '@/features/gallery/GallerySection'
 import { ReviewBanner } from '@/features/gallery/ReviewBanner'
+import { FaqSection } from '@/features/home/FaqSection'
 import { FeatureChips } from '@/features/home/FeatureChips'
 import { GatheringsBanner } from '@/features/home/GatheringsBanner'
 import { HeroSection } from '@/features/home/HeroSection'
@@ -13,7 +14,6 @@ import { OrderBanner } from '@/features/ordering/OrderBanner'
 export function HomePage() {
   return (
     <>
-      <title>Kopi &amp; Treats — Sip. Savour. Smile</title>
       <HeroSection />
       <main id="main">
         <Container className="flex flex-col gap-7 pt-14">
@@ -24,6 +24,7 @@ export function HomePage() {
           <OffersSection />
           <BranchesSection />
           <GallerySection />
+          <FaqSection />
           <ReviewBanner />
           <ContactSection />
         </Container>

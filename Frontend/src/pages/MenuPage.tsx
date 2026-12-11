@@ -13,7 +13,6 @@ export function MenuPage() {
   const lastIndex = menuSectionGroups.length - 1
   return (
     <>
-      <title>Menu — Kopi &amp; Treats</title>
       <PageHero
         links={menuPageNav}
         kicker="brewed, shaken and baked with love"

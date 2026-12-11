@@ -1,0 +1,35 @@
+import { Links, Meta, Outlet, Scripts, type LinksFunction } from 'react-router'
+import type { ReactNode } from 'react'
+import brotherFont from '@/assets/fonts/brother-bold.woff?url'
+import interFont from '@/assets/fonts/inter-var.woff2?url'
+import '@/styles/index.css'
+
+/** Preload the two fonts visible on first paint (hero title and body copy). */
+export const links: LinksFunction = () => [
+  { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+  { rel: 'preload', href: brotherFont, as: 'font', type: 'font/woff', crossOrigin: 'anonymous' },
+  { rel: 'preload', href: interFont, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
+]
+
+/** The HTML document. Per-page <title>, description and social tags come from each route's `meta`. */
+export function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#341a0e" />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  )
+}
+
+export default function App() {
+  return <Outlet />
+}

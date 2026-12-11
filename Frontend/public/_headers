@@ -1,0 +1,11 @@
+# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/)
+
+# Built JS, CSS, images and fonts have content hashes in their names, so they can be cached for a year
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep the *.pages.dev copies (production and previews) out of search results; only kopiandtreats.com is indexed
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

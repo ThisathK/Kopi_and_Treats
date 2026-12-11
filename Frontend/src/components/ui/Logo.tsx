@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import logoLight from '@/assets/logos/logo-long-light.png'
+import logoLight from '@/assets/logos/logo-long-light.webp'
 
 type Props = { className?: string; alt?: string }
 

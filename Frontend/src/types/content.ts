@@ -42,6 +42,15 @@ export type MenuCategory = {
 }
 
 /** Home page "Life at the corner" tile. `shape` sets its grid span. */
+export type FaqItem = {
+  id: string
+  question: string
+  answer: string
+  /** Also list each branch's address and hours (from data/branches.ts) under the answer */
+  showBranchHours?: boolean
+  link?: { label: string; href: string }
+}
+
 type ImageFile = { src: string; width: number; height: number }
 
 /** Gallery page photo: a small file for the grid and a large one for the lightbox */
@@ -73,12 +82,20 @@ export type DeliveryPlatform = {
   cta: string
 }
 
+export type Weekday = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday'
+
 export type Branch = {
   id: string
   name: string
+  /** Display address (cards, dialogs) */
   address: string
   city: string
+  /** Postal address for search engines (structured data). Keep in step with `address`. */
+  postal: { street: string; locality: string; postalCode?: string }
+  /** Display hours (cards) */
   hours: string
+  /** Same hours, machine-readable for structured data. 24h "HH:MM". Keep in step with `hours`. */
+  openingHours: { days: Weekday[]; opens: string; closes: string }[]
   phone: string
   theme: Extract<CardTheme, 'latte' | 'espresso'>
   /** What Google Maps searches for (map + directions). Use the street address once known. */

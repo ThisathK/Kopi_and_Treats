@@ -14,7 +14,6 @@ import { ValuesSection } from '@/features/about/ValuesSection'
 export function AboutPage() {
   return (
     <>
-      <title>About us — Kopi &amp; Treats</title>
       <PageHero
         links={aboutPageNav}
         kicker={aboutHero.kicker}

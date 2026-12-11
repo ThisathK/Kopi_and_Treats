@@ -40,15 +40,16 @@ gutters (1288 / 1384).
 - Tailwind CSS v4: CSS-first theme in `src/styles/theme.css` (`@theme`). This is the single
   source of truth. The default palette is reset, so only brand colours exist. Every token is
   also a CSS variable (e.g. `var(--color-espresso)`), which the SVG illustrations use.
-- React Router 7 (`react-router`, `createBrowserRouter`), `clsx`
+- React Router 7 in **framework mode as a static site** (`@react-router/dev`, `ssr: false`). Every page is prerendered to HTML at build time, so crawlers and link previews see full content; React then hydrates it in the browser. `@react-router/node` and `isbot` are build-time requirements only: nothing runs on a server.
+- `clsx`
 
 ### Commands (run in `Frontend/`)
 
 ```
 npm install
-npm run dev       # dev server
-npm run build     # tsc -b && vite build
-npm run preview
+npm run dev       # react-router dev
+npm run build     # tsc -b && react-router build && scripts/postbuild.mjs  → build/client
+npm run preview   # serves build/client with Cloudflare Pages' rules (scripts/preview.mjs), default port 4173; pass -- --port N
 npm run lint
 ```
 
@@ -182,6 +183,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `branches/BranchesSection` (`#branches`) with `branches/BranchCard`
 - `gallery/GallerySection` (`#gallery`, after Branches): "Life at the corner" photo mosaic, then "See the full gallery →" (dark) and "See more on Instagram". Every tile is a real photo: the large tile is the guests' group shot, the tall one a guest portrait, plus latte art, treats, the Dalawella storefront and the barista (`Assets/Barista serving.avif`, 740px, so keep it in a small tile). Tiles come from `data/gallery.ts`; each `shape` (`large` 2×2, `tall` 1×2, `regular`) sets its grid span. 2 columns below `lg`, 5 at `lg` and up; source order is the placement order. There's no design export for this section; it was built from a screenshot.
 - `contact/ContactSection` (`#contact`, last on the home page): "Say hello" panel with a green "Chat on WhatsApp" button and a call link. Copy is in `data/contact.ts`; the number is `site.whatsapp` and links are built by `lib/whatsapp.ts` (`whatsappUrl(message?)` → `wa.me`). The footer nav links to it.
+- `home/FaqSection` (`#faq`, between the gallery and reviews): "Good to know" accordion built on native `<details>`/`<summary>` (no JS; several can be open). Items are in `data/faq.ts`. Each has an optional `link`; `showBranchHours` lists each branch's address and hours from `data/branches.ts`. Answers only repeat facts stated elsewhere on the site.
 - `gallery/ReviewBanner` (`#reviews`): "Enjoyed your visit?" espresso banner with one Google-review button per branch (`reviewUrl` in `lib/maps.ts`). This uses Google's write-review form when the branch has a `placeId`, and the branch's Maps listing otherwise.
 - `branches/BranchMap`: Google Maps embed (Maps Embed API, `place` mode) at the top of both branch cards, in place of a photo (branches have no photos). With no API key it renders a "View on Google Maps" link panel instead. URLs come from `lib/maps.ts`; "Get directions" uses the keyless `maps/dir/?api=1` URL.
 - `menu-page/`:
@@ -200,10 +202,41 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - `StorySection`, `ValuesSection` (three value cards), `PromiseBand` (full-bleed espresso quote).
   - `AboutBranchCard`: map, badge (moved off the image so it doesn't cover Google's place card), name, tagline, address and hours.
 
-**Pages:** `HomePage` (`/`), `MenuPage` (`/menu`), `AboutPage` (`/about`), `GalleryPage` (`/gallery`), `NotFoundPage` (`*`). Each page sets its own `<title>` (React 19 hoists it).
+**Pages:** `HomePage` (`/`), `MenuPage` (`/menu`), `AboutPage` (`/about`), `GalleryPage` (`/gallery`), `NotFoundPage` (`*`).
+- Routes are declared in `src/routes.ts`. Each `src/routes/*.tsx` module default-exports its page (from `pages/`) and exports `meta`.
+- `src/root.tsx` is the HTML document: font preloads, favicon, `<Meta/>`, `<Links/>`, `<Scripts/>`. Global CSS is imported there.
+- Pages contain no `<title>`; `meta` supplies it.
+
+## SEO and crawlers
+
+- **Per-page tags:** `pageMeta(page)` in `lib/seo.ts` returns the title, description, canonical URL, Open Graph and Twitter card for each page.
+  - Copy is in `data/seo.ts`.
+  - The canonical origin is `site.url` (`https://kopiandtreats.com`, no www).
+  - The 404 page gets `noindex` instead of a canonical.
+- **Structured data:** `businessJsonLd()` (home page only) outputs schema.org JSON-LD: an Organization plus one `CafeOrCoffeeShop` per branch.
+  - It uses each branch's `postal` address, `coordinates`, phone and machine-readable `openingHours` (`data/branches.ts`). Keep `postal` and `openingHours` in step with the display `address` and `hours`.
+  - No ratings: self-published reviews are against Google's guidelines.
+- **Prerendering:** `react-router.config.ts` lists `/`, `/menu`, `/about`, `/gallery` and `/404`. A new page goes in that list, in `scripts/postbuild.mjs` and in `public/sitemap.xml`.
+- **`scripts/postbuild.mjs`:**
+  - Flattens `build/client/<page>/index.html` to `<page>.html`. Cloudflare serves those at `/menu` without redirecting to `/menu/`.
+  - Turns the `/404` prerender into `404.html`. Cloudflare serves it, with a real 404 status, for unknown paths.
+- **`public/` files:**
+  - `og-image.jpg`: 1200×630 share image, kept as JPEG for link-preview crawlers.
+  - `logo.png`: square dark logo on white, used as the Organization logo.
+  - `robots.txt` and `sitemap.xml`.
+  - `_headers`: one-year caching for hashed `/assets/*`, and `noindex` on `*.pages.dev`.
+
+## Deployment (Cloudflare Pages)
+
+- **Build settings:** root directory `Frontend`, build command `npm run build`, output directory `build/client`. Set `NODE_VERSION` to 24 and `VITE_GOOGLE_MAPS_API_KEY` in the project's environment variables. Vite reads it at build time.
+- **Domain:**
+  - Add `kopiandtreats.com` as the custom domain.
+  - Add `www.kopiandtreats.com` too, plus a Cloudflare **Redirect Rule**: hostname equals `www.kopiandtreats.com` → `https://kopiandtreats.com${path}`, 301, preserve query string.
+- **Maps key:** allow `https://kopiandtreats.com/*` (and the `*.pages.dev` preview URL if wanted) in its HTTP referrer restrictions.
+- **After launch:** verify the domain in Google Search Console and Bing Webmaster Tools, and submit `https://kopiandtreats.com/sitemap.xml`.
 
 ### Section anchors
-- Home: `#top` (hero) · `#menu` · `#order` · `#events` · `#offers` · `#branches` · `#gallery` · `#reviews` · `#contact`
+- Home: `#top` (hero) · `#menu` · `#order` · `#events` · `#offers` · `#branches` · `#gallery` · `#faq` · `#reviews` · `#contact`
 - About page: `#top` · `#branches`
 - Menu page: `#hot-coffee` `#cold-coffee` `#tea` `#iced-tea` `#milkshakes` `#frappe` `#fizzy` `#waffles` `#cakes`
 - Both pages: `#main` (skip-link target)
@@ -215,14 +248,15 @@ reduced motion) and also works when the same link is clicked twice or when comin
 
 ```
 Frontend/
-├── index.html · vite.config.ts (@ alias → src) · tsconfig*.json · eslint.config.js
-├── public/favicon.png
+├── react-router.config.ts (static prerender) · vite.config.ts (@ alias → src) · tsconfig*.json · eslint.config.js
+├── scripts/     postbuild.mjs (flat page files + 404.html) · preview.mjs (Cloudflare-like local server)
+├── public/      favicon.png · og-image.jpg · logo.png · robots.txt · sitemap.xml · _headers
 └── src/
-    ├── main.tsx · router.tsx
+    ├── root.tsx (HTML document) · routes.ts (route config) · routes/ (site-layout · home · menu · about · gallery · not-found)
     ├── styles/      index.css · theme.css · fonts.css
     ├── assets/
     │   ├── fonts/   brother-bold.woff · optima-regular.woff · inter-var.woff2
-    │   ├── logos/   logo-long-light.png · logo-compact-dark.webp
+    │   ├── logos/   logo-long-light.webp · logo-compact-dark.webp
     │   └── images/  iced-coffee · hot-latte · strawberry-waffles · iced-tea · treats-box · milkshake ·
     │                mocha-frappe · family-mural · black-tea · blue-curacao · blue-curacao-square · milk-almond/coconut/oat/soya · latte-art · dalawella-storefront · barista-serving (.webp)
     │                guests/  22 guest photos, each `<name>.webp` (1400px) + `<name>-sm.webp` (700px)
@@ -233,7 +267,7 @@ Frontend/
     │   ├── icons/         index.tsx
     │   └── illustrations/ CoffeeBean · BeanScatter · OrderAheadBadge · MiniCup · WaveDivider
     ├── features/
-    │   ├── home/      HeroSection · FeatureChips · MenuPreview · GatheringsBanner · OffersSection
+    │   ├── home/      HeroSection · FeatureChips · MenuPreview · GatheringsBanner · OffersSection · FaqSection
     │   ├── menu/      MenuCategoryCard
     │   ├── offers/    SocialPhones · PhoneFrame · OfferPostScreen · StoryScreen
     │   ├── branches/  BranchesSection · BranchCard · BranchMap
@@ -243,9 +277,9 @@ Frontend/
     │   ├── menu-page/ MenuCategoryNav · MenuGroup · MenuPanelCard · PriceList · MilkOptions
     │   └── about/     MuralFigure · StorySection · ValuesSection · PromiseBand · AboutBranchCard
     ├── pages/     HomePage · MenuPage · AboutPage · GalleryPage · NotFoundPage
-    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · guests · ordering · contact · images
+    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · guests · ordering · contact · faq · seo · images
     ├── hooks/     useScrollToHash · useLockBodyScroll
-    ├── lib/       maps (embed / directions / search URLs) · whatsapp (wa.me links)
+    ├── lib/       maps (embed / directions / search URLs) · whatsapp (wa.me links) · seo (meta tags, JSON-LD)
     └── types/     content.ts
 ```
 
@@ -287,6 +321,7 @@ Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo w
 **About page** (`data/about.ts`): all story, values, promise and banner copy. The mural is `Assets/Kopi and Treats family art work for about.png`.
 
 **Still placeholders, deliberately** ("leave the other specifics for now"):
+- Branch postcodes (`postal.postalCode`) and Google Place IDs (`placeId`) in `data/branches.ts`. A Place ID makes "Review … branch" open Google's write-a-review form and pins the exact listing on the maps.
 - `[PRICE]`, `[HANDLE]`, `[WEBSITE]` and the social URLs (`data/site.ts`)
 - Branch street addresses (`data/branches.ts`). Both branches' phone and call link use the WhatsApp Business number, +94 76 765 4165. Maps and directions use, in priority order, `placeId` → `coordinates` ({ lat, lng }) → `mapQuery` ("Kopi & Treats, <area>, Sri Lanka").
 - Offer and story mockup copy (`data/offers.ts`). The story photo is the Blue Curacao square crop, and the post avatar is the compact dark logo on white (`assets/logos/logo-compact-dark.webp`)
@@ -318,7 +353,7 @@ content need `min-w-0`.
   - Semantic landmarks and `aria-labelledby` on sections.
   - Decorative SVGs get `aria-hidden`. Phone mockups use `role="img"`.
   - Visible orange focus ring. `motion-safe` for all animation.
-- **Images:** webp, explicit `width`/`height`, `loading="lazy"` below the fold. Process originals from `Assets/` with `cwebp`.
+- **Images:** webp for everything under `src/assets` (only `public/` keeps PNG/JPEG: favicon, `logo.png` and `og-image.jpg`, for crawler and browser support), explicit `width`/`height`, `loading="lazy"` below the fold. Process originals from `Assets/` with `cwebp`.
 - **Fonts:** browsers can't load `Optima.ttc`, so Regular was extracted to WOFF; Brother was converted OTF → WOFF.
   - Before launch, confirm the **web-embedding licences** for Brother and Optima.
-- Visual QA: serve with `vite preview` on a free port, check the port first, and stop only that process by its PID (other projects may run servers on 4173). Screenshot with headless Chromium at widths 1440, 820 and 390, and compare against the design PNG.
+- Visual QA: `npm run build`, then serve with `npm run preview -- --port N` on a free port, check the port first, and stop only that process by its PID (other projects may run servers on 4173). Screenshot with headless Chromium at widths 1440, 820 and 390, and compare against the design PNG.

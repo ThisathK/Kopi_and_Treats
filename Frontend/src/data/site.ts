@@ -5,7 +5,9 @@
 export const site = {
   name: 'Kopi & Treats',
   tagline: 'Sip. Savour. Smile',
-  website: 'www.kopiandtreats.com',
+  /** Canonical origin (no trailing slash). www redirects here (Cloudflare redirect rule). */
+  url: 'https://kopiandtreats.com',
+  website: 'kopiandtreats.com',
   /** WhatsApp Business. `number` is digits only (country code, no +), as wa.me links need it. */
   whatsapp: { number: '94767654165', display: '+94 76 765 4165' },
   gatheringsPrice: '5000 LKR Onwards',
