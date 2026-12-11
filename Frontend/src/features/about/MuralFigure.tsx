@@ -5,7 +5,7 @@ import { muralCaption } from '@/data/about'
 export function MuralFigure() {
   const mural = images.familyMural
   return (
-    <figure className="m-0">
+    <figure data-reveal className="m-0">
       <img
         src={mural.src}
         alt={mural.alt}

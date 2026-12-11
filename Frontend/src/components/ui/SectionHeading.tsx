@@ -16,7 +16,7 @@ type Props = {
 /** Centred eyebrow + display H2 (+ optional script tagline). */
 export function SectionHeading({ id, eyebrow, title, tagline, spacing = 'tight', className }: Props) {
   return (
-    <div className={clsx('flex flex-col items-center text-center', spacing === 'tight' ? 'gap-2' : 'gap-4', className)}>
+    <div data-reveal className={clsx('flex flex-col items-center text-center', spacing === 'tight' ? 'gap-2' : 'gap-4', className)}>
       <Eyebrow>{eyebrow}</Eyebrow>
       <DisplayHeading id={id} size="section" className={spacing === 'loose' ? 'leading-[1.05]' : undefined}>
         {title}

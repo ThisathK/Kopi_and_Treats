@@ -22,6 +22,7 @@ export function ValuesSection() {
         return (
           <article
             key={value.title}
+            data-reveal
             className={clsx('flex min-w-0 flex-[1_1_300px] flex-col gap-3.5 rounded-section px-7 py-8', theme.card)}
           >
             <span className={clsx('flex size-14 items-center justify-center rounded-pill text-espresso', theme.badge)}>

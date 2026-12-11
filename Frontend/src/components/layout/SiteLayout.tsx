@@ -1,10 +1,12 @@
 import { Outlet } from 'react-router'
 import { Footer } from '@/components/layout/Footer'
 import { OrderDialogProvider } from '@/features/ordering/OrderDialogProvider'
+import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { useScrollToHash } from '@/hooks/useScrollToHash'
 
 export function SiteLayout() {
   useScrollToHash()
+  useScrollReveal()
   return (
     <div className="min-h-screen overflow-x-clip bg-paper font-sans text-espresso">
       <a

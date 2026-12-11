@@ -10,6 +10,7 @@ export function GatheringsBanner() {
   const openOrderDialog = useOrderDialog()
   return (
     <section
+      data-reveal
       id="events"
       aria-labelledby="events-title"
       className="mt-6 flex flex-wrap overflow-hidden rounded-section bg-latte shadow-banner"

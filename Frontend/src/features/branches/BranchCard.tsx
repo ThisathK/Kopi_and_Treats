@@ -13,7 +13,7 @@ const themes = {
 export function BranchCard({ branch }: { branch: Branch }) {
   const theme = themes[branch.theme]
   return (
-    <article className={clsx('flex flex-col gap-[18px] rounded-section p-4', theme.card)}>
+    <article data-reveal className={clsx('flex flex-col gap-[18px] rounded-section p-4', theme.card)}>
       <BranchMap branch={branch} wellClassName={theme.well} className="h-[220px] rounded-photo-lg sm:h-[260px]" />
       <div className="flex flex-col gap-3 px-3 pb-3">
         <DisplayHeading as="h3" size="branch">

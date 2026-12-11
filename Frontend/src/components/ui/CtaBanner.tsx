@@ -20,6 +20,7 @@ export function CtaBanner({ id, title, tagline, primary, secondary, textGapClass
   const titleId = `${id}-title`
   return (
     <section
+      data-reveal
       aria-labelledby={titleId}
       className="flex flex-wrap items-center justify-between gap-6 rounded-section bg-latte p-[clamp(28px,4vw,48px)] shadow-banner"
     >

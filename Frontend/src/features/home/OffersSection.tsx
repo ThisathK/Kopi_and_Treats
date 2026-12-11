@@ -12,6 +12,7 @@ export function OffersSection() {
   const { instagram, facebook } = site.socials
   return (
     <section
+      data-reveal
       id="offers"
       aria-labelledby="offers-title"
       className="mt-6 flex flex-wrap items-center gap-10 overflow-hidden rounded-section border-2 border-latte-deep bg-cream-soft p-[clamp(28px,4vw,48px)]"

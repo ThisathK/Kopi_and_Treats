@@ -8,6 +8,7 @@ import { whatsappUrl } from '@/lib/whatsapp'
 export function ContactSection() {
   return (
     <section
+      data-reveal
       id="contact"
       aria-labelledby="contact-title"
       className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-section border-2 border-latte-deep bg-cream-soft px-[clamp(20px,4vw,40px)] py-[clamp(24px,4vw,36px)]"

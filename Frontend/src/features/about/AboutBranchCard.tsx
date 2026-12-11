@@ -14,7 +14,7 @@ const themes = {
 export function AboutBranchCard({ branch }: { branch: Branch }) {
   const theme = themes[branch.theme]
   return (
-    <article className={clsx('flex min-w-0 flex-[1_1_400px] flex-col gap-[18px] rounded-section p-4', theme.card)}>
+    <article data-reveal className={clsx('flex min-w-0 flex-[1_1_400px] flex-col gap-[18px] rounded-section p-4', theme.card)}>
       <BranchMap branch={branch} wellClassName={theme.well} className="h-[220px] rounded-photo-lg sm:h-[260px]" />
       <div className="flex flex-col gap-3 px-3 pb-3">
         {/* The badge sat on the photo in the design; on a map it would cover Google's top-left place card */}

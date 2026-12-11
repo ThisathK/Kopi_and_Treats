@@ -15,6 +15,7 @@ export function OrderBanner() {
   const openOrderDialog = useOrderDialog()
   return (
     <section
+      data-reveal
       id="order"
       aria-labelledby="order-title"
       className="flex flex-wrap items-center justify-between gap-x-8 gap-y-6 rounded-section bg-latte px-[clamp(20px,4vw,32px)] py-[clamp(24px,4vw,32px)]"

@@ -18,7 +18,7 @@ export function GallerySection() {
       <SectionHeading id="gallery-title" {...galleryHeading} />
       <ul className="m-0 grid w-full list-none auto-rows-[150px] grid-cols-2 gap-3 p-0 sm:auto-rows-[200px] sm:gap-[18px] lg:auto-rows-[210px] lg:grid-cols-5">
         {galleryTiles.map((tile) => (
-          <li key={tile.id} className={clsx('min-w-0', shapes[tile.shape])}>
+          <li key={tile.id} data-reveal className={clsx('min-w-0', shapes[tile.shape])}>
             <PhotoFrame
               image={tile.image}
               placeholder={tile.label}

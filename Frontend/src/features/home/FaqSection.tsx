@@ -18,7 +18,7 @@ export function FaqSection() {
       <SectionHeading id="faq-title" {...faqHeading} />
       <ul className="m-0 flex w-full max-w-[860px] list-none flex-col gap-3 p-0">
         {faqItems.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} data-reveal>
             <details className="group rounded-card bg-cream-soft transition-[background-color,box-shadow] open:bg-white open:shadow-[0_2px_8px_rgb(52_26_14/0.1)]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-card px-6 py-5 text-lg leading-snug font-bold text-espresso sm:px-7 [&::-webkit-details-marker]:hidden">
                 {item.question}

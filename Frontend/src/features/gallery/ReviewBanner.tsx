@@ -13,6 +13,7 @@ const buttonStyles = ['bg-orange hover:bg-orange-soft', 'bg-latte hover:bg-cream
 export function ReviewBanner() {
   return (
     <section
+      data-reveal
       id="reviews"
       aria-labelledby="reviews-title"
       className="relative flex flex-wrap items-center justify-between gap-x-10 gap-y-8 overflow-hidden rounded-section bg-espresso px-6 py-10 text-cream sm:px-12 sm:py-12"

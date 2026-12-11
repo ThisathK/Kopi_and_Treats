@@ -6,6 +6,7 @@ export function MilkOptions({ band }: { band: MilkOptionsBand }) {
   const titleId = `${band.id}-title`
   return (
     <section
+      data-reveal
       id={band.id}
       aria-labelledby={titleId}
       className="flex flex-wrap items-center justify-between gap-x-10 gap-y-8 rounded-section bg-sky-pale p-[clamp(22px,3.4vw,40px)] text-espresso"

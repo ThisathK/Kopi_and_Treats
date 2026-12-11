@@ -17,7 +17,7 @@ export function GuestPhotoGrid({ photos }: { photos: GalleryPhoto[] }) {
     <>
       <ul aria-label={galleryPage.gridLabel} className="m-0 list-none columns-2 gap-3 p-0 sm:columns-3 sm:gap-[18px] lg:columns-4">
         {photos.map((photo, i) => (
-          <li key={photo.id} className="mb-3 break-inside-avoid sm:mb-[18px]">
+          <li key={photo.id} data-reveal className="mb-3 break-inside-avoid sm:mb-[18px]">
             <button
               type="button"
               aria-haspopup="dialog"

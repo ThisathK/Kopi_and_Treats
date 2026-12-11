@@ -30,3 +30,25 @@
     max-width: 100%;
   }
 }
+
+/*
+ * Scroll reveal (hooks/useScrollReveal.ts). `.reveal` is set on <html> by a head script only when
+ * JS runs and motion is allowed. A one-shot animation (fill: backwards) rather than a transition,
+ * so it never overrides the element's own hover transitions or translate once it has finished.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+  }
+
+  .reveal [data-reveal].is-revealed {
+    animation: reveal-up 750ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+}

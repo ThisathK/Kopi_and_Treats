@@ -51,6 +51,7 @@ export function MenuPanelCard({ panel, layout, photoSide = 'left' }: Props) {
 
   return (
     <section
+      data-reveal
       id={panel.id}
       aria-labelledby={titleId}
       className={clsx(

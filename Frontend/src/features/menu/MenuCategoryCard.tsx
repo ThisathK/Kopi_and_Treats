@@ -21,6 +21,7 @@ export function MenuCategoryCard({ category }: { category: MenuCategory }) {
   const openOrderDialog = useOrderDialog()
   return (
     <article
+      data-reveal
       className={clsx(
         'row-span-3 grid grid-rows-subgrid rounded-card px-[18px] pt-[22px] pb-5 text-center',
         'transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift',

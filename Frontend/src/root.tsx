@@ -13,14 +13,19 @@ export const links: LinksFunction = () => [
   { rel: 'preload', href: interFont, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
 ]
 
+const revealScript =
+  "if('IntersectionObserver'in window&&matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('reveal')"
+
 /** The HTML document. Per-page <title>, description and social tags come from each route's `meta`. */
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#341a0e" />
+        {/* Before first paint: opt in to scroll-reveal animations (see hooks/useScrollReveal.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: revealScript }} />
         <Meta />
         <Links />
       </head>

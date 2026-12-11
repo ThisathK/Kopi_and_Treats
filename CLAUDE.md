@@ -288,7 +288,7 @@ Frontend/
     │   └── about/     MuralFigure · StorySection · ValuesSection · PromiseBand · AboutBranchCard
     ├── pages/     HomePage · MenuPage · AboutPage · GalleryPage · NotFoundPage
     ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · guests · ordering · contact · faq · seo · images
-    ├── hooks/     useScrollToHash · useLockBodyScroll
+    ├── hooks/     useScrollToHash · useScrollReveal · useLockBodyScroll
     ├── lib/       maps (embed / directions / search URLs) · whatsapp (wa.me links) · seo (meta tags, JSON-LD)
     └── types/     content.ts
 ```
@@ -363,6 +363,10 @@ content need `min-w-0`.
   - Semantic landmarks and `aria-labelledby` on sections.
   - Decorative SVGs get `aria-hidden`. Phone mockups use `role="img"`.
   - Visible orange focus ring. `motion-safe` for all animation.
+- **Scroll reveal:** add `data-reveal` to an element to fade it in and lift it 32px the first time it scrolls into view (`hooks/useScrollReveal.ts`, called in `SiteLayout`; CSS at the end of `styles/index.css`).
+  - Elements that reveal together are staggered 90ms apart, top to bottom.
+  - It only runs when a head script in `root.tsx` adds `.reveal` to `<html>` (JS on, reduced motion off), so the prerendered HTML stays visible to crawlers. That's also why `<html>` has `suppressHydrationWarning`.
+  - It uses a one-shot animation with `fill: backwards`, so it never fights an element's own hover transitions. Put it on headings, banners, cards and tiles; never on the hero (above the fold).
 - **Images:** webp for everything under `src/assets` (only `public/` keeps PNG/JPEG: favicon, `logo.png` and `og-image.jpg`, for crawler and browser support), explicit `width`/`height`, `loading="lazy"` below the fold. Process originals from `Assets/` with `cwebp`.
 - **Fonts:** browsers can't load `Optima.ttc`, so Regular was extracted to WOFF; Brother was converted OTF → WOFF.
   - Before launch, confirm the **web-embedding licences** for Brother and Optima.
