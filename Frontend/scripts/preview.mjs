@@ -1,4 +1,4 @@
-// Serves dist/ the way Cloudflare Pages does, for checking the production build locally:
+// Serves dist/ the way Cloudflare static assets do (wrangler.jsonc), for checking the production build locally:
 // /menu → menu.html, / → index.html, files as-is, anything else → 404.html with a 404 status.
 // Usage: npm run preview [-- --port 4173]
 import { createServer } from 'node:http'
@@ -22,4 +22,4 @@ createServer((req, res) => {
   const file = hit ?? join(root, '404.html')
   res.writeHead(hit ? 200 : 404, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' })
   res.end(readFileSync(file))
-}).listen(port, () => console.log(`Preview (Cloudflare Pages rules): http://localhost:${port}`))
+}).listen(port, () => console.log(`Preview (Cloudflare rules): http://localhost:${port}`))

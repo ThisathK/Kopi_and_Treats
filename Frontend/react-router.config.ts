@@ -3,7 +3,7 @@ import type { Config } from '@react-router/dev/config'
 /**
  * Static site: no server. Every page is prerendered to HTML at build time so crawlers and
  * link previews see full content, then React takes over in the browser.
- * Output: ./dist after scripts/postbuild.mjs (deployed by wrangler.jsonc / Cloudflare Pages).
+ * Output: ./dist after scripts/postbuild.mjs (deployed as Workers static assets, see wrangler.jsonc).
  */
 export default {
   appDirectory: 'src',

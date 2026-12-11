@@ -49,7 +49,7 @@ gutters (1288 / 1384).
 npm install
 npm run dev       # react-router dev
 npm run build     # tsc -b && react-router build && scripts/postbuild.mjs  → dist
-npm run preview   # serves dist/ with Cloudflare Pages' rules (scripts/preview.mjs), default port 4173; pass -- --port N
+npm run preview   # serves dist/ with Cloudflare's static-asset rules (scripts/preview.mjs), default port 4173; pass -- --port N
 npm run lint
 ```
 
@@ -218,7 +218,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - No ratings: self-published reviews are against Google's guidelines.
 - **Prerendering:** `react-router.config.ts` lists `/`, `/menu`, `/about`, `/gallery` and `/404`. A new page goes in that list, in `scripts/postbuild.mjs` and in `public/sitemap.xml`.
 - **`scripts/postbuild.mjs`:**
-  - Flattens `build/client/<page>/index.html` to `<page>.html`. Cloudflare serves those at `/menu` without redirecting to `/menu/`.
+  - Flattens `build/client/<page>/index.html` to `<page>.html`, which Cloudflare serves at `/menu` (a folder `index.html` would redirect to `/menu/`, off the canonical URLs).
   - Moves the finished site from `build/client` to `./dist` and deletes `build/` (the server bundle is only used while prerendering).
   - Turns the `/404` prerender into `404.html`. Cloudflare serves it, with a real 404 status, for unknown paths.
 - **`public/` files:**
@@ -226,18 +226,23 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - `og-image.jpg`: 1200×630 share image, kept as JPEG for link-preview crawlers.
   - `logo.png`: square dark logo on white, used as the Organization logo.
   - `robots.txt` and `sitemap.xml`.
-  - `_headers`: one-year caching for hashed `/assets/*`, and `noindex` on `*.pages.dev`.
+  - `_headers`: one-year caching for hashed `/assets/*`.
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers, static assets)
 
-- **Build settings:**
-  - Root directory `Frontend`, build command `npm run build`.
-  - The output directory is `./dist`, set by `Frontend/wrangler.jsonc` (`pages_build_output_dir`). With that file present, Cloudflare treats it as the source of truth for the settings it contains, so those can't be edited in the dashboard. The project `name` in it must match the Pages project name.
-  - Set `NODE_VERSION` to 24 and `VITE_GOOGLE_MAPS_API_KEY` in the project's environment variables. Vite reads it at build time.
-- **Domain:**
-  - Add `kopiandtreats.com` as the custom domain.
-  - Add `www.kopiandtreats.com` too, plus a Cloudflare **Redirect Rule**: hostname equals `www.kopiandtreats.com` → `https://kopiandtreats.com${path}`, 301, preserve query string.
-- **Maps key:** allow `https://kopiandtreats.com/*` (and the `*.pages.dev` preview URL if wanted) in its HTTP referrer restrictions.
+The Cloudflare project is a **Worker** (Git-connected Workers Builds), not a Pages project. It serves `./dist` as static assets, with no Worker script.
+
+- **`Frontend/wrangler.jsonc`:** `name` (must match the Worker's name, `kopi-and-treats`), `compatibility_date`, and `assets.directory: ./dist` with `not_found_handling: "404-page"`.
+  - Don't use `pages_build_output_dir`: it makes Wrangler treat the project as Pages, and `wrangler deploy` then fails with "Workers-specific command in a Pages project".
+  - Check it locally with `npx wrangler deploy --dry-run` after a build.
+- **Dashboard → Settings → Build:**
+  - Root directory `Frontend`, build command `npm run build`, deploy command `npx wrangler deploy`.
+  - **Build** variables (not runtime): `VITE_GOOGLE_MAPS_API_KEY`, and `NODE_VERSION` = `24`. Vite reads the key at build time.
+- **Dashboard → Settings → Domains & Routes:**
+  - Add `kopiandtreats.com` and `www.kopiandtreats.com` as custom domains.
+  - Add a Cloudflare **Redirect Rule**: hostname equals `www.kopiandtreats.com` → `https://kopiandtreats.com${path}`, 301, preserve query string.
+  - Once the domain works, turn off the `*.workers.dev` URL so only kopiandtreats.com is indexed.
+- **Maps key:** allow `https://kopiandtreats.com/*` in its HTTP referrer restrictions.
 - **After launch:** verify the domain in Google Search Console and Bing Webmaster Tools, and submit `https://kopiandtreats.com/sitemap.xml`.
 
 ### Section anchors
@@ -253,7 +258,7 @@ reduced motion) and also works when the same link is clicked twice or when comin
 
 ```
 Frontend/
-├── react-router.config.ts (static prerender) · wrangler.jsonc (Pages: output ./dist) · vite.config.ts (@ alias → src) · tsconfig*.json · eslint.config.js
+├── react-router.config.ts (static prerender) · wrangler.jsonc (Workers static assets: ./dist) · vite.config.ts (@ alias → src) · tsconfig*.json · eslint.config.js
 ├── scripts/     postbuild.mjs (flat page files + 404.html) · preview.mjs (Cloudflare-like local server)
 ├── public/      favicon.png · apple-touch-icon.png · og-image.jpg · logo.png · robots.txt · sitemap.xml · _headers
 └── src/
