@@ -5,6 +5,7 @@ import type { Branch } from '@/types/content'
  * orderLinks are placeholders (app home pages) until each branch's store URLs are known.
  * Street addresses are still placeholders. Both branches share the WhatsApp Business number (site.whatsapp).
  * Map + "Get directions" use, in priority order: placeId (Google Place ID) → coordinates → mapQuery.
+ * "Review … branch" uses placeId (Google's write-a-review form) → reviewLink → a Maps search.
  */
 export const branches: Branch[] = [
   {
@@ -13,7 +14,9 @@ export const branches: Branch[] = [
     address: 'Wakwella Road, Galle',
     city: 'Galle',
     mapQuery: 'Kopi & Treats, Galle, Sri Lanka',
-    coordinates: { lat: 6.051155467936555, lng:80.20907503788229 }, 
+    coordinates: { lat: 6.051155467936555, lng: 80.20907503788229 },
+    // Google Maps listing "Kopi & Treats - Wackwella Road", opened on its reviews tab
+    reviewLink: 'https://www.google.com/maps/place/Kopi+%26+Treats+-+Wackwella+Road/@6.0509794,80.2065216,17z/data=!4m8!3m7!1s0x3ae1736ad0fb1891:0x57503ddf2e22afb3!8m2!3d6.0509741!4d80.2090965!9m1!1b1!16s%2Fg%2F11wy43x9p2',
     postal: { street: 'Wakwella Road', locality: 'Galle' /* postalCode: '' */ },
     hours: 'ALL DAYS EXCEPT WEDNESDAY · 10.30AM–8.30PM',
     openingHours: [
@@ -33,8 +36,9 @@ export const branches: Branch[] = [
     address: 'Matara Road',
     city: 'Dalawella, Galle',
     mapQuery: 'Kopi & Treats, Dalawella, Sri Lanka',
-    //6.002339704222014, 80.259850909047
-    coordinates: { lat: 6.002339704222014, lng: 80.259850909047 }, // ← uncomment and add the Dalawella branch's coordinates
+    coordinates: { lat: 6.002339704222014, lng: 80.259850909047 },
+    // Google Maps listing "Kopi & Treats - Unawatuna", opened on its reviews tab
+    reviewLink: 'https://www.google.com/maps/place/Kopi+%26+Treats+-+Unawatuna/@6.0022063,80.2573082,17z/data=!4m8!3m7!1s0x3ae173c1e8867cef:0x1b46d5a4d2e0d5bd!8m2!3d6.002201!4d80.2598831!9m1!1b1!16s%2Fg%2F11n55b2q44',
     postal: { street: 'Matara Road', locality: 'Dalawella' /* postalCode: '' */ },
     hours: 'ALL DAYS · 7.30AM–7PM',
     openingHours: [

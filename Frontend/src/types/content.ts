@@ -104,6 +104,8 @@ export type Branch = {
   coordinates?: { lat: number; lng: number }
   /** Optional Google Place ID: pins the exact listing (with its name). Takes priority over coordinates. */
   placeId?: string
+  /** Optional Google Maps link to the listing's reviews. Used by "Review … branch" when there's no placeId. */
+  reviewLink?: string
   phoneHref: string
   /** This branch's store page on each delivery app */
   orderLinks: Record<DeliveryPlatformId, string>
