@@ -163,6 +163,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 
 **Sections** (`features/`)
 - `home/HeroSection`: header, beans, H1, the iced-coffee photo (replaces the design's cup illustration), and the badge.
+- `home/Snowfall`: seasonal snow overlay, home page only. It stops by itself at `snowfall.endsAt` (`data/seasonal.ts`, end of 31 December 2026 Sri Lanka time), checked in the browser so no redeploy is needed. Decorative: `pointer-events-none`, `aria-hidden`, off for reduced motion, half the flakes below `sm`.
 - `home/FeatureChips`
 - `home/MenuPreview` with `menu/MenuCategoryCard`, then a dark "See the full menu →" button (`Button variant="dark"`). The grid uses **subgrid** rows (`row-span-3 grid-rows-subgrid`), so titles, photos and CTAs line up even when a title wraps.
   - Each card is an `<article>`. The title and photo are one link to the menu section (`row-span-2` subgrid). "Order online →" is a separate `<button>` that opens the branch picker; a button can't sit inside a link.
@@ -278,7 +279,7 @@ Frontend/
     │   ├── icons/         index.tsx
     │   └── illustrations/ CoffeeBean · BeanScatter · OrderAheadBadge · MiniCup · WaveDivider
     ├── features/
-    │   ├── home/      HeroSection · FeatureChips · MenuPreview · GatheringsBanner · OffersSection · FaqSection
+    │   ├── home/      HeroSection · Snowfall · FeatureChips · MenuPreview · GatheringsBanner · OffersSection · FaqSection
     │   ├── menu/      MenuCategoryCard
     │   ├── offers/    SocialPhones · PhoneFrame · OfferPostScreen · StoryScreen
     │   ├── branches/  BranchesSection · BranchCard · BranchMap
@@ -288,7 +289,7 @@ Frontend/
     │   ├── menu-page/ MenuCategoryNav · MenuGroup · MenuPanelCard · PriceList · MilkOptions
     │   └── about/     MuralFigure · StorySection · ValuesSection · PromiseBand · AboutBranchCard
     ├── pages/     HomePage · MenuPage · AboutPage · GalleryPage · ReviewPage · NotFoundPage
-    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · guests · ordering · contact · faq · seo · images
+    ├── data/      site · navigation · features · menu (home preview) · menuPage (full menu) · about · branches · offers · gallery · guests · ordering · contact · faq · seo · seasonal · images
     ├── hooks/     useScrollToHash · useScrollReveal · useLockBodyScroll
     ├── lib/       maps (embed / directions / search URLs) · whatsapp (wa.me links) · seo (meta tags, JSON-LD)
     └── types/     content.ts

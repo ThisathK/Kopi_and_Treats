@@ -9,11 +9,13 @@ import { GatheringsBanner } from '@/features/home/GatheringsBanner'
 import { HeroSection } from '@/features/home/HeroSection'
 import { MenuPreview } from '@/features/home/MenuPreview'
 import { OffersSection } from '@/features/home/OffersSection'
+import { Snowfall } from '@/features/home/Snowfall'
 import { OrderBanner } from '@/features/ordering/OrderBanner'
 
 export function HomePage() {
   return (
     <>
+      <Snowfall />
       <HeroSection />
       <main id="main">
         <Container className="flex flex-col gap-7 pt-14">

@@ -82,3 +82,19 @@
     animation-delay: 380ms;
   }
 }
+
+/* Seasonal snow (features/home/Snowfall.tsx). The shadow keeps white flakes visible on the cream page. */
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, -30px, 0);
+  }
+
+  to {
+    transform: translate3d(var(--snow-drift, 0), 105vh, 0) rotate(300deg);
+  }
+}
+
+.snowflake {
+  animation: snow-fall 15s linear infinite;
+  filter: drop-shadow(0 0 1.5px rgb(52 26 14 / 0.55));
+}
