@@ -5,25 +5,25 @@
 export const pageSeo = {
   home: {
     path: '/',
-    title: 'Kopi & Treats | Coffee & treats in Galle and Dalawella',
+    title: 'Kopi & Treats | Café in Galle & Unawatuna, Sri Lanka',
     description:
-      'Slow-brewed kopi, iced coffee, waffles and cakes at our two family cafés in Galle and Dalawella, Sri Lanka. Order on PickMe Food or Uber Eats.',
+      'Family-run cafés in Galle and Dalawella, near Unawatuna. Coffee, bubble tea, waffles and chocolate brownies baked in-house, fresh every day.',
   },
   menu: {
     path: '/menu',
-    title: 'Menu | Kopi & Treats, Galle and Dalawella',
+    title: 'Menu: coffee, brownies & bubble tea | Kopi & Treats Galle',
     description:
-      'Hot and iced coffee, tea, milkshakes, frappés, fizzy drinks, waffles and cakes, with prices in LKR. The full Kopi & Treats menu.',
+      'The Kopi & Treats menu in Galle and Dalawella: coffee, iced tea, bubble tea, milkshakes, waffles, cakes and fresh chocolate brownies, with prices in LKR.',
   },
   about: {
     path: '/about',
-    title: 'About us | Kopi & Treats',
+    title: 'Our story: a family café in Galle | Kopi & Treats',
     description:
       'The family story behind Kopi & Treats: a small idea in Galle that grew into two cozy cafés serving kopi and homemade treats.',
   },
   gallery: {
     path: '/gallery',
-    title: 'Gallery | Kopi & Treats',
+    title: 'Photos from our Galle & Dalawella cafés | Kopi & Treats',
     description: 'Friends, families and travellers enjoying coffee and treats at Kopi & Treats in Galle and Dalawella.',
   },
   review: {

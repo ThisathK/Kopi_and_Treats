@@ -2,7 +2,7 @@ import type { Branch } from '@/types/content'
 
 /**
  * Two branches: Galle (the first) and Dalawella. Badges and taglines come from the About page design.
- * orderLinks are placeholders (app home pages) until each branch's store URLs are known.
+ * The PickMe orderLinks are placeholders (app home page) until each branch's store URLs are known.
  * Street addresses are still placeholders. Both branches share the WhatsApp Business number (site.whatsapp).
  * Map + "Get directions" use, in priority order: placeId (Google Place ID) → coordinates → mapQuery.
  * "Review … branch" uses placeId (Google's write-a-review form) → reviewLink → a Maps search.
@@ -11,6 +11,7 @@ export const branches: Branch[] = [
   {
     id: 'galle',
     name: 'Galle',
+    listingName: 'Kopi & Treats - Wackwella Road',
     address: 'Wakwella Road, Galle',
     city: 'Galle',
     mapQuery: 'Kopi & Treats, Galle, Sri Lanka',
@@ -25,14 +26,15 @@ export const branches: Branch[] = [
     phone: '+94 76 7654165',
     theme: 'latte',
     phoneHref: 'tel:+94767654165',
-    // Placeholders: replace with this branch's store pages on each app
-    orderLinks: { pickme: 'https://food.pickme.lk/', uberEats: 'https://www.ubereats.com/lk' },
+    // PickMe is a placeholder (app home page): replace with this branch's store page
+    orderLinks: { pickme: 'https://food.pickme.lk/', uberEats: 'https://www.ubereats.com/lk/store/kopi-%26-treats-galle/v3gz17d3XAeI5EEpHOe05g' },
     badge: 'Where it all began',
     tagline: 'home of the family mural',
   },
   {
     id: 'dalawella',
     name: 'Dalawella',
+    listingName: 'Kopi & Treats - Unawatuna',
     address: 'Matara Road',
     city: 'Dalawella, Galle',
     mapQuery: 'Kopi & Treats, Dalawella, Sri Lanka',
@@ -47,9 +49,9 @@ export const branches: Branch[] = [
     phone: '+94 76 7654165',
     theme: 'espresso',
     phoneHref: 'tel:+94767654165',
-    // Placeholders: replace with this branch's store pages on each app
+    // PickMe is a placeholder (app home page): replace with this branch's store page
     orderLinks: { pickme: 'https://food.pickme.lk/', uberEats: 'https://www.ubereats.com/lk/store/kopi-%26-treats/eeUPjR8DW2eapwqbvJfUvA?diningMode=DELIVERY&sc=SEARCH_SUGGESTION' },
     badge: 'Our second home',
-    tagline: 'the same warm welcome, by the coast',
+    tagline: 'the same warm welcome, near Unawatuna',
   },
 ]

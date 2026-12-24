@@ -2,12 +2,15 @@ import { images } from '@/data/images'
 import { site } from '@/data/site'
 import type { ContentImage } from '@/types/content'
 
-/** Copy shown inside the two phone mockups in the Offers section. */
+/**
+ * Copy shown inside the two phone mockups in the Offers section. It's real text in the page's HTML,
+ * so customers and search engines read it as true: only put a specific offer here while it's running.
+ */
 export const offerPost = {
   handle: site.socials.instagram.handle,
-  kicker: 'This weekend only',
-  title: ['Weekend', 'treat deal'],
-  details: 'Enjoy a free treat with any coffee purchase this weekend! Show this post at either branch to redeem.',
+  kicker: 'Offers & news',
+  title: ['Follow', 'the treats'],
+  details: 'New drinks and fresh bakes, posted here first.',
 }
 
 export const storyPost: { title: string[]; itemName: string; badge: string; image?: ContentImage } = {

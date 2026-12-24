@@ -215,7 +215,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - Copy is in `data/seo.ts`.
   - The canonical origin is `site.url` (`https://kopiandtreats.com`, no www).
   - Pages with `noindex: true` in `data/seo.ts` (404 and `/review`) get `noindex` instead of a canonical.
-- **Structured data:** `businessJsonLd()` (home page only) outputs schema.org JSON-LD: an Organization plus one `CafeOrCoffeeShop` per branch.
+- **Structured data:** `businessJsonLd()` (home page only) outputs schema.org JSON-LD: a WebSite (site name), an Organization and one `CafeOrCoffeeShop` per branch. Each branch's `listingName` (its Google Maps listing name) is its `alternateName`, and `hasMap` is its `reviewLink`.
   - It uses each branch's `postal` address, `coordinates`, phone and machine-readable `openingHours` (`data/branches.ts`). Keep `postal` and `openingHours` in step with the display `address` and `hours`.
   - No ratings: self-published reviews are against Google's guidelines.
 - **Prerendering:** `react-router.config.ts` lists `/`, `/menu`, `/about`, `/gallery`, `/review` and `/404`. A new page goes in that list, in `scripts/postbuild.mjs` and in `public/sitemap.xml`.
@@ -250,7 +250,7 @@ The Cloudflare project is a **Worker** (Git-connected Workers Builds), not a Pag
 ### Section anchors
 - Home: `#top` (hero) · `#menu` · `#order` · `#events` · `#offers` · `#branches` · `#gallery` · `#faq` · `#reviews` · `#contact`
 - About page: `#top` · `#branches`
-- Menu page: `#hot-coffee` `#cold-coffee` `#tea` `#iced-tea` `#milkshakes` `#frappe` `#fizzy` `#waffles` `#cakes`
+- Menu page: `#hot-coffee` `#cold-coffee` `#tea` `#iced-tea` `#milkshakes` `#frappe` `#fizzy` `#bubble-tea` `#waffles` `#cakes`
 - Both pages: `#main` (skip-link target)
 
 Internal links use the forms `/#branches` and `/menu#waffles`. `useScrollToHash` handles smooth scrolling (respecting
@@ -270,7 +270,7 @@ Frontend/
     │   ├── fonts/   brother-bold.woff · optima-regular.woff · inter-var.woff2
     │   ├── logos/   logo-long-light.webp · logo-compact-dark.webp
     │   └── images/  iced-coffee · hot-latte · strawberry-waffles · iced-tea · treats-box · milkshake ·
-    │                mocha-frappe · family-mural · black-tea · blue-curacao · blue-curacao-square · milk-almond/coconut/oat/soya · latte-art · dalawella-storefront · barista-serving (.webp)
+    │                mocha-frappe · family-mural · black-tea · bubble-tea · blue-curacao · blue-curacao-square · milk-almond/coconut/oat/soya · latte-art · dalawella-storefront · barista-serving (.webp)
     │                guests/  22 guest photos, each `<name>.webp` (1400px) + `<name>-sm.webp` (700px)
     ├── components/
     │   ├── layout/        SiteLayout · HeroBand · PageHero · Header · MobileMenu · Footer · Container
@@ -323,8 +323,11 @@ The card sub-labels were written to fit the new names. Change them freely.
 | Cold coffee | iced coffee |
 | Iced tea | iced tea |
 | Milkshakes | milkshake |
+| Bubble tea | brown sugar milk tea (`~/Downloads/Bubble tea.jpeg`, only 452px wide: swap for a larger photo when there is one) |
 | Waffles | strawberry waffles |
 | Cakes | treats box |
+
+A panel can have an optional `body` sentence above its price list (Cakes, Bubble tea). **Bubble tea** prices come from the Uber Eats menu: syrup based (popping pearls) and milk based (popping or tapioca, same price; apple and blueberry are popping only). The FAQ reads brownie prices from the menu with `menuItemPrice()`.
 
 Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo was supplied) and Fizzy drinks uses the Blue Curacao photo (`UI Design/Menu images/Blue Curacao.JPG`; apply EXIF rotation when converting). Swap them when real photos exist. Originals: `Assets/Menu images/` (HEIC: convert with `sips -s format png` first).
 
@@ -336,8 +339,8 @@ Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo w
 - Branch postcodes (`postal.postalCode`) and Google Place IDs (`placeId`) in `data/branches.ts`. A Place ID makes "Review … branch" open Google's write-a-review form and pins the exact listing on the maps.
 - `[PRICE]`, `[HANDLE]`, `[WEBSITE]` and the social URLs (`data/site.ts`)
 - Branch street addresses (`data/branches.ts`). Both branches' phone and call link use the WhatsApp Business number, +94 76 765 4165. Maps and directions use, in priority order, `placeId` → `coordinates` ({ lat, lng }) → `mapQuery` ("Kopi & Treats, <area>, Sri Lanka").
-- Offer and story mockup copy (`data/offers.ts`). The story photo is the Blue Curacao square crop, and the post avatar is the compact dark logo on white (`assets/logos/logo-compact-dark.webp`)
-- Branch `orderLinks` (PickMe Food / Uber Eats) point at the apps' home pages until each branch's store URLs are known (`data/branches.ts`)
+- Offer and story mockup copy (`data/offers.ts`). It is real text in the HTML, so only name a specific offer while it is running. The story photo is the Blue Curacao square crop, and the post avatar is the compact dark logo on white (`assets/logos/logo-compact-dark.webp`)
+- Branch PickMe Food `orderLinks` point at the app's home page until each branch's store URL is known (`data/branches.ts`). Uber Eats links are real.
 
 ## Responsive rules
 

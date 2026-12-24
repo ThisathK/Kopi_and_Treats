@@ -4,6 +4,8 @@
  */
 export const site = {
   name: 'Kopi & Treats',
+  /** Other spelling people search for (structured data only) */
+  alternateName: 'Kopi and Treats',
   tagline: 'Sip. Savour. Smile',
   /** Canonical origin (no trailing slash). www redirects here (Cloudflare redirect rule). */
   url: 'https://kopiandtreats.com',
@@ -14,6 +16,6 @@ export const site = {
   socials: {
     /** handle without the @ (components add it) */
     instagram: { handle: 'kopiandtreats', href: 'https://www.instagram.com/kopiandtreats/' },
-    facebook: { href: 'https://www.facebook.com/profile.php?id=61572177495026&locale=en_GB#' },
+    facebook: { href: 'https://www.facebook.com/profile.php?id=61572177495026' },
   },
 } as const

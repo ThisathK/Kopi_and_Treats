@@ -1,5 +1,6 @@
 import hotLatte from '@/assets/images/hot-latte.webp'
 import baristaServing from '@/assets/images/barista-serving.webp'
+import bubbleTea from '@/assets/images/bubble-tea.webp'
 import blackTea from '@/assets/images/black-tea.webp'
 import dalawellaStorefront from '@/assets/images/dalawella-storefront.webp'
 import familyMural from '@/assets/images/family-mural.webp'
@@ -82,6 +83,13 @@ export const images = {
     alt: 'A hand holding a Kopi & Treats hot latte',
     width: 750,
     height: 1000,
+  },
+  bubbleTea: {
+    src: bubbleTea,
+    alt: 'Two glasses of brown sugar milk bubble tea with tapioca pearls and bamboo straws',
+    width: 452,
+    height: 678,
+    position: '50% 60%',
   },
   strawberryWaffles: {
     src: strawberryWaffles,

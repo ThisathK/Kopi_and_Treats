@@ -92,6 +92,8 @@ export type Weekday = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday'
 export type Branch = {
   id: string
   name: string
+  /** Name of this branch's Google Maps listing (structured data `alternateName`) */
+  listingName: string
   /** Display address (cards, dialogs) */
   address: string
   city: string
@@ -150,6 +152,8 @@ export type MenuPanel = {
   wellClassName: string
   photoLabel: string
   image?: ContentImage
+  /** Optional sentence or two between the tagline and the price list */
+  body?: string
   groups: MenuItemGroup[]
   /** Orange pill under the list, e.g. "Add whipped cream for Rs. 200" */
   footnote?: string

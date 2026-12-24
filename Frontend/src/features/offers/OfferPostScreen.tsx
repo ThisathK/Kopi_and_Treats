@@ -3,7 +3,7 @@ import { MiniCup } from '@/components/illustrations/MiniCup'
 import logoCompact from '@/assets/logos/logo-compact-dark.webp'
 import { offerPost } from '@/data/offers'
 
-/** Instagram-style feed post: weekend deal on an orange square. */
+/** Instagram-style feed post: a note about offers on an orange square. */
 export function OfferPostScreen() {
   return (
     <>

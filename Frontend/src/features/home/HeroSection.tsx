@@ -17,7 +17,7 @@ export function HeroSection() {
             like home
           </DisplayHeading>
           <p data-enter="1" className="m-0 mt-6 max-w-[520px] text-lead text-latte">
-            Rich, slow kopi and treats made with love. The kind of place you came for one cup and stayed for three.
+            A family café in Galle and Dalawella, near Unawatuna, with rich, slow kopi and brownies baked fresh every day. The kind of place you came for one cup and stayed for three.
           </p>
 
           {/*

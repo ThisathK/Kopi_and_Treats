@@ -1,5 +1,6 @@
 import type { MetaDescriptor } from 'react-router'
 import { branches } from '@/data/branches'
+import { images } from '@/data/images'
 import { pageSeo, shareImage, type PageKey } from '@/data/seo'
 import { site } from '@/data/site'
 import { mapSearchUrl } from '@/lib/maps'
@@ -38,7 +39,8 @@ export function pageMeta(page: PageKey, extra: MetaDescriptor[] = []): MetaDescr
 }
 
 /**
- * schema.org structured data: the brand (Organization) and each branch as a CafeOrCoffeeShop.
+ * schema.org structured data: the WebSite (Google's source for the site name in results),
+ * the brand (Organization) and each branch as a CafeOrCoffeeShop.
  * No ratings on purpose: Google ignores, and may penalise, reviews a business publishes about itself.
  */
 export function businessJsonLd(): MetaDescriptor {
@@ -48,9 +50,18 @@ export function businessJsonLd(): MetaDescriptor {
       '@context': 'https://schema.org',
       '@graph': [
         {
+          '@type': 'WebSite',
+          '@id': absolute('/#website'),
+          name: site.name,
+          alternateName: site.alternateName,
+          url: absolute('/'),
+          publisher: { '@id': orgId },
+        },
+        {
           '@type': 'Organization',
           '@id': orgId,
           name: site.name,
+          alternateName: site.alternateName,
           url: absolute('/'),
           logo: absolute('/logo.png'),
           sameAs: [site.socials.instagram.href, site.socials.facebook.href],
@@ -59,11 +70,12 @@ export function businessJsonLd(): MetaDescriptor {
           '@type': 'CafeOrCoffeeShop',
           '@id': absolute(`/#branch-${branch.id}`),
           name: `${site.name} ${branch.name}`,
+          alternateName: branch.listingName,
           url: absolute('/'),
-          image: absolute(shareImage.path),
+          image: branch.id === 'dalawella' ? [absolute(images.dalawellaStorefront.src), absolute(shareImage.path)] : absolute(shareImage.path),
           telephone: branch.phoneHref.replace(/^tel:/, ''),
           menu: absolute('/menu'),
-          servesCuisine: ['Coffee', 'Tea', 'Desserts'],
+          servesCuisine: ['Coffee', 'Tea', 'Bubble tea', 'Desserts'],
           parentOrganization: { '@id': orgId },
           address: {
             '@type': 'PostalAddress',
@@ -76,7 +88,8 @@ export function businessJsonLd(): MetaDescriptor {
           ...(branch.coordinates && {
             geo: { '@type': 'GeoCoordinates', latitude: branch.coordinates.lat, longitude: branch.coordinates.lng },
           }),
-          hasMap: mapSearchUrl(branch),
+          // The branch's own Google Maps listing when known, so search engines tie the two together
+          hasMap: branch.reviewLink ?? mapSearchUrl(branch),
           openingHoursSpecification: branch.openingHours.map((slot) => ({
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: slot.days,

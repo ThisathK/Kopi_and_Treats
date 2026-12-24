@@ -69,6 +69,7 @@ export function MenuPanelCard({ panel, layout, photoSide = 'left' }: Props) {
             {panel.title}
           </DisplayHeading>
           <p className={clsx('m-0 font-script text-tagline-xs', theme.tagline)}>{panel.tagline}</p>
+          {panel.body && <p className="m-0 max-w-[560px] text-body">{panel.body}</p>}
         </div>
 
         {panel.groups.map((group, i) => (

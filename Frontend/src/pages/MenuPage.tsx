@@ -17,7 +17,7 @@ export function MenuPage() {
         links={menuPageNav}
         kicker="brewed, shaken and baked with love"
         title="Our menu"
-        intro="From your first espresso of the day to a slice of something sweet — here is everything we pour and bake."
+        intro="From your first espresso of the day to a freshly baked brownie, here is everything we pour and bake at our Galle and Dalawella cafés."
       />
       <main id="main">
         {menuSectionGroups.map((group, i) => {

@@ -1,3 +1,4 @@
+import { formatPrice, menuItemPrice } from '@/data/menuPage'
 import { site } from '@/data/site'
 import type { FaqItem } from '@/types/content'
 
@@ -12,9 +13,21 @@ export const faqItems: FaqItem[] = [
   {
     id: 'hours',
     question: 'Where are you, and when are you open?',
-    answer: 'We have two branches near Galle, and the hours differ between them:',
+    answer: 'We have two cafés: one on Wakwella Road in Galle, and one on Matara Road in Dalawella, near Unawatuna. The hours differ between them:',
     showBranchHours: true,
     link: { label: 'Get directions', href: '/#branches' },
+  },
+  {
+    id: 'brownies',
+    question: 'Do you bake your own brownies?',
+    answer: `Yes. The family bakes our chocolate brownies in-house, fresh every day, and you’ll find them at both our Galle and Dalawella cafés. A brownie is ${formatPrice(menuItemPrice('cakes', 'Chocolate brownie'))}, or ${formatPrice(menuItemPrice('cakes', 'Chocolate brownie', '(with ice cream topping)'))} with ice cream on top.`,
+    link: { label: 'See the cakes menu', href: '/menu#cakes' },
+  },
+  {
+    id: 'bubble-tea',
+    question: 'Do you serve bubble tea?',
+    answer: 'Yes, at both cafés. Choose fruity syrup-based or creamy milk-based, with popping pearls or chewy tapioca.',
+    link: { label: 'See bubble tea', href: '/menu#bubble-tea' },
   },
   {
     id: 'order-online',

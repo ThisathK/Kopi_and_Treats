@@ -172,6 +172,51 @@ const fizzy: MenuPanel = {
   ],
 }
 
+/* Flavours and prices from the Uber Eats menu (December 2026). Milk-based flavours come with popping or tapioca pearls at the same price. */
+const bubbleTea: MenuPanel = {
+  id: 'bubble-tea',
+  navLabel: 'Bubble tea',
+  kicker: 'Cold beverages',
+  title: 'Bubble tea',
+  tagline: 'sip, chew, repeat',
+  theme: 'orange',
+  wellClassName: 'bg-orange-soft',
+  photoLabel: 'Photo: bubble tea',
+  image: images.bubbleTea,
+  body: 'Fruity syrup-based teas come with popping pearls. Creamy milk-based teas come with popping pearls or chewy tapioca, at the same price.',
+  groups: [
+    {
+      heading: 'Syrup based',
+      items: [
+        { name: 'Mint', price: 860 },
+        { name: 'Peach', price: 860 },
+        { name: 'Passion fruit', price: 860 },
+        { name: 'Lychee', price: 860 },
+        { name: 'Strawberry', price: 920 },
+        { name: 'Mango', price: 920 },
+        { name: 'Blueberry', price: 1040 },
+      ],
+    },
+    {
+      heading: 'Milk based',
+      items: [
+        { name: 'Apple', note: '(popping only)', price: 1040 },
+        { name: 'Blueberry', note: '(popping only)', price: 1040 },
+        { name: 'Chocolate', price: 1040 },
+        { name: 'Strawberry', price: 1040 },
+        { name: 'Coffee', price: 1040 },
+        { name: 'Milo', price: 1090 },
+        { name: 'Malt', price: 1090 },
+        { name: 'Falooda', price: 1090 },
+        { name: 'Cookie', price: 1090 },
+        { name: 'Mocha caramel', price: 1150 },
+        { name: 'Mocha chocolate', price: 1150 },
+        { name: 'Nutella', price: 1320 },
+      ],
+    },
+  ],
+}
+
 const waffles: MenuPanel = {
   id: 'waffles',
   navLabel: 'Waffles',
@@ -205,6 +250,7 @@ const cakes: MenuPanel = {
   wellClassName: 'bg-roast',
   photoLabel: 'Photo: cakes & cookies',
   image: images.treatsBox,
+  body: 'Our chocolate brownies are baked in-house by the family, fresh every day, and sold at both our Galle and Dalawella cafés.',
   groups: [
     {
       items: [
@@ -254,6 +300,7 @@ export const menuSectionGroups: MenuSectionGroup[] = [
     rows: [
       { kind: 'wide', panel: milkshakes, photoSide: 'left' },
       { kind: 'pair', panels: [frappe, fizzy] },
+      { kind: 'wide', panel: bubbleTea, photoSide: 'right' },
     ],
   },
   {
@@ -273,10 +320,22 @@ export const menuCategoryNav: { id: string; label: string; className: string }[]
   { id: milkshakes.id, label: milkshakes.navLabel, className: 'bg-latte text-espresso' },
   { id: frappe.id, label: frappe.navLabel, className: 'bg-brick text-cream' },
   { id: fizzy.id, label: fizzy.navLabel, className: 'bg-sky-pale text-espresso' },
+  { id: bubbleTea.id, label: bubbleTea.navLabel, className: 'bg-espresso text-cream' },
   { id: waffles.id, label: waffles.navLabel, className: 'bg-orange text-espresso' },
   { id: cakes.id, label: cakes.navLabel, className: 'bg-latte text-espresso' },
 ]
 
 export function formatPrice(lkr: number) {
   return `Rs. ${lkr.toLocaleString('en-US')}`
+}
+
+/** Price of one menu item, so copy elsewhere (e.g. the FAQ) can't drift from the menu. */
+export function menuItemPrice(panelId: string, name: string, note?: string): number {
+  const panels = menuSectionGroups.flatMap((g) => g.rows).flatMap((r) => (r.kind === 'wide' ? [r.panel] : r.kind === 'pair' ? r.panels : []))
+  const item = panels
+    .find((p) => p.id === panelId)
+    ?.groups.flatMap((g) => g.items)
+    .find((i) => i.name === name && i.note === note)
+  if (!item) throw new Error(`No menu item "${name}" in "${panelId}"`)
+  return item.price
 }
