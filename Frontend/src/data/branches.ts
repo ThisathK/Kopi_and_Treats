@@ -27,7 +27,7 @@ export const branches: Branch[] = [
     theme: 'latte',
     phoneHref: 'tel:+94767654165',
     // PickMe is a placeholder (app home page): replace with this branch's store page
-    orderLinks: { pickme: 'https://food.pickme.lk/', uberEats: 'https://www.ubereats.com/lk/store/kopi-%26-treats-galle/v3gz17d3XAeI5EEpHOe05g' },
+    orderLinks: { pickme: 'https://pickme-app-sl.onelink.me/Fore?af_xp=custom&pid=custom&deep_link_value=outletDetailScreen&af_dp=afpickmesl%3A%2F%2F&merchant_id=53501&service_code=FOOD_DELIVERY&route_type=food_and_market&route=outletDetailScreen', uberEats: 'https://www.ubereats.com/lk/store/kopi-%26-treats-galle/v3gz17d3XAeI5EEpHOe05g' },
     badge: 'Where it all began',
     tagline: 'home of the family mural',
   },
