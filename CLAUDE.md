@@ -215,7 +215,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - Copy is in `data/seo.ts`.
   - The canonical origin is `site.url` (`https://kopiandtreats.com`, no www).
   - Pages with `noindex: true` in `data/seo.ts` (404 and `/review`) get `noindex` instead of a canonical.
-- **Structured data:** `businessJsonLd()` (home page only) outputs schema.org JSON-LD: a WebSite (site name), an Organization and one `CafeOrCoffeeShop` per branch. Each branch's `listingName` (its Google Maps listing name) is its `alternateName`, and `hasMap` is its `reviewLink`.
+- **Structured data:** `businessJsonLd()` (home page only) outputs schema.org JSON-LD: a WebSite (site name), an Organization and one `CafeOrCoffeeShop` per branch. Each branch's `listingName` (its Google Maps listing name) is its `name`, with the site's branch name as `alternateName` when it differs (Dalawella), and `hasMap` is its `reviewLink`.
   - It uses each branch's `postal` address, `coordinates`, phone and machine-readable `openingHours` (`data/branches.ts`). Keep `postal` and `openingHours` in step with the display `address` and `hours`.
   - No ratings: self-published reviews are against Google's guidelines.
 - **Prerendering:** `react-router.config.ts` lists `/`, `/menu`, `/about`, `/gallery`, `/review` and `/404`. A new page goes in that list, in `scripts/postbuild.mjs` and in `public/sitemap.xml`.

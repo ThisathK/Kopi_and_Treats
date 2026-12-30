@@ -69,8 +69,9 @@ export function businessJsonLd(): MetaDescriptor {
         ...branches.map((branch) => ({
           '@type': 'CafeOrCoffeeShop',
           '@id': absolute(`/#branch-${branch.id}`),
-          name: `${site.name} ${branch.name}`,
-          alternateName: branch.listingName,
+          // Same name as the Google listing; the site's own branch name is the alternate when it differs
+          name: branch.listingName,
+          ...(branch.listingName !== `${site.name} ${branch.name}` && { alternateName: `${site.name} ${branch.name}` }),
           url: absolute('/'),
           image: branch.id === 'dalawella' ? [absolute(images.dalawellaStorefront.src), absolute(shareImage.path)] : absolute(shareImage.path),
           telephone: branch.phoneHref.replace(/^tel:/, ''),

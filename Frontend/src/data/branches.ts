@@ -11,17 +11,18 @@ export const branches: Branch[] = [
   {
     id: 'galle',
     name: 'Galle',
-    listingName: 'Kopi & Treats - Wackwella Road',
+    listingName: 'Kopi & Treats Galle',
     address: 'Wakwella Road, Galle',
     city: 'Galle',
     mapQuery: 'Kopi & Treats, Galle, Sri Lanka',
     coordinates: { lat: 6.051155467936555, lng: 80.20907503788229 },
-    // Google Maps listing "Kopi & Treats - Wackwella Road", opened on its reviews tab
+    // Google Maps listing (the link still carries its old name; the ID in it is what matters), opened on its reviews tab
     reviewLink: 'https://www.google.com/maps/place/Kopi+%26+Treats+-+Wackwella+Road/@6.0509794,80.2065216,17z/data=!4m8!3m7!1s0x3ae1736ad0fb1891:0x57503ddf2e22afb3!8m2!3d6.0509741!4d80.2090965!9m1!1b1!16s%2Fg%2F11wy43x9p2',
     postal: { street: 'Wakwella Road', locality: 'Galle' /* postalCode: '' */ },
-    hours: 'ALL DAYS EXCEPT WEDNESDAY · 10.30AM–8.30PM',
+    hours: 'MON–FRI 11AM–8.30PM (CLOSED WED) · SAT–SUN 10.30AM–8.30PM',
     openingHours: [
-      { days: ['Monday', 'Tuesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '10:30', closes: '20:30' },
+      { days: ['Monday', 'Tuesday', 'Thursday', 'Friday'], opens: '11:00', closes: '20:30' },
+      { days: ['Saturday', 'Sunday'], opens: '10:30', closes: '20:30' },
     ],
     phone: '+94 76 7654165',
     theme: 'latte',
@@ -34,12 +35,12 @@ export const branches: Branch[] = [
   {
     id: 'dalawella',
     name: 'Dalawella',
-    listingName: 'Kopi & Treats - Unawatuna',
+    listingName: 'Kopi & Treats Unawatuna',
     address: 'Matara Road',
     city: 'Dalawella, Galle',
     mapQuery: 'Kopi & Treats, Dalawella, Sri Lanka',
     coordinates: { lat: 6.002339704222014, lng: 80.259850909047 },
-    // Google Maps listing "Kopi & Treats - Unawatuna", opened on its reviews tab
+    // Google Maps listing (the link still carries its old name; the ID in it is what matters), opened on its reviews tab
     reviewLink: 'https://www.google.com/maps/place/Kopi+%26+Treats+-+Unawatuna/@6.0022063,80.2573082,17z/data=!4m8!3m7!1s0x3ae173c1e8867cef:0x1b46d5a4d2e0d5bd!8m2!3d6.002201!4d80.2598831!9m1!1b1!16s%2Fg%2F11n55b2q44',
     postal: { street: 'Matara Road', locality: 'Dalawella' /* postalCode: '' */ },
     hours: 'ALL DAYS · 7.30AM–7PM',

@@ -92,7 +92,7 @@ export type Weekday = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday'
 export type Branch = {
   id: string
   name: string
-  /** Name of this branch's Google Maps listing (structured data `alternateName`) */
+  /** Name of this branch's Google Maps listing (the branch's `name` in structured data) */
   listingName: string
   /** Display address (cards, dialogs) */
   address: string
