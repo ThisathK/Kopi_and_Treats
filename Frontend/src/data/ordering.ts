@@ -1,3 +1,4 @@
+import { branches } from '@/data/branches'
 import type { DeliveryPlatform } from '@/types/content'
 
 /** Delivery apps, in button order. Per-branch store links live on each branch (data/branches.ts). */
@@ -6,6 +7,17 @@ export const deliveryPlatforms: DeliveryPlatform[] = [
   { id: 'uberEats', name: 'Uber Eats', cta: 'Order on Uber Eats' },
 ]
 
+/**
+ * Every way to order food: one entry per branch and app it's on, in branch order.
+ * Built from each branch's `orderLinks`, so customers are never offered an app a branch isn't on.
+ */
+export const deliveryOptions = branches.flatMap((branch) =>
+  deliveryPlatforms.flatMap((platform) => {
+    const href = branch.orderLinks[platform.id]
+    return href ? [{ branch, platform, href }] : []
+  }),
+)
+
 export const orderBanner = {
   title: 'Order online',
   tagline: 'your favourites, delivered from our kitchen to your door',
@@ -13,11 +25,8 @@ export const orderBanner = {
 
 export const orderDialog = {
   title: 'Choose your branch',
-  /** Subtitle when a specific app was picked */
-  viaPlatform: (platform: string) => `We'll open ${platform} for the branch you choose.`,
-  /** Subtitle when opened from a menu card (no app picked yet) */
-  anyPlatform: 'Pick the branch nearest you, then your delivery app.',
-  note: 'Opens in a new tab',
+  tagline: 'pick the one nearest you',
+  note: 'Each branch delivers through one app. Opens in a new tab.',
 }
 
 /** "Order ahead" chooser: food goes to the delivery apps, everything else to WhatsApp. */
@@ -25,7 +34,7 @@ export const orderAhead = {
   title: 'Order ahead',
   tagline: 'what can we get ready for you?',
   options: {
-    food: { title: 'Food & drinks', body: 'Order through PickMe Food or Uber Eats.' },
+    food: { title: 'Food & drinks', body: 'Galle on PickMe Food, Unawatuna on Uber Eats.' },
     gathering: { title: 'An event or gathering', body: 'Birthdays, office mornings, platters for the crew.' },
     other: { title: 'Something else', body: 'Special requests or questions.' },
   },

@@ -33,7 +33,7 @@ export const faqItems: FaqItem[] = [
     id: 'order-online',
     question: 'Can I order food online?',
     answer:
-      'Yes, for delivery through PickMe Food or Uber Eats. Just choose your nearest branch in the app. Ordering directly on our website isn’t available yet.',
+      'Yes, for delivery. Our Galle café is on PickMe Food, and our Unawatuna café is on Uber Eats. Ordering directly on our website isn’t available yet.',
     link: { label: 'Order online', href: '/#order' },
   },
   {

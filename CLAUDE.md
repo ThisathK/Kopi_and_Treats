@@ -168,9 +168,9 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `home/MenuPreview` with `menu/MenuCategoryCard`, then a dark "See the full menu →" button (`Button variant="dark"`). The grid uses **subgrid** rows (`row-span-3 grid-rows-subgrid`), so titles, photos and CTAs line up even when a title wraps.
   - Each card is an `<article>`. The title and photo are one link to the menu section (`row-span-2` subgrid). "Order online →" is a separate `<button>` that opens the branch picker; a button can't sit inside a link.
 - `ordering/` (online ordering):
-  - `OrderBanner` (`#order`, right after the menu preview): "Order online" latte banner with "Order on PickMe Food" and "Order on Uber Eats".
-  - `OrderDialog`: native `<dialog>` + `showModal()`, which gives focus trap, Esc, backdrop click to close, an inert page and body scroll lock. Opened from a platform button, it lists each branch as one link to that branch's store on that app. Opened from a menu card, each branch shows both apps.
-  - `OrderDialogProvider` (in `SiteLayout`) renders the single dialog. Open it with `useOrderDialog()(view?)` from `orderDialogContext.ts`; `view` is `'ahead'`, `'gathering'`, `'any'` (default) or a platform id.
+  - `OrderBanner` (`#order`, right after the menu preview): "Order online" latte banner with one direct link per branch: "Order on PickMe Food" (Galle) and "Order on Uber Eats" (Unawatuna).
+  - `OrderDialog`: native `<dialog>` + `showModal()`, which gives focus trap, Esc, backdrop click to close, an inert page and body scroll lock. Its branch picker shows each branch as one link to its store on the app it's on.
+  - `OrderDialogProvider` (in `SiteLayout`) renders the single dialog. Open it with `useOrderDialog()(view?)` from `orderDialogContext.ts`; `view` is `'ahead'`, `'gathering'`, or `'any'` (default).
   - **Order ahead** (header, mobile drawer, menu page "Order ahead →") opens the `'ahead'` view, with three choices:
     - Food & drinks: switches to the branch picker (with a Back button). Food can't be ordered on the site, so it always goes to PickMe Food / Uber Eats.
     - An event or gathering: switches to the gathering form (with a Back button).
@@ -179,7 +179,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
     - Asks for occasion (a list, plus "Something else" with a free-text field), date (today or later), time, number of people (2–200), branch and optional notes. All but notes are required, using native validation.
     - Submitting opens WhatsApp in a new tab with the details written out by `gatheringMessage()`, then closes the dialog. If a popup blocker refuses, it opens in the same tab.
     - Copy and occasions are in `gatheringForm` (`data/contact.ts`).
-  - Copy and the platform list are in `data/ordering.ts`; per-branch store URLs are `orderLinks` in `data/branches.ts`.
+  - Copy and the platform list are in `data/ordering.ts`; per-branch store URLs are `orderLinks` in `data/branches.ts`. List only the apps a branch is on: `deliveryOptions` (`data/ordering.ts`) builds the banner and picker from them. If that changes, also update the FAQ and the "Food & drinks" line, which name the apps.
 - `home/GatheringsBanner` (`#events`)
 - `home/OffersSection` (`#offers`) with `offers/SocialPhones`, `PhoneFrame`, `OfferPostScreen`, `StoryScreen`
 - `branches/BranchesSection` (`#branches`) with `branches/BranchCard`
@@ -340,7 +340,6 @@ Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo w
 - `[PRICE]`, `[HANDLE]`, `[WEBSITE]` and the social URLs (`data/site.ts`)
 - Branch street addresses (`data/branches.ts`). Both branches' phone and call link use the WhatsApp Business number, +94 76 765 4165. Maps and directions use, in priority order, `placeId` → `coordinates` ({ lat, lng }) → `mapQuery` ("Kopi & Treats, <area>, Sri Lanka").
 - Offer and story mockup copy (`data/offers.ts`). It is real text in the HTML, so only name a specific offer while it is running. The story photo is the Blue Curacao square crop, and the post avatar is the compact dark logo on white (`assets/logos/logo-compact-dark.webp`)
-- Branch PickMe Food `orderLinks` point at the app's home page until each branch's store URL is known (`data/branches.ts`). Uber Eats links are real.
 
 ## Responsive rules
 

@@ -2,9 +2,8 @@ import { useEffect, useRef } from 'react'
 import clsx from 'clsx'
 import { ArrowUpRightIcon, BagIcon, CalendarIcon, CloseIcon, WhatsAppIcon } from '@/components/icons'
 import { DisplayHeading } from '@/components/ui/DisplayHeading'
-import { branches } from '@/data/branches'
 import { gatheringForm, whatsappMessages } from '@/data/contact'
-import { deliveryPlatforms, orderAhead, orderDialog } from '@/data/ordering'
+import { deliveryOptions, orderAhead, orderDialog } from '@/data/ordering'
 import { GatheringForm } from '@/features/ordering/GatheringForm'
 import type { OrderDialogView } from '@/features/ordering/orderDialogContext'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
@@ -39,15 +38,13 @@ export function OrderDialog({ open, view, onNavigate, onBack, onClose }: Props) 
   const shownView = useRef<OrderDialogView | null>(null)
   const ahead = view === 'ahead'
   const gathering = view === 'gathering'
-  const platform = deliveryPlatforms.find((p) => p.id === view)
   useLockBodyScroll(open)
 
   let title = orderDialog.title
-  let subtitle = orderDialog.anyPlatform
+  let subtitle = orderDialog.tagline
   let note = orderDialog.note
   if (ahead) [title, subtitle, note] = [orderAhead.title, orderAhead.tagline, orderAhead.note]
   else if (gathering) [title, subtitle, note] = [gatheringForm.title, gatheringForm.tagline, gatheringForm.note]
-  else if (platform) subtitle = orderDialog.viaPlatform(platform.name)
 
   useEffect(() => {
     const dialog = ref.current
@@ -112,44 +109,18 @@ export function OrderDialog({ open, view, onNavigate, onBack, onClose }: Props) 
 
         {!ahead && !gathering && (
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
-            {branches.map((branch) => (
-              <li key={branch.id}>
-                {platform ? (
-                  <a
-                    href={branch.orderLinks[platform.id]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={onClose}
-                    className={clsx(linkBase, 'px-5 py-4', branchThemes[branch.theme])}
-                  >
-                    <BranchLabel name={branch.name} address={branch.address} />
-                    <ArrowUpRightIcon size={20} className="shrink-0" />
-                  </a>
-                ) : (
-                  <div className={clsx('flex flex-col gap-3 rounded-[16px] px-5 py-4', branchThemes[branch.theme])}>
-                    <BranchLabel name={branch.name} address={branch.address} />
-                    <div className="flex flex-wrap gap-2">
-                      {deliveryPlatforms.map((p) => (
-                        <a
-                          key={p.id}
-                          href={branch.orderLinks[p.id]}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={onClose}
-                          aria-label={`${p.cta}, ${branch.name} branch`}
-                          className={clsx(
-                            linkBase,
-                            'min-h-11 flex-1 basis-[180px] px-4 text-sm font-bold',
-                            p.id === 'pickme' ? 'bg-orange text-espresso' : 'bg-espresso-deep text-cream',
-                          )}
-                        >
-                          {p.name}
-                          <ArrowUpRightIcon size={16} className="shrink-0" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
+            {deliveryOptions.map(({ branch, platform, href }) => (
+              <li key={`${branch.id}-${platform.id}`}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onClose}
+                  className={clsx(linkBase, 'px-5 py-4', branchThemes[branch.theme])}
+                >
+                  <OptionLabel title={branch.name} body={`${platform.cta} · ${branch.address}`} />
+                  <ArrowUpRightIcon size={20} className="shrink-0" />
+                </a>
               </li>
             ))}
           </ul>
@@ -158,15 +129,6 @@ export function OrderDialog({ open, view, onNavigate, onBack, onClose }: Props) 
         <p className="m-0 text-xs text-cocoa">{note}</p>
       </div>
     </dialog>
-  )
-}
-
-function BranchLabel({ name, address }: { name: string; address: string }) {
-  return (
-    <span className="flex flex-col">
-      <span className="font-display text-[26px] leading-none uppercase">{name}</span>
-      <span className="text-sm opacity-80">{address}</span>
-    </span>
   )
 }
 

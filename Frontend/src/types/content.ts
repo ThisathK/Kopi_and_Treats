@@ -124,8 +124,8 @@ export type Branch = {
   /** This branch's write-a-review page on each site */
   reviewLinks: Record<ReviewPlatformId, string>
   phoneHref: string
-  /** This branch's store page on each delivery app */
-  orderLinks: Record<DeliveryPlatformId, string>
+  /** This branch's store page on each delivery app it's on. Leave out an app the branch isn't on. */
+  orderLinks: Partial<Record<DeliveryPlatformId, string>>
   /** About page extras */
   badge: string
   tagline: string

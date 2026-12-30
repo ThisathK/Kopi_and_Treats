@@ -1,14 +1,12 @@
 import { createContext, useContext } from 'react'
-import type { DeliveryPlatformId } from '@/types/content'
 
 /**
  * What the order dialog shows:
  * - 'ahead': the "Order ahead" chooser (food → delivery apps; events → gathering form; other → WhatsApp)
  * - 'gathering': the "Plan a gathering" form, which opens WhatsApp with the details
- * - 'any': the branch picker with both apps per branch
- * - a platform id: the branch picker for that one app
+ * - 'any': the branch picker; each branch links straight to the delivery app it's on
  */
-export type OrderDialogView = 'ahead' | 'gathering' | 'any' | DeliveryPlatformId
+export type OrderDialogView = 'ahead' | 'gathering' | 'any'
 
 export type OpenOrderDialog = (view?: OrderDialogView) => void
 

@@ -172,7 +172,7 @@ const fizzy: MenuPanel = {
   ],
 }
 
-/* Flavours and prices from the Uber Eats menu (December 2026). Milk-based flavours come with popping or tapioca pearls at the same price. */
+/* From the café's own bubble tea menu (December 2026), not Uber Eats, where prices are higher. */
 const bubbleTea: MenuPanel = {
   id: 'bubble-tea',
   navLabel: 'Bubble tea',
