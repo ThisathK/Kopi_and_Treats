@@ -69,11 +69,10 @@ export function businessJsonLd(): MetaDescriptor {
         ...branches.map((branch) => ({
           '@type': 'CafeOrCoffeeShop',
           '@id': absolute(`/#branch-${branch.id}`),
-          // Same name as the Google listing; the site's own branch name is the alternate when it differs
-          name: branch.listingName,
-          ...(branch.listingName !== `${site.name} ${branch.name}` && { alternateName: `${site.name} ${branch.name}` }),
+          // Same as the branch's Google Business Profile name
+          name: `${site.name} ${branch.name}`,
           url: absolute('/'),
-          image: branch.id === 'dalawella' ? [absolute(images.dalawellaStorefront.src), absolute(shareImage.path)] : absolute(shareImage.path),
+          image: branch.id === 'unawatuna' ? [absolute(images.dalawellaStorefront.src), absolute(shareImage.path)] : absolute(shareImage.path),
           telephone: branch.phoneHref.replace(/^tel:/, ''),
           menu: absolute('/menu'),
           servesCuisine: ['Coffee', 'Tea', 'Bubble tea', 'Desserts'],
@@ -90,7 +89,7 @@ export function businessJsonLd(): MetaDescriptor {
             geo: { '@type': 'GeoCoordinates', latitude: branch.coordinates.lat, longitude: branch.coordinates.lng },
           }),
           // The branch's own Google Maps listing when known, so search engines tie the two together
-          hasMap: branch.reviewLink ?? mapSearchUrl(branch),
+          hasMap: branch.mapsLink ?? mapSearchUrl(branch),
           openingHoursSpecification: branch.openingHours.map((slot) => ({
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: slot.days,

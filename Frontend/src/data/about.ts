@@ -17,7 +17,7 @@ export const story = {
   lead: 'Kopi & Treats began as a simple dream: a warm little corner in Galle where good coffee and sweet treats could bring people together.',
   paragraphs: [
     'It was never meant to be anything fancy. With the whole family pitching in — testing recipes around the kitchen table, sharing ideas over endless cups of kopi and lending a hand wherever it was needed — that small idea slowly grew into something real.',
-    'Our first doors opened in Galle, and before long we were welcoming friends at a second home in Dalawella. Different streets, same family, same feeling.',
+    'Our first doors opened in Galle, and before long we were welcoming friends at a second home in Unawatuna. Different streets, same family, same feeling.',
     'Today, the same people who started it all are still behind the counter, still pouring your kopi and still baking the treats we are proud to share.',
   ],
 }

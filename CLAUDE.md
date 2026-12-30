@@ -8,7 +8,7 @@ Tagline: *Sip. Savour. Smile.*
 - **`/menu`**: the full menu.
 - **`/about`**: the family story, values and both branches.
 - **`/gallery`**: guest photos in a masonry grid with a lightbox.
-- **`/review`**: QR-code landing page for the cafés. A short hero, the review banner (one Google-review button per branch) and links to the menu and home. It has `noindex` and isn't in the sitemap.
+- **`/review`**: QR-code landing page for the cafés. A short hero, the review banner (one button per branch, which asks "Google or Tripadvisor?") and links to the menu and home. It has `noindex` and isn't in the sitemap.
 
 Other routes go to a 404 page.
 
@@ -183,10 +183,10 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
 - `home/GatheringsBanner` (`#events`)
 - `home/OffersSection` (`#offers`) with `offers/SocialPhones`, `PhoneFrame`, `OfferPostScreen`, `StoryScreen`
 - `branches/BranchesSection` (`#branches`) with `branches/BranchCard`
-- `gallery/GallerySection` (`#gallery`, after Branches): "Life at the corner" photo mosaic, then "See the full gallery →" (dark) and "See more on Instagram". Every tile is a real photo: the large tile is the guests' group shot, the tall one a guest portrait, plus latte art, treats, the Dalawella storefront and the barista (`Assets/Barista serving.avif`, 740px, so keep it in a small tile). Tiles come from `data/gallery.ts`; each `shape` (`large` 2×2, `tall` 1×2, `regular`) sets its grid span. 2 columns below `lg`, 5 at `lg` and up; source order is the placement order. There's no design export for this section; it was built from a screenshot.
+- `gallery/GallerySection` (`#gallery`, after Branches): "Life at the corner" photo mosaic, then "See the full gallery →" (dark) and "See more on Instagram". Every tile is a real photo: the large tile is the guests' group shot, the tall one a guest portrait, plus latte art, treats, the Unawatuna storefront and the barista (`Assets/Barista serving.avif`, 740px, so keep it in a small tile). Tiles come from `data/gallery.ts`; each `shape` (`large` 2×2, `tall` 1×2, `regular`) sets its grid span. 2 columns below `lg`, 5 at `lg` and up; source order is the placement order. There's no design export for this section; it was built from a screenshot.
 - `contact/ContactSection` (`#contact`, last on the home page): "Say hello" panel with a green "Chat on WhatsApp" button and a call link. Copy is in `data/contact.ts`; the number is `site.whatsapp` and links are built by `lib/whatsapp.ts` (`whatsappUrl(message?)` → `wa.me`). The footer nav links to it.
 - `home/FaqSection` (`#faq`, between the gallery and reviews): a latte `rounded-section` panel with cream question cards, and `mb-12` before the reviews banner. "Good to know" accordion built on native `<details>`/`<summary>` (no JS; several can be open). Items are in `data/faq.ts`. Each has an optional `link`; `showBranchHours` lists each branch's address and hours from `data/branches.ts`. Answers only repeat facts stated elsewhere on the site.
-- `gallery/ReviewBanner` (`#reviews`): "Enjoyed your visit?" espresso banner with one Google-review button per branch (`reviewUrl` in `lib/maps.ts`). This uses Google's write-review form when the branch has a `placeId`, then the branch's `reviewLink` (its Google Maps listing on the reviews tab; both branches have one), then a Maps search.
+- `gallery/ReviewBanner` (`#reviews`, home and `/review`): "Enjoyed your visit?" espresso banner with one button per branch. Each opens `gallery/ReviewDialog` (native `<dialog>`), which offers Google or Tripadvisor. Links are `reviewLinks` in `data/branches.ts`; copy and platforms are `reviewDialog` / `reviewPlatforms` in `data/gallery.ts`. Keep both options equally visible and never steer unhappy guests away from either.
 - `branches/BranchMap`: Google Maps embed (Maps Embed API, `place` mode) at the top of both branch cards, in place of a photo (branches have no photos). With no API key it renders a "View on Google Maps" link panel instead. URLs come from `lib/maps.ts`; "Get directions" uses the keyless `maps/dir/?api=1` URL.
 - `menu-page/`:
   - `MenuHero`
@@ -215,7 +215,7 @@ Tracking utilities: `tracking-header-cta` .08em, `tracking-button` .1em, `tracki
   - Copy is in `data/seo.ts`.
   - The canonical origin is `site.url` (`https://kopiandtreats.com`, no www).
   - Pages with `noindex: true` in `data/seo.ts` (404 and `/review`) get `noindex` instead of a canonical.
-- **Structured data:** `businessJsonLd()` (home page only) outputs schema.org JSON-LD: a WebSite (site name), an Organization and one `CafeOrCoffeeShop` per branch. Each branch's `listingName` (its Google Maps listing name) is its `name`, with the site's branch name as `alternateName` when it differs (Dalawella), and `hasMap` is its `reviewLink`.
+- **Structured data:** `businessJsonLd()` (home page only) outputs schema.org JSON-LD: a WebSite (site name), an Organization and one `CafeOrCoffeeShop` per branch. Each branch is named "Kopi & Treats <branch>", the same as its Google Business Profile, and `hasMap` is its `mapsLink`.
   - It uses each branch's `postal` address, `coordinates`, phone and machine-readable `openingHours` (`data/branches.ts`). Keep `postal` and `openingHours` in step with the display `address` and `hours`.
   - No ratings: self-published reviews are against Google's guidelines.
 - **Prerendering:** `react-router.config.ts` lists `/`, `/menu`, `/about`, `/gallery`, `/review` and `/404`. A new page goes in that list, in `scripts/postbuild.mjs` and in `public/sitemap.xml`.
@@ -331,12 +331,12 @@ A panel can have an optional `body` sentence above its price list (Cakes, Bubble
 
 Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo was supplied) and Fizzy drinks uses the Blue Curacao photo (`UI Design/Menu images/Blue Curacao.JPG`; apply EXIF rotation when converting). Swap them when real photos exist. Originals: `Assets/Menu images/` (HEIC: convert with `sips -s format png` first).
 
-**Branches** (`data/branches.ts`): **Galle** (first branch, home of the family mural) and **Dalawella**. Names, badges and taglines come from the About design and are shared by the home and About pages.
+**Branches** (`data/branches.ts`): **Galle** (first branch, home of the family mural) and **Unawatuna** (called Dalawella until December 2026; the street address is Matara Road, Dalawella). Names, badges and taglines come from the About design and are shared by the home and About pages.
 
 **About page** (`data/about.ts`): all story, values, promise and banner copy. The mural is `Assets/Kopi and Treats family art work for about.png`.
 
 **Still placeholders, deliberately** ("leave the other specifics for now"):
-- Branch postcodes (`postal.postalCode`) and Google Place IDs (`placeId`) in `data/branches.ts`. A Place ID makes "Review … branch" open Google's write-a-review form and pins the exact listing on the maps.
+- Branch postcodes (`postal.postalCode`) and Google Place IDs (`placeId`) in `data/branches.ts`. A Place ID pins the exact listing on the maps.
 - `[PRICE]`, `[HANDLE]`, `[WEBSITE]` and the social URLs (`data/site.ts`)
 - Branch street addresses (`data/branches.ts`). Both branches' phone and call link use the WhatsApp Business number, +94 76 765 4165. Maps and directions use, in priority order, `placeId` → `coordinates` ({ lat, lng }) → `mapQuery` ("Kopi & Treats, <area>, Sri Lanka").
 - Offer and story mockup copy (`data/offers.ts`). It is real text in the HTML, so only name a specific offer while it is running. The story photo is the Blue Curacao square crop, and the post avatar is the compact dark logo on white (`assets/logos/logo-compact-dark.webp`)

@@ -13,14 +13,14 @@ export const faqItems: FaqItem[] = [
   {
     id: 'hours',
     question: 'Where are you, and when are you open?',
-    answer: 'We have two cafés: one on Wakwella Road in Galle, and one on Matara Road in Dalawella, near Unawatuna. The hours differ between them:',
+    answer: 'We have two cafés: one on Wakwella Road in Galle, and one on Matara Road in Dalawella, Unawatuna. The hours differ between them:',
     showBranchHours: true,
     link: { label: 'Get directions', href: '/#branches' },
   },
   {
     id: 'brownies',
     question: 'Do you bake your own brownies?',
-    answer: `Yes. The family bakes our chocolate brownies in-house, fresh every day, and you’ll find them at both our Galle and Dalawella cafés. A brownie is ${formatPrice(menuItemPrice('cakes', 'Chocolate brownie'))}, or ${formatPrice(menuItemPrice('cakes', 'Chocolate brownie', '(with ice cream topping)'))} with ice cream on top.`,
+    answer: `Yes. The family bakes our chocolate brownies in-house, fresh every day, and you’ll find them at both our Galle and Unawatuna cafés. A brownie is ${formatPrice(menuItemPrice('cakes', 'Chocolate brownie'))}, or ${formatPrice(menuItemPrice('cakes', 'Chocolate brownie', '(with ice cream topping)'))} with ice cream on top.`,
     link: { label: 'See the cakes menu', href: '/menu#cakes' },
   },
   {

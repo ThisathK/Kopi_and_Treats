@@ -10,7 +10,7 @@ export const whatsappMessages = {
     'Hi Kopi & Treats! I have a request.',
     '',
     'What I need: ',
-    'Branch (Galle / Dalawella): ',
+    'Branch (Galle / Unawatuna): ',
     '',
     'Thank you!',
   ].join('\n'),

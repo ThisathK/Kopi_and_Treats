@@ -7,13 +7,13 @@ export const pageSeo = {
     path: '/',
     title: 'Kopi & Treats | Café in Galle & Unawatuna, Sri Lanka',
     description:
-      'Family-run cafés in Galle and Dalawella, near Unawatuna. Coffee, bubble tea, waffles and chocolate brownies baked in-house, fresh every day.',
+      'Family-run cafés in Galle and Unawatuna, Sri Lanka. Coffee, bubble tea, waffles and chocolate brownies baked in-house, fresh every day.',
   },
   menu: {
     path: '/menu',
     title: 'Menu: coffee, brownies & bubble tea | Kopi & Treats Galle',
     description:
-      'The Kopi & Treats menu in Galle and Dalawella: coffee, iced tea, bubble tea, milkshakes, waffles, cakes and fresh chocolate brownies, with prices in LKR.',
+      'The Kopi & Treats menu in Galle and Unawatuna: coffee, iced tea, bubble tea, milkshakes, waffles, cakes and fresh chocolate brownies, with prices in LKR.',
   },
   about: {
     path: '/about',
@@ -23,13 +23,13 @@ export const pageSeo = {
   },
   gallery: {
     path: '/gallery',
-    title: 'Photos from our Galle & Dalawella cafés | Kopi & Treats',
-    description: 'Friends, families and travellers enjoying coffee and treats at Kopi & Treats in Galle and Dalawella.',
+    title: 'Photos from our Galle & Unawatuna cafés | Kopi & Treats',
+    description: 'Friends, families and travellers enjoying coffee and treats at Kopi & Treats in Galle and Unawatuna.',
   },
   review: {
     path: '/review',
     title: 'Leave a review | Kopi & Treats',
-    description: 'Enjoyed your visit? Leave Kopi & Treats a quick review on Google for our Galle or Dalawella branch.',
+    description: 'Enjoyed your visit? Leave Kopi & Treats a quick review on Google or Tripadvisor for our Galle or Unawatuna branch.',
     // Reached from the QR code in the cafés; the same buttons are on the home page, so keep it out of search
     noindex: true,
   },

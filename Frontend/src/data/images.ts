@@ -28,7 +28,7 @@ export const images = {
   /** Opaque portrait slice from the centre of the mural (no V cut-out), for the tall gallery tile */
   dalawellaStorefront: {
     src: dalawellaStorefront,
-    alt: 'The Dalawella branch at dusk: a white container café with glass doors, string lights and palm trees behind',
+    alt: 'The Unawatuna branch at dusk: a white container café with glass doors, string lights and palm trees behind',
     width: 1200,
     height: 800,
     position: '90% 50%',

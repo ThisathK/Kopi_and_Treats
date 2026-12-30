@@ -87,13 +87,21 @@ export type DeliveryPlatform = {
   cta: string
 }
 
+/** Sites guests can review a branch on */
+export type ReviewPlatformId = 'google' | 'tripadvisor'
+
+export type ReviewPlatform = {
+  id: ReviewPlatformId
+  name: string
+  /** One line under the name in the review dialog */
+  body: string
+}
+
 export type Weekday = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday'
 
 export type Branch = {
   id: string
   name: string
-  /** Name of this branch's Google Maps listing (the branch's `name` in structured data) */
-  listingName: string
   /** Display address (cards, dialogs) */
   address: string
   city: string
@@ -111,8 +119,10 @@ export type Branch = {
   coordinates?: { lat: number; lng: number }
   /** Optional Google Place ID: pins the exact listing (with its name). Takes priority over coordinates. */
   placeId?: string
-  /** Optional Google Maps link to the listing's reviews. Used by "Review … branch" when there's no placeId. */
-  reviewLink?: string
+  /** Optional link to the branch's Google Maps listing (structured data `hasMap`) */
+  mapsLink?: string
+  /** This branch's write-a-review page on each site */
+  reviewLinks: Record<ReviewPlatformId, string>
   phoneHref: string
   /** This branch's store page on each delivery app */
   orderLinks: Record<DeliveryPlatformId, string>

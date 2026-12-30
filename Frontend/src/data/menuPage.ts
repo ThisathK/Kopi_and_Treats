@@ -250,7 +250,7 @@ const cakes: MenuPanel = {
   wellClassName: 'bg-roast',
   photoLabel: 'Photo: cakes & cookies',
   image: images.treatsBox,
-  body: 'Our chocolate brownies are baked in-house by the family, fresh every day, and sold at both our Galle and Dalawella cafés.',
+  body: 'Our chocolate brownies are baked in-house by the family, fresh every day, and sold at both our Galle and Unawatuna cafés.',
   groups: [
     {
       items: [

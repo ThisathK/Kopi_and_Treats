@@ -25,15 +25,6 @@ export function directionsUrl(branch: Branch): string {
   return `https://www.google.com/maps/dir/?${params}`
 }
 
-/**
- * "Write a review" on Google for a branch: Google's write-a-review form when a Place ID is set,
- * else the branch's own Maps listing on its reviews tab (`reviewLink`), else a Maps search.
- */
-export function reviewUrl(branch: Branch): string {
-  if (branch.placeId) return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(branch.placeId)}`
-  return branch.reviewLink ?? mapSearchUrl(branch)
-}
-
 /** Opens the branch on Google Maps. Needs no key. */
 export function mapSearchUrl(branch: Branch): string {
   const params = new URLSearchParams({ api: '1', query: location(branch) })

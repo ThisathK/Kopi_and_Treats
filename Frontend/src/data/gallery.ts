@@ -1,7 +1,7 @@
 import { guestPhotos } from '@/data/guests'
 import { images } from '@/data/images'
 import { site } from '@/data/site'
-import type { GalleryTile } from '@/types/content'
+import type { GalleryTile, ReviewPlatform } from '@/types/content'
 
 export const galleryHeading = {
   eyebrow: 'Gallery',
@@ -41,22 +41,35 @@ export const galleryTiles: GalleryTile[] = [
     wellClassName: 'bg-latte-deep',
   },
   { id: 'treats', label: 'Photo: treats on the counter', image: images.treatsBox, shape: 'regular', wellClassName: 'bg-orange-soft' },
-  { id: 'storefront', label: 'Photo: Dalawella storefront', image: images.dalawellaStorefront, shape: 'regular', wellClassName: 'bg-latte-deep' },
+  { id: 'storefront', label: 'Photo: Unawatuna storefront', image: images.dalawellaStorefront, shape: 'regular', wellClassName: 'bg-latte-deep' },
   { id: 'barista', label: 'Photo: barista at work', image: images.baristaServing, shape: 'regular', wellClassName: 'bg-espresso' },
 ]
 
 export const reviewBanner = {
   title: 'Enjoyed your visit?',
   tagline: 'tell us how we did',
-  body: 'A quick review on Google means the world to a small family café like ours, and helps new friends find their way to us.',
-  note: 'Opens Google in a new tab',
+  body: 'A quick review means the world to a small family café like ours, and helps new friends find their way to us.',
+  note: 'Next, choose Google or Tripadvisor',
+}
+
+/** Where guests can leave a review, in button order. Per-branch links are `reviewLinks` in data/branches.ts. */
+export const reviewPlatforms: ReviewPlatform[] = [
+  { id: 'google', name: 'Google', body: 'Shows on Google Search and Maps' },
+  { id: 'tripadvisor', name: 'Tripadvisor', body: 'Read by travellers planning a visit' },
+]
+
+/** Dialog opened by a branch button in the review banner */
+export const reviewDialog = {
+  title: (branch: string) => `Review ${branch}`,
+  tagline: 'where would you like to post it?',
+  note: 'Opens in a new tab',
 }
 
 /** The /review page: the QR code in the cafés links here */
 export const reviewPage = {
   kicker: 'thank you for stopping by',
   title: 'Leave a review',
-  intro: 'Pick the branch you visited and tell Google how we did. It only takes a minute.',
+  intro: 'Pick the branch you visited, then post on Google or Tripadvisor. It only takes a minute.',
 }
 
 /** The /gallery page */
