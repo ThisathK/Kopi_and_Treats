@@ -86,10 +86,10 @@ export const images = {
   },
   bubbleTea: {
     src: bubbleTea,
-    alt: 'Two glasses of brown sugar milk bubble tea with tapioca pearls and bamboo straws',
-    width: 452,
-    height: 678,
-    position: '50% 60%',
+    alt: 'Kopi & Treats Nutella bubble tea in a branded cup, on a wooden tray',
+    width: 1000,
+    height: 1409,
+    position: '50% 55%',
   },
   strawberryWaffles: {
     src: strawberryWaffles,

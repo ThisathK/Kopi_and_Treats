@@ -26,7 +26,7 @@ export const faqItems: FaqItem[] = [
   {
     id: 'bubble-tea',
     question: 'Do you serve bubble tea?',
-    answer: 'Yes, at both cafés. Choose fruity syrup-based or creamy milk-based, with popping pearls or chewy tapioca.',
+    answer: 'Yes, at both cafés. Choose a fruity syrup-based tea with popping bubbles, or a creamy milk-based one with popping bubbles or chewy tapioca.',
     link: { label: 'See bubble tea', href: '/menu#bubble-tea' },
   },
   {

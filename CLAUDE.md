@@ -323,11 +323,11 @@ The card sub-labels were written to fit the new names. Change them freely.
 | Cold coffee | iced coffee |
 | Iced tea | iced tea |
 | Milkshakes | milkshake |
-| Bubble tea | brown sugar milk tea (`~/Downloads/Bubble tea.jpeg`, only 452px wide: swap for a larger photo when there is one) |
+| Bubble tea | Nutella bubble tea (`Assets/K&T - Bubble tea.heic`) |
 | Waffles | strawberry waffles |
 | Cakes | treats box |
 
-A panel can have an optional `body` sentence above its price list (Cakes, Bubble tea). **Bubble tea** prices come from the Uber Eats menu: syrup based (popping pearls) and milk based (popping or tapioca, same price; apple and blueberry are popping only). The FAQ reads brownie prices from the menu with `menuItemPrice()`.
+A panel can have an optional `body` sentence above its price list (Cakes, Bubble tea). **Bubble tea** items and prices come from the café's own bubble tea menu (December 2026), in three groups: syrup based (popping), milk based (popping only) and milk based (popping or tapioca). Don't use Uber Eats prices: they are higher. The FAQ reads brownie prices from the menu with `menuItemPrice()`.
 
 Frappe uses the mocha frappe photo. Tea uses the Americano photo (no tea photo was supplied) and Fizzy drinks uses the Blue Curacao photo (`UI Design/Menu images/Blue Curacao.JPG`; apply EXIF rotation when converting). Swap them when real photos exist. Originals: `Assets/Menu images/` (HEIC: convert with `sips -s format png` first).
 
